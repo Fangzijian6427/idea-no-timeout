@@ -86,7 +86,7 @@ function buildPlan() {
   const lines = [
     "# " + title,
     "",
-    "> 由 oi-coach-v2 教练工作台生成 · 共 " + picked.length + " 题",
+    "> 由 思路不超时 教练工作台生成 · 共 " + picked.length + " 题",
     "",
     "| 序号 | 题号 | 题目 | 难度 | 知识点 | 标签 | 前置层级 |",
     "|---|---|---|---|---|---|---|",

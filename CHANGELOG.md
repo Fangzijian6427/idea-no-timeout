@@ -68,6 +68,12 @@ topics: ["changelog", "版本记录"]
 - 从 Git 索引移除已跟踪的 `output/` 文件，本地文件保留不动；后续只提交根目录核心文档与 `core/`、`guide/`、`tools/`、`data/`。
 - 根 `README.md` 将 `output/README.md` 链接改为本地目录说明，避免排除产出后留下失效仓库链接。
 
+### 项目改名（2026-12-08）
+
+- 中文名由「OI Coach v2」改为「思路不超时」，英文 ID 由 `oi-coach` 改为 `idea-no-timeout`。
+- 同步位置：`SKILL.md` 的 `name` 与标题、`README.md` 标题与目录树根目录名、`tools/coach-workbench/` 的页面标题与生成文案；GitHub 远端仓库 `Fangzijian6427/oi-coach` 重命名为 `Fangzijian6427/idea-no-timeout`，本地 remote 随之更新。
+- 历史记录中的旧路径（`oi-coach-v2-fixed`、`Desktop/oi-coach` 等）是史实，按原文保留未改。
+
 ### 临时文件清理（2026-12-08）
 
 - 工作区由 2068 个文件 / 208 MB 降到 707 个文件 / 123 MB。

@@ -1,4 +1,4 @@
-# OI Coach v2
+# 思路不超时
 
 信息学竞赛（OI）辅导技能包。加载 `SKILL.md` 后，模型以竞赛教练身份工作：讲题、诊断代码、规划训练路径、生成 OJ 测试数据，并按需加载知识点、算法模板、易错点与题库数据。
 
@@ -13,7 +13,7 @@
 ## 目录结构
 
 ```text
-oi-coach-v2/
+idea-no-timeout/
 ├── SKILL.md                 技能主文件（入口）
 ├── CHANGELOG.md             版本记录
 ├── README.md                本文件
