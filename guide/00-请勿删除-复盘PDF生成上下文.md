@@ -33,15 +33,15 @@ topics: ["复盘PDF", "生成上下文", "受保护参考"]
 
 ## 2. 交付物与路径
 
-成品目录：`C:\Users\fangz\Desktop\临时\oi-coach-v2\output\00-请勿删除-qilu-review-2026\out\简约版-公众号\`
+成品目录：`C:\Users\fangz\Desktop\临时\idea-no-timeout\output\PDF解析\out\简约版-公众号\`
 
 | 交付物 | 文件名 | 说明 |
 |---|---|---|
 | PDF | `2026山东省创客大赛-C++初中组-真题赛后复盘-简约版.pdf` | 24 页，A4 |
 | 单页 PNG | `pages/page-01.png` ～ `page-24.png` | 1488 × 2105，180dpi |
 | PNG 压缩包 | `2026-qilu-review-24pages.zip` | 24 张，约 5MB |
-| 源文 | `output/00-请勿删除-qilu-review-2026/src/q1.txt` ～ `q4.txt` | 内容唯一基准 |
-| 生成脚本 | `output/00-请勿删除-qilu-review-2026/build_simple.py` | `PLAIN = True` 时为当前白底版 |
+| 源文 | `output/PDF解析/src/q1.txt` ～ `q4.txt` | 内容唯一基准 |
+| 生成脚本 | `output/PDF解析/build_simple.py` | `PLAIN = True` 时为当前白底版 |
 
 ## 3. 视觉规范（当前白底版）
 
@@ -183,7 +183,7 @@ Chrome headless 在受限沙箱中可能报 `mojo platform_channel.cc:112 Check 
 
 ### 5.2 构建步骤
 
-1. 读取 `output/00-请勿删除-qilu-review-2026/src/q1.txt` ～ `q4.txt`，按行解析出：描述、输入、输出、样例、提示、数据范围、题意理解、算法思路、关键步骤、代码、复杂度、易错点、测试验证。
+1. 读取 `output/PDF解析/src/q1.txt` ～ `q4.txt`，按行解析出：描述、输入、输出、样例、提示、数据范围、题意理解、算法思路、关键步骤、代码、复杂度、易错点、测试验证。
 2. 为每道题生成 HTML + CSS，A4 打印样式。
 3. Chrome headless 打印成 4 个单题 PDF：
    ```
@@ -205,7 +205,7 @@ Chrome headless 在受限沙箱中可能报 `mojo platform_channel.cc:112 Check 
 
 ### 5.3 关键实现文件
 
-- `output/00-请勿删除-qilu-review-2026/build_simple.py`：完整生成脚本，当前 `PLAIN = True` 即白底版。
+- `output/PDF解析/build_simple.py`：完整生成脚本，当前 `PLAIN = True` 即白底版。
 - 脚本里的关键函数：
   - `parse_source`：按标题切分原文。
   - `build_problem_html` / `build_front_html`：HTML 与 CSS。
@@ -216,7 +216,7 @@ Chrome headless 在受限沙箱中可能报 `mojo platform_channel.cc:112 Check 
 
 ## 6. 四题原文（唯一内容基准）
 
-> 以下内容从 `output/00-请勿删除-qilu-review-2026/src/q1.txt` ～ `q4.txt` 原样嵌入。排版时按标题解析，但文字一个字都不要改。
+> 以下内容从 `output/PDF解析/src/q1.txt` ～ `q4.txt` 原样嵌入。排版时按标题解析，但文字一个字都不要改。
 > 注意：q1 的“样例3解释”标题下没有正文；不要补写。
 
 ### 6.1 齐锦织纹（q1.txt）
@@ -800,13 +800,13 @@ base 的推导：mᵢ 个值在组内互不相同，比它小的个数依次是 
 
 ```python
 import pymupdf, re
-pdf = r"output/00-请勿删除-qilu-review-2026/out/简约版-公众号/2026山东省创客大赛-C++初中组-真题赛后复盘-简约版.pdf"
+pdf = r"output/PDF解析/out/简约版-公众号/2026山东省创客大赛-C++初中组-真题赛后复盘-简约版.pdf"
 d = pymupdf.open(pdf)
 full = "".join(p.get_text() for p in d)
 norm = lambda s: re.sub(r"\s+", "", s)
 fn = norm(full)
 for q in ["q1", "q2", "q3", "q4"]:
-    lines = open(fr"output/00-请勿删除-qilu-review-2026/src/{q}.txt", encoding="utf-8").read().splitlines()
+    lines = open(fr"output/PDF解析/src/{q}.txt", encoding="utf-8").read().splitlines()
     miss = [l for l in lines if l.strip() and norm(l.strip()) not in fn]
     print(q, "missing", len(miss))
 for phrase in ["本文档由AI", "AI辅助", "专业教练复核", "若题目原文与解析表述存在出入", "以竞赛官方题面为准"]:

@@ -9,6 +9,26 @@ topics: ["changelog", "版本记录"]
 
 ## [2.4.8] - 2026-12-04
 
+### README 门面文案改写（2026-12-08）
+
+- 根目录 `README.md` 开头换成展示页风格：口号、五个分区卡片（IDEA BOOST / CODE CHECK / ALGO HUB / LEVEL UP / DATA LAB）、结尾短句与 `VERSION 2.4.8 · UPDATED 2026.12.08`；删掉原「模型以竞赛教练身份工作」的介绍段。
+- 文案按用户提供的参考稿落地，内容对齐实际能力：能力进阶只写训练路径、阶段目标、练习题单，不写未实现的「学习记录、薄弱点分析」。
+- 保留 markdown 一级标题（`# 🚀 思路不超时`）以维持页面标题与目录锚点；版本行用纯文本，不写只在特定渲染器生效的 `<text>` 标签。
+
+### 删除失效课程脚本（2026-12-08）
+
+- 删除 `tools/` 下 8 个输出目录已不存在的历史脚本：`build-python-course-plan.py`、`build-parent-brief.py`、`build-python-course-g34.py`、`build-python-course-g34-v2.py`、`build-outline-md-v3.py`、`verify-python-course-plan.py`、`verify-python-course-g34.py`、`verify-python-course-g34-v2.py`。
+- 删除前把 8 份文件备份到 `.workbuddy/backup/old-course-scripts-2026-12-08/`，SHA-256 逐份核对一致；Git 历史也保留，可用 `git restore --source=HEAD -- <路径>` 恢复。
+- `tools/python_course_data.py` 与 `tools/python_course_math.py` 是被删脚本的数据依赖，保留未删。
+- 同日追加清理 `tools/luogu-bank/` 下 `build-bank-plan.py`、`build-parent-page.py`：输出分别指向不存在的 `output/洛谷题单/`、`output/家长会/`，后者还加载前者；备份在 `.workbuddy/backup/old-luogu-bank-scripts-2026-12-08/`，SHA-256 逐份核对一致。至此 tools 下指向已删除产出目录的历史脚本全部清除。
+
+### 产出索引对齐实际目录（2026-12-08）
+
+- 根 `README.md` 的 `output/` 目录树改为当前实际四个目录：`PDF解析/`、`学习规划报告/`、`Python洛谷题单/`、`测试数据/`（空）；「任务产出」一节补上实际目录与索引入口。
+- `output/README.md` 重写「当前项目」表与「再生成」命令：复盘 PDF 用 `output/PDF解析/build_simple.py`、学习规划报告用 `tools/luogu-bank/build-plan-site.py`、题库校验用 `tools/validate-data.py`；题单 md 无常驻生成脚本、测试数据目录当前为空。
+- 指向已删除目录的引用一律删除：移除 `output/README.md` 的「归档（_archive）」表、「历史目录」与「历史整理记录」两节、「不要删清单」旧条目，以及 `output/PDF解析/README.md` 中失效的旧绝对路径段落。目录搬迁与清理的史实仍保留在本文件既有条目中。
+- `guide/00-请勿删除-复盘PDF生成上下文.md` 是复盘规范正文，不做段落删除，只把 7 处 `output/00-请勿删除-qilu-review-2026/` 与 1 处旧绝对路径对齐为 `output/PDF解析/`；第 6 节原文正文未动，只改了该节的路径说明行。
+
 ### 仓库结构整理（只动文件组织，不改技能规则）
 
 - 新增 `output/` 作为任务产出区，按项目归档：`00-请勿删除-qilu-review-2026/`、`CSP-J-2026-题解报告/`（html-pdf 版与 docx 版）、`Python课程/`（大纲题单、M08 课件与讲稿、三四年级大纲 v2）、`海报-博凡年终钜惠/`、`班级小站样板/`、`课件-树与二叉树/`、`测试数据/`。
