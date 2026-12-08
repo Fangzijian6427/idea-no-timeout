@@ -1,0 +1,110 @@
+[
+  {
+    "pid": "B2048",
+    "title": "计算邮资",
+    "math_topics": ["分段计费", "向上取整", "整数除法"],
+    "min_grade": "3下",
+    "verdict": "保留",
+    "reason": "分段计费与不足500克取整，用3下除法",
+    "py_focus": "if分支与取整"
+  },
+  {
+    "pid": "B2050",
+    "title": "三角形判断",
+    "math_topics": ["三角形三边关系", "条件判断"],
+    "min_grade": "4下",
+    "verdict": "保留",
+    "reason": "三边关系判断，正是4下三角形内容",
+    "py_focus": "条件判断"
+  },
+  {
+    "pid": "B2150",
+    "title": "判断闰年",
+    "math_topics": ["闰年规则", "年月日", "整除"],
+    "min_grade": "3下",
+    "verdict": "保留",
+    "reason": "闰年判定，3下年月日单元已学",
+    "py_focus": "多条件判断"
+  },
+  {
+    "pid": "B2051",
+    "title": "点和正方形的关系",
+    "math_topics": ["平面直角坐标系", "点的位置判断"],
+    "min_grade": "初中",
+    "verdict": "剔除",
+    "reason": "须理解平面直角坐标系，属初中",
+    "py_focus": "坐标范围比较"
+  },
+  {
+    "pid": "B2052",
+    "title": "简单计算器",
+    "math_topics": ["四则运算", "除零判断"],
+    "min_grade": "3上",
+    "verdict": "保留",
+    "reason": "纯分支与四则运算，无超纲数学",
+    "py_focus": "分支与除零"
+  },
+  {
+    "pid": "B2046",
+    "title": "骑车与走路",
+    "math_topics": ["速度时间路程", "小数除法", "大小比较"],
+    "min_grade": "3下",
+    "verdict": "保留",
+    "reason": "速度路程计算，一位小数3下已学",
+    "py_focus": "浮点比较"
+  },
+  {
+    "pid": "B2053",
+    "title": "求一元二次方程",
+    "math_topics": ["一元二次方程", "根号", "求根公式"],
+    "min_grade": "初中",
+    "verdict": "剔除",
+    "reason": "含根号与一元二次方程，属初中",
+    "py_focus": "公式套用"
+  },
+  {
+    "pid": "B2054",
+    "title": "求平均年龄",
+    "math_topics": ["平均数", "求和"],
+    "min_grade": "4下",
+    "verdict": "保留",
+    "reason": "求平均数，4下平均数单元已学",
+    "py_focus": "累加求平均"
+  },
+  {
+    "pid": "B2055",
+    "title": "均值",
+    "math_topics": ["平均数", "浮点数"],
+    "min_grade": "4下",
+    "verdict": "保留",
+    "reason": "浮点样本求均值，4下平均数已学",
+    "py_focus": "浮点累加"
+  },
+  {
+    "pid": "B2056",
+    "title": "求整数的和与均值",
+    "math_topics": ["求和", "平均数", "整数运算"],
+    "min_grade": "4下",
+    "verdict": "保留",
+    "reason": "求和与均值，4下已学，n可达一万",
+    "py_focus": "循环累加"
+  },
+  {
+    "pid": "B2057",
+    "title": "最高的分数",
+    "math_topics": ["比较大小", "最大值"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "只求最大值，数学要求低",
+    "py_focus": "遍历打擂"
+  },
+  {
+    "pid": "P5724",
+    "title": "【深基4.习5】求极差 / 最大跨度值 / 最大值和最小值的差",
+    "math_topics": ["最大值", "最小值", "极差"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "最大减最小，纯编程题",
+    "py_focus": "遍历求最值"
+  }
+]

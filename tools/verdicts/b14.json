@@ -1,0 +1,110 @@
+[
+  {
+    "pid": "B2135",
+    "title": "单词替换",
+    "math_topics": ["字符串处理", "单词切分", "大小写区分"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "纯字符串替换，只需循环与切分",
+    "py_focus": "split+join 替换"
+  },
+  {
+    "pid": "P1125",
+    "title": "[NOIP2008 提高组] 笨小猴",
+    "math_topics": ["字符计数", "最值", "质数判定"],
+    "min_grade": "5下",
+    "verdict": "剔除",
+    "reason": "要判 max-min 是否质数，属5下",
+    "py_focus": "计数+素数判定"
+  },
+  {
+    "pid": "B2136",
+    "title": "素数回文数的个数",
+    "math_topics": ["素数判定", "回文数", "区间枚举"],
+    "min_grade": "5下",
+    "verdict": "剔除",
+    "reason": "核心是素数判定，属5下质数内容",
+    "py_focus": "判素+判回文"
+  },
+  {
+    "pid": "B2137",
+    "title": "判决素数个数",
+    "math_topics": ["素数判定", "区间枚举"],
+    "min_grade": "5下",
+    "verdict": "剔除",
+    "reason": "整题就是统计素数个数，属5下",
+    "py_focus": "素数筛/试除"
+  },
+  {
+    "pid": "B2138",
+    "title": "最大质因子序列",
+    "math_topics": ["质因数分解", "素数判定", "枚举"],
+    "min_grade": "5下",
+    "verdict": "剔除",
+    "reason": "需质因数分解与质因子概念，属5下",
+    "py_focus": "质因数分解"
+  },
+  {
+    "pid": "B2139",
+    "title": "区间内的真素数",
+    "math_topics": ["素数判定", "反序数", "区间枚举"],
+    "min_grade": "5下",
+    "verdict": "剔除",
+    "reason": "真素数定义依赖素数判定，属5下",
+    "py_focus": "反转+判素"
+  },
+  {
+    "pid": "B2140",
+    "title": "二进制分类",
+    "math_topics": ["二进制表示", "进制转换", "计数比较"],
+    "min_grade": "初中",
+    "verdict": "剔除",
+    "reason": "必须理解二进制位表示，属初中进制",
+    "py_focus": "bin 与位计数"
+  },
+  {
+    "pid": "B2141",
+    "title": "确定进制",
+    "math_topics": ["进制转换", "进制枚举", "位权展开"],
+    "min_grade": "初中",
+    "verdict": "剔除",
+    "reason": "要按位权换算进制并枚举，属初中",
+    "py_focus": "进制枚举+换算"
+  },
+  {
+    "pid": "B2142",
+    "title": "求 1+2+3+...+N 的值",
+    "math_topics": ["连加求和", "递归"],
+    "min_grade": "3上",
+    "verdict": "保留",
+    "reason": "只需连加，万以内加法即可理解",
+    "py_focus": "递归累加"
+  },
+  {
+    "pid": "B2143",
+    "title": "进制转换",
+    "math_topics": ["进制转换", "整除取余", "递归"],
+    "min_grade": "初中",
+    "verdict": "剔除",
+    "reason": "十进制转任意进制，属初中进制内容",
+    "py_focus": "递归取余法"
+  },
+  {
+    "pid": "B2144",
+    "title": "阿克曼（Ackermann）函数",
+    "math_topics": ["递归", "函数定义", "分段函数"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "纯递归按定义模拟，无额外数学概念",
+    "py_focus": "递归实现"
+  },
+  {
+    "pid": "B2145",
+    "title": "digit 函数",
+    "math_topics": ["数位", "整除取模", "递归"],
+    "min_grade": "3上",
+    "verdict": "保留",
+    "reason": "取右起第k位，只需数位与整除取余",
+    "py_focus": "整除取模拆位"
+  }
+]

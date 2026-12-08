@@ -1,0 +1,110 @@
+[
+  {
+    "pid": "B2058",
+    "title": "奥运奖牌计数",
+    "math_topics": ["数据累加", "分组统计"],
+    "min_grade": "3上",
+    "verdict": "保留",
+    "reason": "逐日累加金银铜,仅需加法",
+    "py_focus": "循环累加"
+  },
+  {
+    "pid": "B2059",
+    "title": "奇数求和",
+    "math_topics": ["奇数判断", "区间求和"],
+    "min_grade": "3上",
+    "verdict": "保留",
+    "reason": "判断奇数再累加,只需加法",
+    "py_focus": "条件判断循环"
+  },
+  {
+    "pid": "B2060",
+    "title": "满足条件的数累加",
+    "math_topics": ["整除判断", "条件累加"],
+    "min_grade": "4上",
+    "verdict": "保留",
+    "reason": "用余数判整除,两位数除法属4上",
+    "py_focus": "取模筛选"
+  },
+  {
+    "pid": "B2061",
+    "title": "整数的个数",
+    "math_topics": ["计数统计", "数组遍历"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "纯计数统计,不涉及数学概念",
+    "py_focus": "计数遍历"
+  },
+  {
+    "pid": "B2087",
+    "title": "与指定数字相同的数的个数",
+    "math_topics": ["查找计数", "数组遍历"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "统计等于指定值的个数,纯编程",
+    "py_focus": "遍历比较"
+  },
+  {
+    "pid": "B2062",
+    "title": "乘方计算",
+    "math_topics": ["乘方", "幂运算"],
+    "min_grade": "初中",
+    "verdict": "剔除",
+    "reason": "乘方概念初中才学,明确超纲",
+    "py_focus": "循环连乘"
+  },
+  {
+    "pid": "B2063",
+    "title": "人口增长问题",
+    "math_topics": ["百分数", "复利增长"],
+    "min_grade": "6上",
+    "verdict": "剔除",
+    "reason": "每年0.1%复利增长属百分数",
+    "py_focus": "循环乘小数"
+  },
+  {
+    "pid": "B2064",
+    "title": "斐波那契数列",
+    "math_topics": ["数列递推", "累加"],
+    "min_grade": "3上",
+    "verdict": "保留",
+    "reason": "前两项相加递推,只用到加法",
+    "py_focus": "递推循环"
+  },
+  {
+    "pid": "B2065",
+    "title": "鸡尾酒疗法",
+    "math_topics": ["百分数", "有效率比较"],
+    "min_grade": "6上",
+    "verdict": "剔除",
+    "reason": "有效率百分数比较属6上",
+    "py_focus": "比例计算比较"
+  },
+  {
+    "pid": "B2066",
+    "title": "救援",
+    "math_topics": ["平面直角坐标系", "两点间距离", "根号"],
+    "min_grade": "初中",
+    "verdict": "剔除",
+    "reason": "坐标系求距离需根号,属初中",
+    "py_focus": "坐标计算时间"
+  },
+  {
+    "pid": "P1089",
+    "title": "津津的储蓄计划",
+    "math_topics": ["模拟记账", "整数拆分", "百分数"],
+    "min_grade": "6上",
+    "verdict": "选做",
+    "reason": "模拟记账为主,20%返还属6上",
+    "py_focus": "逐月模拟"
+  },
+  {
+    "pid": "B2067",
+    "title": "药房管理",
+    "math_topics": ["模拟", "减法累减"],
+    "min_grade": "3上",
+    "verdict": "保留",
+    "reason": "库存减法模拟,只需减法比较",
+    "py_focus": "模拟条件判断"
+  }
+]

@@ -1,0 +1,110 @@
+[
+  {
+    "pid": "B2013",
+    "title": "温度表达转化",
+    "math_topics": ["小数除法", "公式代入", "小数位数"],
+    "min_grade": "4下",
+    "verdict": "保留",
+    "reason": "读公式代值，Python算小数，重格式化",
+    "py_focus": "浮点运算与格式化"
+  },
+  {
+    "pid": "B2014",
+    "title": "与圆相关的计算",
+    "math_topics": ["圆周长", "圆面积", "圆周率"],
+    "min_grade": "6上",
+    "verdict": "剔除",
+    "reason": "圆的周长与面积属6上内容，超纲",
+    "py_focus": "圆面积计算"
+  },
+  {
+    "pid": "B2015",
+    "title": "计算并联电阻的阻值",
+    "math_topics": ["倒数", "小数除法", "公式代入"],
+    "min_grade": "5上",
+    "verdict": "选做",
+    "reason": "需理解倒数与小数除法，属5上",
+    "py_focus": "浮点倒数运算"
+  },
+  {
+    "pid": "B2016",
+    "title": "浮点数向零舍入",
+    "math_topics": ["取整", "正负号", "类型转换"],
+    "min_grade": "4下",
+    "verdict": "保留",
+    "reason": "向零取整，负数仅作符号判断，编程为主",
+    "py_focus": "取整与符号处理"
+  },
+  {
+    "pid": "B2017",
+    "title": "打印 ASCII 码",
+    "math_topics": ["字符编码", "ASCII", "输入输出"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "纯字符编码输出，无数学概念要求",
+    "py_focus": "ord 函数"
+  },
+  {
+    "pid": "B2018",
+    "title": "打印字符",
+    "math_topics": ["字符编码", "ASCII", "输入输出"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "编码转字符，纯编程无数学门槛",
+    "py_focus": "chr 函数"
+  },
+  {
+    "pid": "B2019",
+    "title": "整型与布尔型的转换",
+    "math_topics": ["布尔值", "类型转换", "逻辑判断"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "考布尔与整数转换，纯编程题",
+    "py_focus": "布尔类型转换"
+  },
+  {
+    "pid": "B2020",
+    "title": "分糖果",
+    "math_topics": ["整数除法", "取余", "模拟"],
+    "min_grade": "3下",
+    "verdict": "保留",
+    "reason": "均分三份用除法取余，3下已学",
+    "py_focus": "模拟与取余"
+  },
+  {
+    "pid": "B2021",
+    "title": "输出保留 3 位小数的浮点数",
+    "math_topics": ["浮点数", "小数位数", "格式化输出"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "只考保留小数位输出，无数学概念",
+    "py_focus": "格式化输出"
+  },
+  {
+    "pid": "B2022",
+    "title": "输出保留 12 位小数的浮点数",
+    "math_topics": ["浮点数", "小数位数", "格式化输出"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "仅保留12位小数输出，纯格式题",
+    "py_focus": "格式化输出"
+  },
+  {
+    "pid": "B2023",
+    "title": "空格分隔输出",
+    "math_topics": ["数据类型", "空格分隔", "格式化输出"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "多类型读入输出，无数学要求",
+    "py_focus": "多类型输入输出"
+  },
+  {
+    "pid": "B2024",
+    "title": "输出浮点数",
+    "math_topics": ["浮点数", "科学计数法", "格式控制"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "四种浮点输出格式，纯编程题",
+    "py_focus": "printf 格式控制"
+  }
+]

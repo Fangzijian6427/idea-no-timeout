@@ -1,0 +1,632 @@
+/* ============================================================
+ * 学生学习规划报告 · 版式（阶段级：左「学什么」右「数学」）
+ * 主题：米色纸感 + 深墨字 + 金线；重点放大、加粗、加深
+ * ============================================================ */
+:root {
+    --gold: #a07c45;
+    --gold-deep: #85632f;
+    --gold-soft: #b99b6d;
+    --gold-faint: #f3ebdb;
+    --ink: #1f1b15;
+    --ink-2: #3a332a;
+    --ink-3: #6a6156;
+    --line: #e2dbcd;
+    --line-strong: #cfc5b2;
+    --paper: #fffdf8;
+}
+
+/* 覆写原模板偏小偏浅的标题 */
+.section-title {
+    font-size: 1.3rem !important;
+    font-weight: 700 !important;
+    letter-spacing: .12em !important;
+    color: var(--ink) !important;
+}
+
+.section-number {
+    font-size: 1.9rem !important;
+    color: var(--gold-deep) !important;
+}
+
+.section-hint {
+    font-size: 13px !important;
+    color: var(--ink-3) !important;
+}
+
+.form-label {
+    font-size: 13px !important;
+    font-weight: 600;
+    color: var(--ink-2) !important;
+}
+
+/* 无编号分区的视觉锚点与编号分区左边缘对齐 */
+.section-header-noindex::before {
+    width: 34px !important;
+}
+
+/* ---------- 空态 ---------- */
+.empty-hint {
+    padding: 18px 20px;
+    border: 1px dashed var(--gold-soft);
+    border-radius: 4px;
+    color: var(--ink-3);
+    font-size: 14.5px;
+    background: #fbf9f4;
+}
+
+/* ---------- 概况 ---------- */
+.stat-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.stat-tile {
+    background: var(--paper);
+    padding: 16px 18px 18px;
+}
+
+.stat-k {
+    font-size: 12px;
+    letter-spacing: 1.6px;
+    color: var(--gold-deep);
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.stat-v {
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.overview-lead {
+    margin: 18px 0 6px;
+    font-size: 16px;
+    line-height: 1.95;
+    color: var(--ink-2);
+}
+
+.overview-note {
+    margin: 12px 0 0;
+    font-size: 14px;
+    color: var(--ink-3);
+    padding-left: 12px;
+    border-left: 2px solid var(--gold-soft);
+    line-height: 1.8;
+}
+
+/* ---------- 路线条 ---------- */
+.route-rail {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.rail-item {
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 11px 12px 12px;
+    background: #faf7ef;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.rail-id {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: var(--gold-deep);
+}
+
+.rail-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    white-space: normal;
+    overflow: hidden;
+    text-overflow: clip;
+    line-height: 1.35;
+}
+
+.rail-state {
+    font-size: 12.5px;
+    color: #8d8375;
+}
+
+.rail-item.is-done {
+    border-color: #c9d6bc;
+    background: #f8fbf3;
+}
+
+.rail-item.is-done .rail-state {
+    color: #5f7d4c;
+    font-weight: 700;
+}
+
+.rail-item.is-now {
+    border-color: var(--gold);
+    background: #fff;
+    box-shadow: inset 0 -3px 0 var(--gold);
+}
+
+.rail-item.is-now .rail-state {
+    color: var(--gold-deep);
+    font-weight: 700;
+}
+
+/* ---------- 阶段卡 ---------- */
+.stage-card {
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--gold-soft);
+    border-radius: 5px;
+    background: var(--paper);
+    overflow: hidden;
+}
+
+.stage-card.role-completed {
+    border-left-color: #93ac80;
+}
+
+.stage-card.role-current {
+    border-left-color: var(--gold);
+    box-shadow: 0 1px 0 var(--gold-faint);
+}
+
+.stage-card.role-next {
+    border-left-color: var(--line-strong);
+}
+
+.stage-card-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 16px 20px 14px;
+    border-bottom: 1px solid var(--line);
+    background: #f8f4ea;
+    flex-wrap: wrap;
+}
+
+.stage-role {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: #fff;
+    background: var(--gold);
+    padding: 3px 8px;
+    border-radius: 3px;
+}
+
+.stage-card.role-completed .stage-role {
+    background: #7d9a6a;
+}
+
+.stage-card.role-next .stage-role {
+    background: #8a8175;
+}
+
+.stage-id {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gold-deep);
+    letter-spacing: 1.5px;
+}
+
+.stage-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: .04em;
+    margin: 0;
+}
+
+.stage-meta {
+    margin-left: auto;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink-3);
+}
+
+.stage-lead {
+    margin: 16px 20px 2px;
+    font-size: 16.5px;
+    line-height: 1.85;
+    color: var(--ink);
+    font-weight: 600;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold);
+}
+
+.stage-tips {
+    margin: 0 20px 18px;
+    padding: 10px 14px 12px;
+    background: #fbf8f0;
+    border: 1px dashed var(--gold-soft);
+    border-radius: 4px;
+}
+
+.stage-tips h5 {
+    margin: 0 0 6px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    color: var(--gold-deep);
+}
+
+.stage-tips ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.stage-tips li {
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: var(--ink-3);
+}
+
+/* 两栏：左「学什么」 右「数学」 */
+.stage-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, .78fr);
+    align-items: start; /* 两栏各自按内容高度，避免短的一栏被拉出大片空白 */
+    gap: 30px;
+    padding: 18px 20px 20px;
+}
+
+.col-title {
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13.5px;
+    letter-spacing: .18em;
+    color: var(--gold-deep);
+    font-weight: 700;
+}
+
+.learn-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.learn-item {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px dashed #ece5d6;
+}
+
+.learn-item:last-child {
+    border-bottom: none;
+    padding-bottom: 2px;
+}
+
+.pt-num {
+    flex: none;
+    width: 24px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold-soft);
+    line-height: 1.55;
+    padding-top: 2px;
+}
+
+.pt-body {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.pt-title {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.55;
+    color: var(--ink);
+}
+
+.pt-desc {
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: #5c5449;
+}
+
+.math-note {
+    margin: 12px 0 0;
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: #6a6156;
+    padding: 10px 12px;
+    background: #f8f4ea;
+    border-radius: 4px;
+}
+
+.math-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+}
+
+.math-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 9px 11px;
+    background: #faf7ef;
+}
+
+.math-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink-2);
+}
+
+.math-desc {
+    display: block;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--ink-3);
+    font-weight: 400;
+    margin-top: 2px;
+}
+
+.grade-badge {
+    flex: none;
+    font-size: 12px;
+    font-weight: 700;
+    color: #7a5a28;
+    background: #f0e3c9;
+    border-radius: 3px;
+    padding: 2px 7px;
+    white-space: nowrap;
+}
+
+/* ---------- 学完能做什么 ---------- */
+.ability-lead {
+    margin: 0 0 14px;
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: var(--ink-3);
+    padding-left: 12px;
+    border-left: 2px solid var(--gold-soft);
+}
+
+.ability-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+}
+
+.ability-card {
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--gold-soft);
+    border-radius: 4px;
+    padding: 16px 18px 18px;
+    background: var(--paper);
+}
+
+.ability-card h4 {
+    margin: 0 0 12px;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: .04em;
+}
+
+.ability-card ul {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 7px;
+}
+
+.ability-card li {
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--ink-2);
+}
+
+.next-cpp {
+    margin-top: 16px;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--gold);
+    border-radius: 4px;
+    padding: 10px 20px 14px;
+    background: #faf7ef;
+}
+
+.next-cpp h4 {
+    margin: 8px 0 7px;
+    font-size: 15.5px;
+    color: var(--ink);
+}
+
+.next-cpp p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.95;
+    color: var(--ink-2);
+}
+
+/* ---------- 竞赛 ---------- */
+.contest-toggle {
+    display: inline-block;
+    margin-bottom: 12px;
+    font-size: 13.5px;
+    color: var(--ink-3);
+    cursor: pointer;
+    user-select: none;
+}
+
+.contest-toggle input {
+    accent-color: var(--gold);
+    vertical-align: -2px;
+}
+
+.contest-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 4px 16px;
+}
+
+.contest-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--line);
+    min-width: 0;
+}
+
+/* 覆写旧模板的深色月份徽章（旧样式残留背景色导致棕字压深底看不清） */
+.contest-month {
+    flex: none;
+    width: 44px;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold-deep);
+    background: transparent;
+    padding: 0;
+    text-align: left;
+    border-radius: 0;
+    line-height: 1.5;
+    letter-spacing: .02em;
+}
+
+.contest-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.contest-name {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink-2);
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+}
+
+.contest-org {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ink-3);
+}
+
+.contest-fit {
+    flex: none;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--gold-deep);
+    border: 1px solid var(--gold-soft);
+    border-radius: 3px;
+    padding: 2px 6px;
+}
+
+.contest-fit.lv-national {
+    color: #7a5a28;
+    background: #f0e3c9;
+    border-color: #d8bf93;
+}
+
+.contest-fit.lv-provincial {
+    color: #4f6b45;
+    background: #eef4e6;
+    border-color: #b9cda8;
+}
+
+/* ---------- 提示条 ---------- */
+.toast {
+    position: fixed;
+    left: 50%;
+    top: auto !important;
+    bottom: 36px;
+    transform: translate(-50%, 12px);
+    background: var(--ink);
+    color: #f7f3e9;
+    font-size: 14px;
+    padding: 10px 20px;
+    border-radius: 4px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s, transform .25s;
+    z-index: 1200;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width: 1100px) {
+    .stat-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stage-cols {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .route-rail {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ---------- 打印 / 另存 PDF ---------- */
+@media print {
+    body {
+        background: #fff;
+    }
+
+    .form-header,
+    .stage-card-head,
+    .stat-tile,
+    .math-chip,
+    .stage-tips,
+    .ability-card,
+    .next-cpp,
+    .empty-hint,
+    .contest-fit {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .toast {
+        display: none !important;
+    }
+
+    .form-header,
+    .stage-card-head,
+    .ability-card,
+    .contest-row {
+        break-inside: avoid;
+    }
+
+    .stage-card {
+        break-inside: auto;
+    }
+}

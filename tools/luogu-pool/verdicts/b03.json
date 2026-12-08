@@ -1,0 +1,122 @@
+[
+  {
+    "pid": "P1085",
+    "title": "不高兴的津津",
+    "chapter": "循环结构",
+    "math_grade": "3上",
+    "readable": 4,
+    "py_level": "入门",
+    "verdict": "收",
+    "reason": "每天两段上课时间相加与8比较，循环7次找最大值并取最早的一天，只用到加法和比较"
+  },
+  {
+    "pid": "P1909",
+    "title": "买铅笔",
+    "chapter": "循环结构",
+    "math_grade": "4上",
+    "readable": 4,
+    "py_level": "入门+",
+    "verdict": "收",
+    "reason": "三种包装分别算够n支要买几份（除法有余数要向上取整）再比总价，是单价×数量的应用"
+  },
+  {
+    "pid": "P5717",
+    "title": "三角形分类",
+    "chapter": "分支结构",
+    "math_grade": "4下",
+    "readable": 3,
+    "py_level": "入门+",
+    "verdict": "备选",
+    "reason": "三角形分类是四年级下册内容，但判锐角/直角/钝角要用两短边平方和与长边平方比较，本质是勾股定理，只能照提示套"
+  },
+  {
+    "pid": "P1422",
+    "title": "小玉家的电费",
+    "chapter": "分支结构",
+    "math_grade": "4下",
+    "readable": 3,
+    "py_level": "入门+",
+    "verdict": "备选",
+    "reason": "阶梯电价要按150、400千瓦时分成三段累加，单价是0.4463这类四位小数，还要保留一位小数输出"
+  },
+  {
+    "pid": "P1424",
+    "title": "小鱼的航程（改进版）",
+    "chapter": "循环结构",
+    "math_grade": "4上",
+    "readable": 5,
+    "py_level": "入门",
+    "verdict": "收",
+    "reason": "从周x起数n天，用7天一周的循环判断周末休息，工作日累加250公里，只用到余数和加法"
+  },
+  {
+    "pid": "P1888",
+    "title": "三角函数",
+    "chapter": "循环结构",
+    "math_grade": "初中",
+    "readable": 2,
+    "py_level": "普及-",
+    "verdict": "不收",
+    "reason": "要理解勾股数、较小锐角的正弦值和分数约分，属初中三角函数与数论内容"
+  },
+  {
+    "pid": "P1046",
+    "title": "陶陶摘苹果",
+    "chapter": "列表",
+    "math_grade": "3上",
+    "readable": 5,
+    "py_level": "入门",
+    "verdict": "收",
+    "reason": "把10个苹果高度存进列表，与伸手高度加板凳30厘米比较后计数，只有加法和比较"
+  },
+  {
+    "pid": "P4414",
+    "title": "ABC",
+    "chapter": "列表",
+    "math_grade": "3上",
+    "readable": 4,
+    "py_level": "入门+",
+    "verdict": "备选",
+    "reason": "要把三个数从小到大排序，再按字母A/B/C的顺序对应输出，涉及排序和下标映射"
+  },
+  {
+    "pid": "P1055",
+    "title": "ISBN 号码",
+    "chapter": "字符串",
+    "math_grade": "4上",
+    "readable": 3,
+    "py_level": "入门+",
+    "verdict": "备选",
+    "reason": "要拆字符串取出9个数字，按1~9加权求和再对11取余，余数为10时输出X，规则绕"
+  },
+  {
+    "pid": "P5718",
+    "title": "找最小值",
+    "chapter": "循环结构",
+    "math_grade": "3上",
+    "readable": 5,
+    "py_level": "入门",
+    "verdict": "收",
+    "reason": "读入n个数，边读边和当前最小值比较，只用到大小比较"
+  },
+  {
+    "pid": "P5719",
+    "title": "分类平均",
+    "chapter": "循环结构",
+    "math_grade": "4下",
+    "readable": 4,
+    "py_level": "入门",
+    "verdict": "收",
+    "reason": "把1~n中能被k整除与不能整除的数分成两组，分别求平均数并保留一位小数，平均数是四年级下册内容"
+  },
+  {
+    "pid": "P5720",
+    "title": "一尺之棰",
+    "chapter": "循环结构",
+    "math_grade": "4上",
+    "readable": 4,
+    "py_level": "入门",
+    "verdict": "收",
+    "reason": "每天把木棍长度除以2向下取整，用while循环数到长度变成1，只用到除法和取整"
+  }
+]

@@ -1,0 +1,22 @@
+# 锁定缓存（普通权限删不掉，不上传）
+.tmp_zstd_locked/
+output/_archive/_locked-cache/
+
+# PDF 生成过程残留的 Chrome 配置（成品在 out/ 和 pages/，不受影响）
+output/00-请勿删除-qilu-review-2026/build/chrome-profile/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# WorkBuddy 本地工作数据
+.workbuddy/
+
+# 临时文件
+.tmp*/
+_pending-delete/
+*.swp
+*~
+.DS_Store
+Thumbs.db

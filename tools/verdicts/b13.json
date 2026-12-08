@@ -1,0 +1,110 @@
+[
+  {
+    "pid": "B2127",
+    "title": "求正整数 2 和 n 之间的完全数",
+    "math_topics": ["完全数", "因数", "枚举求和"],
+    "min_grade": "5下",
+    "verdict": "剔除",
+    "reason": "需懂因数与完全数，属5下",
+    "py_focus": "双重循环求因数和"
+  },
+  {
+    "pid": "B2128",
+    "title": "素数个数",
+    "math_topics": ["质数", "素数判定", "计数"],
+    "min_grade": "5下",
+    "verdict": "剔除",
+    "reason": "判定质数属5下内容，超纲",
+    "py_focus": "试除法判素数"
+  },
+  {
+    "pid": "B2129",
+    "title": "最大数 max(x,y,z)",
+    "math_topics": ["三数比较", "自定义函数", "四则运算"],
+    "min_grade": "4下",
+    "verdict": "保留",
+    "reason": "核心是函数定义，算术不超纲",
+    "py_focus": "def函数求三数最大"
+  },
+  {
+    "pid": "B2130",
+    "title": "简单算术表达式求值",
+    "math_topics": ["整数四则运算", "取余", "字符串解析"],
+    "min_grade": "4上",
+    "verdict": "保留",
+    "reason": "两位整数四则，重点解析字符串",
+    "py_focus": "分割字符串与运算"
+  },
+  {
+    "pid": "B2157",
+    "title": "短信计费",
+    "math_topics": ["向上取整", "除法与余数", "单价总价"],
+    "min_grade": "3下",
+    "verdict": "保留",
+    "reason": "每70字一条，取整后按条计费",
+    "py_focus": "向上取整累加"
+  },
+  {
+    "pid": "B2131",
+    "title": "甲流病人初筛",
+    "math_topics": ["小数比较", "条件判断", "计数"],
+    "min_grade": "3下",
+    "verdict": "保留",
+    "reason": "按体温超37.5且咳嗽筛选",
+    "py_focus": "循环读入条件计数"
+  },
+  {
+    "pid": "P1308",
+    "title": "[NOIP2011 普及组] 统计单词数",
+    "math_topics": ["字符串查找", "大小写转换", "单词边界"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "纯字符串匹配与定位",
+    "py_focus": "split与find定位"
+  },
+  {
+    "pid": "P1540",
+    "title": "[NOIP2010 提高组] 机器翻译",
+    "math_topics": ["队列模拟", "缓存替换", "计数"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "队列模拟缓存，无数学知识",
+    "py_focus": "队列模拟"
+  },
+  {
+    "pid": "P1079",
+    "title": "[NOIP2012 提高组] Vigenère 密码",
+    "math_topics": ["字符移位", "模运算", "字符串"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "字母前后移位复原，只需取模",
+    "py_focus": "ord/chr 偏移"
+  },
+  {
+    "pid": "B2132",
+    "title": "素数对",
+    "math_topics": ["质数", "素数对", "枚举"],
+    "min_grade": "5下",
+    "verdict": "剔除",
+    "reason": "需质数与素数对概念，5下",
+    "py_focus": "素数表配对"
+  },
+  {
+    "pid": "B2133",
+    "title": "我家的门牌号",
+    "math_topics": ["等差数列求和", "枚举", "整数除法"],
+    "min_grade": "4下",
+    "verdict": "保留",
+    "reason": "枚举户数与门牌号，循环求和",
+    "py_focus": "双重循环枚举"
+  },
+  {
+    "pid": "B2134",
+    "title": "质数的和与积",
+    "math_topics": ["质数", "两数和积", "枚举"],
+    "min_grade": "5下",
+    "verdict": "剔除",
+    "reason": "依赖质数判断，属5下内容",
+    "py_focus": "素数枚举优化"
+  }
+]

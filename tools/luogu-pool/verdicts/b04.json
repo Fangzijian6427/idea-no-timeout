@@ -1,0 +1,122 @@
+[
+  {
+    "pid": "P5721",
+    "title": "【深基4.例6】数字直角三角形",
+    "chapter": "循环结构",
+    "math_grade": "无",
+    "readable": 5,
+    "py_level": "入门",
+    "verdict": "收",
+    "reason": "只按行输出 1 到 n 个数并补前导零成两位，无数学知识，练双重循环与格式化输出"
+  },
+  {
+    "pid": "P1009",
+    "title": "[NOIP 1998 普及组] 阶乘之和",
+    "chapter": "循环结构",
+    "math_grade": "5下",
+    "readable": 3,
+    "py_level": "更难",
+    "verdict": "不收",
+    "reason": "50 的阶乘和远超长整型，必须写高精度乘法与加法，属高精度专题而非入门循环"
+  },
+  {
+    "pid": "P1980",
+    "title": "[NOIP 2013 普及组] 计数问题",
+    "chapter": "循环结构",
+    "math_grade": "无",
+    "readable": 4,
+    "py_level": "入门+",
+    "verdict": "收",
+    "reason": "枚举 1 到 n 把每个数转成字符串数字符 x 出现次数，只是简单计数；n 到 10^6 注意循环要写成 range 而非字符串拼接"
+  },
+  {
+    "pid": "P1035",
+    "title": "[NOIP 2002 普及组] 级数求和",
+    "chapter": "循环结构",
+    "math_grade": "5下",
+    "readable": 3,
+    "py_level": "入门+",
+    "verdict": "备选",
+    "reason": "要累加 1+1/2+1/3+… 直到超过 k，涉及分数与级数（五下），但循环框架只是 while 加浮点数，孩子勉强能做"
+  },
+  {
+    "pid": "P2669",
+    "title": "[NOIP 2015 普及组] 金币",
+    "chapter": "循环结构",
+    "math_grade": "无",
+    "readable": 4,
+    "py_level": "入门+",
+    "verdict": "收",
+    "reason": "按「连续 n 天每天 n 枚」的规律发工资，用外层天数递增、内层天数累加即可，只有加法与计数"
+  },
+  {
+    "pid": "P5722",
+    "title": "【深基4.例11】数列求和",
+    "chapter": "循环结构",
+    "math_grade": "无",
+    "readable": 5,
+    "py_level": "入门",
+    "verdict": "收",
+    "reason": "题目明确禁止用等差数列公式，只能写 for 循环累加 1 到 n，n≤100，是循环最标准的入门题"
+  },
+  {
+    "pid": "P5723",
+    "title": "【深基4.例13】质数口袋",
+    "chapter": "循环结构",
+    "math_grade": "5下",
+    "readable": 4,
+    "py_level": "入门+",
+    "verdict": "不收",
+    "reason": "核心是质数判定并从小到大累加质数，必须先理解质数与因数，超四年级下册口径"
+  },
+  {
+    "pid": "P1217",
+    "title": "[USACO1.5] 回文质数 Prime Palindromes",
+    "chapter": "循环结构",
+    "math_grade": "5下",
+    "readable": 2,
+    "py_level": "普及-",
+    "verdict": "不收",
+    "reason": "要同时判回文与质数，范围到一亿，朴素枚举会超时，需要构造回文或筛法，属普及-算法题"
+  },
+  {
+    "pid": "P1423",
+    "title": "小玉在游泳",
+    "chapter": "循环结构",
+    "math_grade": "5上",
+    "readable": 4,
+    "py_level": "入门+",
+    "verdict": "备选",
+    "reason": "每步距离是上一步的 98%（小数乘法，五上），用 while 累加距离直到超过 s，题面故事简单可以读"
+  },
+  {
+    "pid": "P1307",
+    "title": "[NOIP 2011 普及组] 数字反转",
+    "chapter": "字符串",
+    "math_grade": "6下",
+    "readable": 3,
+    "py_level": "入门+",
+    "verdict": "备选",
+    "reason": "要处理负号、反转后的前导零和 N=0 三种特例，出现负数概念；可先转字符串再反转，逻辑不难但题面要点多"
+  },
+  {
+    "pid": "P1720",
+    "title": "月落乌啼算钱（斐波那契数列）",
+    "chapter": "函数与递归",
+    "math_grade": "初中",
+    "readable": 2,
+    "py_level": "入门+",
+    "verdict": "不收",
+    "reason": "题干给出含根号与乘方的斐波那契通项公式，需理解根号、乘方与实数取整，严重超纲；虽可改写成递推绕过，但题面读不懂"
+  },
+  {
+    "pid": "P5724",
+    "title": "【深基4.习5】求极差 / 最大跨度值 / 最大值和最小值的差",
+    "chapter": "列表",
+    "math_grade": "无",
+    "readable": 5,
+    "py_level": "入门",
+    "verdict": "收",
+    "reason": "读入 n 个整数存进列表，求最大值减最小值，只需比较与减法，是列表入门的好题"
+  }
+]

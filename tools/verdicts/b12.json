@@ -1,0 +1,110 @@
+[
+  {
+    "pid": "B2116",
+    "title": "加密的病历单",
+    "math_topics": ["字母表循环移位", "字符串逆序", "大小写转换"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "字符移位逆序，无数学概念",
+    "py_focus": "遍历+ASCII运算"
+  },
+  {
+    "pid": "B2117",
+    "title": "整理药名",
+    "math_topics": ["大小写转换", "字符串遍历"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "仅首字母大写规范化",
+    "py_focus": "str.upper/lower"
+  },
+  {
+    "pid": "B2118",
+    "title": "验证子串",
+    "math_topics": ["子串判断", "字符串匹配"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "子串判断，纯字符串匹配",
+    "py_focus": "in 判断子串"
+  },
+  {
+    "pid": "B2119",
+    "title": "删除单词后缀",
+    "math_topics": ["后缀判断", "字符串截取"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "后缀判断加切片，无数学",
+    "py_focus": "endswith 与切片"
+  },
+  {
+    "pid": "B2120",
+    "title": "单词的长度",
+    "math_topics": ["字符串分割", "长度统计"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "按空格切分并统计长度",
+    "py_focus": "split 与 len"
+  },
+  {
+    "pid": "B2121",
+    "title": "最长最短单词",
+    "math_topics": ["字符串分割", "最值比较"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "切分单词比长短，纯编程",
+    "py_focus": "split+max/min"
+  },
+  {
+    "pid": "B2122",
+    "title": "单词翻转",
+    "math_topics": ["单词分割", "字符串逆序"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "未核实：切分后倒序输出",
+    "py_focus": "split 与切片[::-1]"
+  },
+  {
+    "pid": "B2123",
+    "title": "字符串p型编码",
+    "math_topics": ["连续段统计", "字符串遍历", "模拟"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "未核实：统计连续相同字符段",
+    "py_focus": "分组计数循环"
+  },
+  {
+    "pid": "B2124",
+    "title": "判断字符串是否为回文",
+    "math_topics": ["回文判断", "双指针"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "未核实：回文判断，无数学",
+    "py_focus": "s == s[::-1]"
+  },
+  {
+    "pid": "B2125",
+    "title": "最高分数的学生姓名",
+    "math_topics": ["读入处理", "最值比较"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "未核实：读入分数取最高者",
+    "py_focus": "读入与 max 比较"
+  },
+  {
+    "pid": "B2126",
+    "title": "连续出现的字符",
+    "math_topics": ["连续段计数", "字符串遍历"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "未核实：数连续出现次数",
+    "py_focus": "计数循环与判断"
+  },
+  {
+    "pid": "B2156",
+    "title": "最长单词2",
+    "math_topics": ["单词分割", "最值比较"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "未核实：切分后取最长单词",
+    "py_focus": "split 与最长比较"
+  }
+]

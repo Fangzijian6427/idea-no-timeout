@@ -1,0 +1,420 @@
+/* ============================================================
+ * 扩展样式（单元卡 / 题号 / 进度 / 讲解模式 / 打印）
+ * 沿用原页面的米色纸感 + 金色细线
+ * ============================================================ */
+/* ---------- 阶段卡头部补充 ---------- */
+.stage-block-meta {
+    margin-left: auto;
+    font-size: 12.5px;
+    color: #6b6257;
+    letter-spacing: .3px;
+}
+
+.stage-block-pos {
+    font-size: 12px;
+    color: #b08d57;
+    border: 1px solid #d9c39a;
+    border-radius: 999px;
+    padding: 1px 9px;
+    margin-left: 10px;
+    white-space: nowrap;
+}
+
+.stage-outline {
+    margin: 10px 0 4px;
+    padding: 12px 16px 12px 30px;
+    background: #fbf9f4;
+    border-left: 2px solid #d9c39a;
+    border-radius: 2px;
+}
+
+.stage-outline li {
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: #4a443b;
+}
+
+/* ---------- 单元卡 ---------- */
+.unit-list {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.unit-card {
+    border: 1px solid #e6e0d4;
+    border-radius: 6px;
+    padding: 14px 16px 10px;
+    background: #fffdf8;
+    transition: border-color .2s, background .2s;
+}
+
+.unit-card.is-done {
+    border-color: #cfdcc4;
+    background: #fbfdf8;
+}
+
+.unit-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+    border-bottom: 1px dashed #e6e0d4;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+}
+
+.unit-id {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #fff;
+    background: #b08d57;
+    border-radius: 3px;
+    padding: 1px 6px;
+}
+
+.unit-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #2f2b26;
+    letter-spacing: .4px;
+}
+
+.unit-meta {
+    font-size: 12px;
+    color: #6b6257;
+}
+
+.unit-check {
+    margin-left: auto;
+    font-size: 12px;
+    color: #6b6257;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.unit-check input {
+    accent-color: #7d9a6a;
+    width: 13px;
+    height: 13px;
+    cursor: pointer;
+}
+
+.unit-goal {
+    font-size: 13px;
+    color: #4a443b;
+    background: #f8f5ee;
+    border-radius: 3px;
+    padding: 6px 10px;
+    margin-bottom: 6px;
+}
+
+/* ---------- 知识点条目 ---------- */
+.unit-card .kp-list {
+    margin: 4px 0 6px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+.unit-card .kp-item {
+    min-width: 0;
+}
+
+.unit-card .kp-title {
+    font-size: 13.5px;
+}
+
+.unit-card .kp-desc {
+    font-size: 12.5px;
+    color: #6b6257;
+    line-height: 1.7;
+}
+
+.kp-item.is-math .kp-bullet {
+    background: #d9c39a;
+}
+
+/* ---------- 题号 / 年级徽章 ---------- */
+.pid-chips {
+    display: inline-flex;
+    gap: 4px;
+    margin-left: 8px;
+    flex-wrap: wrap;
+    vertical-align: middle;
+}
+
+.pid {
+    font-family: Consolas, "SFMono-Regular", Menlo, monospace;
+    font-size: 11.5px;
+    line-height: 1;
+    color: #b08d57;
+    border: 1px solid #d9c39a;
+    border-radius: 3px;
+    padding: 2px 5px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.pid:hover {
+    background: #b08d57;
+    color: #fff;
+    border-color: #b08d57;
+}
+
+.grade-badge {
+    font-size: 11px;
+    color: #8a6d3b;
+    background: #f3ead8;
+    border-radius: 3px;
+    padding: 1px 6px;
+    margin-left: 8px;
+    white-space: nowrap;
+}
+
+/* ---------- 代码块 ---------- */
+.code-block {
+    margin: 8px 0 4px;
+    padding: 10px 12px;
+    background: #2f2b26;
+    color: #f4efe4;
+    border-radius: 4px;
+    font-family: Consolas, "SFMono-Regular", Menlo, monospace;
+    font-size: 12.5px;
+    line-height: 1.7;
+    overflow-x: auto;
+    max-width: 660px;
+}
+
+.code-block code {
+    font-family: inherit;
+    white-space: pre;
+}
+
+/* ---------- 竞赛 ---------- */
+.contest-toggle {
+    margin-left: 12px;
+    font-size: 12.5px;
+    color: #6b6257;
+    cursor: pointer;
+    user-select: none;
+}
+
+.contest-toggle input {
+    accent-color: #b08d57;
+    vertical-align: -2px;
+}
+
+.contest-fit {
+    font-size: 11.5px;
+    color: #b08d57;
+    border: 1px solid #d9c39a;
+    border-radius: 3px;
+    padding: 1px 6px;
+}
+
+/* ---------- 讲解模式 ---------- */
+.present-overlay {
+    display: none;
+}
+
+body.mode-present {
+    overflow: hidden;
+}
+
+body.mode-present .page-header,
+body.mode-present .form-card,
+body.mode-present .button-group {
+    display: none !important;
+}
+
+body.mode-present .present-overlay {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: #fbf9f4;
+    flex-direction: column;
+}
+
+.present-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 40px;
+    border-bottom: 1px solid #e6e0d4;
+    background: #fffdf8;
+}
+
+.present-kicker {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #b08d57;
+    text-transform: uppercase;
+}
+
+.present-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: #2f2b26;
+    letter-spacing: .5px;
+}
+
+.present-step {
+    margin-left: auto;
+    font-size: 13px;
+    color: #6b6257;
+}
+
+.present-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 30px 40px 90px;
+}
+
+.present-body .stage-block {
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+.present-body .stage-block-desc,
+.present-body .unit-goal {
+    font-size: 15.5px;
+    line-height: 1.9;
+}
+
+.present-body .kp-list {
+    grid-template-columns: 1fr;
+}
+
+.present-body .kp-title {
+    font-size: 15.5px !important;
+}
+
+.present-body .kp-desc {
+    font-size: 14px !important;
+    line-height: 1.85 !important;
+}
+
+.present-body .stage-outline li {
+    font-size: 15px;
+    line-height: 2;
+}
+
+.present-body .code-block {
+    font-size: 14px;
+}
+
+.present-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 40px;
+    background: #fffdf8;
+    border-top: 1px solid #e6e0d4;
+}
+
+.present-bar .hint {
+    margin-right: auto;
+    font-size: 12px;
+    color: #6b6257;
+}
+
+.present-btn {
+    font-size: 13px;
+    padding: 7px 16px;
+    border: 1px solid #d9c39a;
+    background: #fff;
+    color: #2f2b26;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.present-btn:hover {
+    border-color: #b08d57;
+    color: #b08d57;
+}
+
+/* 讲解模式里的概况卡 */
+.present-summary {
+    max-width: 720px;
+    margin: 0 auto 18px;
+    border: 1px solid #e6e0d4;
+    border-left: 3px solid #b08d57;
+    background: #fffdf8;
+    border-radius: 4px;
+    padding: 6px 18px;
+}
+
+.ps-row {
+    display: flex;
+    gap: 16px;
+    padding: 9px 0;
+    border-bottom: 1px dashed #e6e0d4;
+    font-size: 14.5px;
+}
+
+.ps-row:last-child {
+    border-bottom: none;
+}
+
+.ps-k {
+    width: 96px;
+    color: #6b6257;
+    flex: none;
+}
+
+.ps-v {
+    color: #2f2b26;
+    font-weight: 600;
+}
+
+.present-lead {
+    max-width: 720px;
+    margin: 0 auto 12px;
+    font-size: 15px;
+    line-height: 1.95;
+    color: #4a443b;
+}
+
+.present-body .stage-outline {
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ---------- 打印 ---------- */
+@media print {
+    body {
+        background: #fff;
+    }
+
+    .button-group,
+    .present-overlay,
+    .toast,
+    .contest-toggle {
+        display: none !important;
+    }
+
+    .form-card {
+        box-shadow: none;
+        border: none;
+    }
+
+    .unit-card,
+    .stage-block {
+        break-inside: avoid;
+    }
+
+    a.pid {
+        color: #333;
+        border-color: #bbb;
+    }
+}

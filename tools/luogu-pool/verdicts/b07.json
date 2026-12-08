@@ -1,0 +1,122 @@
+[
+  {
+    "pid": "P1320",
+    "title": "压缩技术（续集版）",
+    "chapter": "字符串",
+    "math_grade": "无",
+    "readable": 4,
+    "py_level": "入门+",
+    "verdict": "收",
+    "reason": "只是逐行读入 0/1 点阵后统计连续相同字符的段数，纯计数无数学；需先从第一行长度推出 N"
+  },
+  {
+    "pid": "P1205",
+    "title": "[USACO1.2] 方块转换 Transformations",
+    "chapter": "列表",
+    "math_grade": "无",
+    "readable": 3,
+    "py_level": "普及-",
+    "verdict": "不收",
+    "reason": "7 种旋转与翻转要用二维数组逐条模拟并比对，规则多、代码量大，超出 Python 入门范围"
+  },
+  {
+    "pid": "P5733",
+    "title": "【深基6.例1】自动修正",
+    "chapter": "字符串",
+    "math_grade": "无",
+    "readable": 5,
+    "py_level": "入门",
+    "verdict": "收",
+    "reason": "把字符串里的小写字母变大写，一行代码就能完成，无数学、题面一句话"
+  },
+  {
+    "pid": "P1914",
+    "title": "小书童——凯撒密码",
+    "chapter": "字符串",
+    "math_grade": "无",
+    "readable": 5,
+    "py_level": "入门+",
+    "verdict": "收",
+    "reason": "每个字母后移 n 位、超过 z 回到 a，只需整除余数思想；无其他数学，题意直白"
+  },
+  {
+    "pid": "P1125",
+    "title": "[NOIP 2008 提高组] 笨小猴",
+    "chapter": "字符串",
+    "math_grade": "5下",
+    "readable": 4,
+    "py_level": "入门+",
+    "verdict": "不收",
+    "reason": "要统计字母出现次数并判断 maxn-minn 是否为质数，质数属于五年级下册因数与倍数"
+  },
+  {
+    "pid": "P1957",
+    "title": "口算练习题",
+    "chapter": "字符串",
+    "math_grade": "3下",
+    "readable": 4,
+    "py_level": "入门+",
+    "verdict": "收",
+    "reason": "只做加减乘，难点在读入 2 个或 3 个数据并拼出 5+8=13 后数字符个数，属字符串拼接"
+  },
+  {
+    "pid": "P5015",
+    "title": "[NOIP 2018 普及组] 标题统计",
+    "chapter": "字符串",
+    "math_grade": "无",
+    "readable": 5,
+    "py_level": "入门",
+    "verdict": "收",
+    "reason": "统计一行里除空格和换行外的字符个数，循环计数即可，无数学、题意最简单"
+  },
+  {
+    "pid": "P5734",
+    "title": "【深基6.例6】文字处理软件",
+    "chapter": "字符串",
+    "math_grade": "无",
+    "readable": 4,
+    "py_level": "入门+",
+    "verdict": "收",
+    "reason": "只有追加、截取、插入、查找四种操作，用字符串切片和 find 即可；无数学，但位置从 0 起要看清"
+  },
+  {
+    "pid": "P1308",
+    "title": "[NOIP 2011 普及组] 统计单词数",
+    "chapter": "字符串",
+    "math_grade": "无",
+    "readable": 3,
+    "py_level": "普及-",
+    "verdict": "备选",
+    "reason": "要整词匹配且不区分大小写，文章长达 10^6，首次出现位置还得把空格偏移算进去，容易写错"
+  },
+  {
+    "pid": "P1765",
+    "title": "手机",
+    "chapter": "字符串",
+    "math_grade": "无",
+    "readable": 4,
+    "py_level": "入门+",
+    "verdict": "收",
+    "reason": "按九宫格键盘把每个字母换成按键次数再累加，查表累加无数学；需看配图记住键盘布局"
+  },
+  {
+    "pid": "P3741",
+    "title": "小果的键盘",
+    "chapter": "字符串",
+    "math_grade": "无",
+    "readable": 4,
+    "py_level": "入门+",
+    "verdict": "收",
+    "reason": "n≤100 可直接枚举改哪一位再数 VK 个数，只考字符串扫描与计数，无数学"
+  },
+  {
+    "pid": "P1321",
+    "title": "单词覆盖还原",
+    "chapter": "字符串",
+    "math_grade": "无",
+    "readable": 4,
+    "py_level": "入门+",
+    "verdict": "备选",
+    "reason": "要想到按每个位置是否出现 b/o/y 来计数才能还原被覆盖的单词，思路较巧，不能直接数子串"
+  }
+]

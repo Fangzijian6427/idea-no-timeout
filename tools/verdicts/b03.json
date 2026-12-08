@@ -1,0 +1,110 @@
+[
+  {
+    "pid": "B2025",
+    "title": "输出字符菱形",
+    "math_topics": ["字符输出", "图形规律", "循环"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "纯输出题，按行打印星号菱形",
+    "py_focus": "打印与循环"
+  },
+  {
+    "pid": "B2026",
+    "title": "计算浮点数相除的余",
+    "math_topics": ["取余", "小数运算", "浮点精度"],
+    "min_grade": "3下",
+    "verdict": "选做",
+    "reason": "超纲点：小数取余与1e-5精度，可用int近似绕开",
+    "py_focus": "浮点取模与精度"
+  },
+  {
+    "pid": "B2027",
+    "title": "计算球的体积",
+    "math_topics": ["球体积公式", "乘方", "圆周率"],
+    "min_grade": "6下",
+    "verdict": "剔除",
+    "reason": "须用球体积公式与三次方，超三四年级",
+    "py_focus": "公式计算与格式化"
+  },
+  {
+    "pid": "B2028",
+    "title": "反向输出一个三位数",
+    "math_topics": ["数位", "整数反转", "字符串"],
+    "min_grade": "3上",
+    "verdict": "保留",
+    "reason": "认识百十个位，字符串倒序即可",
+    "py_focus": "字符串切片反转"
+  },
+  {
+    "pid": "B2029",
+    "title": "大象喝水",
+    "math_topics": ["圆柱体积", "单位换算", "进一取整"],
+    "min_grade": "6下",
+    "verdict": "剔除",
+    "reason": "须用圆柱体积公式，属6下内容",
+    "py_focus": "体积公式与向上取整"
+  },
+  {
+    "pid": "B2030",
+    "title": "计算线段长度",
+    "math_topics": ["两点间距离", "平面直角坐标系", "开方"],
+    "min_grade": "初中",
+    "verdict": "剔除",
+    "reason": "须用坐标系两点距离公式与开方",
+    "py_focus": "math.hypot"
+  },
+  {
+    "pid": "B2031",
+    "title": "计算三角形面积",
+    "math_topics": ["坐标系", "坐标面积公式", "行列式"],
+    "min_grade": "初中",
+    "verdict": "剔除",
+    "reason": "给顶点坐标求面积，需坐标系与初中公式",
+    "py_focus": "坐标公式计算"
+  },
+  {
+    "pid": "B2033",
+    "title": "A*B 问题",
+    "math_topics": ["整数乘法", "大数范围", "数据类型"],
+    "min_grade": "3下",
+    "verdict": "保留",
+    "reason": "只需乘法，Python大整数无溢出",
+    "py_focus": "输入转int相乘"
+  },
+  {
+    "pid": "B2034",
+    "title": "计算 2 的幂",
+    "math_topics": ["乘方", "2的n次幂", "整数溢出"],
+    "min_grade": "初中",
+    "verdict": "剔除",
+    "reason": "核心是n次幂概念，属乘方超纲",
+    "py_focus": "幂运算与大整数"
+  },
+  {
+    "pid": "P5709",
+    "title": "【深基2.习6】Apples Prologue / 苹果和虫子",
+    "math_topics": ["除法", "向下取整", "余数判断"],
+    "min_grade": "3下",
+    "verdict": "保留",
+    "reason": "除数是一位数除法加取整，3下已学",
+    "py_focus": "整除与边界判断"
+  },
+  {
+    "pid": "B2149",
+    "title": "求三角形面积",
+    "math_topics": ["三边关系", "海伦公式", "开方"],
+    "min_grade": "初中",
+    "verdict": "剔除",
+    "reason": "判三边虽属4下，但求面积须海伦公式开方",
+    "py_focus": "海伦公式与开方"
+  },
+  {
+    "pid": "B2035",
+    "title": "判断数正负",
+    "math_topics": ["正负数", "大小比较", "条件分支"],
+    "min_grade": "6下",
+    "verdict": "剔除",
+    "reason": "须理解负数概念，属6下内容",
+    "py_focus": "if-elif分支"
+  }
+]

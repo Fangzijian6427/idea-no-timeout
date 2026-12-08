@@ -1,0 +1,110 @@
+[
+  {
+    "pid": "B2151",
+    "title": "正常血压",
+    "math_topics": ["区间判断", "连续计数", "模拟"],
+    "min_grade": "3上",
+    "verdict": "保留",
+    "reason": "比较血压区间并统计连续小时数",
+    "py_focus": "条件计数"
+  },
+  {
+    "pid": "B2068",
+    "title": "统计满足条件的 4 位数",
+    "math_topics": ["数位拆分", "减法比较", "计数"],
+    "min_grade": "3下",
+    "verdict": "保留",
+    "reason": "拆出四位数字做减法比较，纯编程",
+    "py_focus": "整除取余"
+  },
+  {
+    "pid": "B2069",
+    "title": "求分数序列和",
+    "math_topics": ["分数序列", "数列递推", "分数求和"],
+    "min_grade": "5下",
+    "verdict": "剔除",
+    "reason": "分数序列求和要用分数，属5下",
+    "py_focus": "递推累加"
+  },
+  {
+    "pid": "B2070",
+    "title": "计算分数加减表达式的值",
+    "math_topics": ["分数加减", "交替符号求和"],
+    "min_grade": "5下",
+    "verdict": "剔除",
+    "reason": "1/k分数加减，属5下分数运算",
+    "py_focus": "循环累加"
+  },
+  {
+    "pid": "B2071",
+    "title": "余数相同问题",
+    "math_topics": ["带余除法", "余数比较", "枚举"],
+    "min_grade": "3下",
+    "verdict": "保留",
+    "reason": "枚举除数比较余数，带余除法已学",
+    "py_focus": "枚举取模"
+  },
+  {
+    "pid": "B2072",
+    "title": "分苹果",
+    "math_topics": ["连加求和", "数列规律"],
+    "min_grade": "3上",
+    "verdict": "保留",
+    "reason": "每人不同最少即1加到n，循环累加",
+    "py_focus": "循环累加"
+  },
+  {
+    "pid": "B2073",
+    "title": "求小数的某一位",
+    "math_topics": ["小数位", "带余除法", "分数化小数"],
+    "min_grade": "4下",
+    "verdict": "选做",
+    "reason": "乘10取余即可，小数概念4下稍超",
+    "py_focus": "乘10取余"
+  },
+  {
+    "pid": "B2074",
+    "title": "计算星期几",
+    "math_topics": ["乘方", "周期取模", "星期推算"],
+    "min_grade": "初中",
+    "verdict": "剔除",
+    "reason": "a的b次方属初中乘方，明确超纲",
+    "py_focus": "循环取模"
+  },
+  {
+    "pid": "B2075",
+    "title": "幂的末尾",
+    "math_topics": ["乘方", "末三位取模", "循环"],
+    "min_grade": "初中",
+    "verdict": "剔除",
+    "reason": "乘方求末三位，乘方概念属初中",
+    "py_focus": "边乘边取模"
+  },
+  {
+    "pid": "B2076",
+    "title": "球弹跳高度的计算",
+    "math_topics": ["小数除法", "反复折半", "累加"],
+    "min_grade": "4下",
+    "verdict": "选做",
+    "reason": "反复折半累加，小数除法5上超纲",
+    "py_focus": "浮点循环"
+  },
+  {
+    "pid": "B2077",
+    "title": "角谷猜想",
+    "math_topics": ["奇偶判断", "乘加除模拟"],
+    "min_grade": "3上",
+    "verdict": "保留",
+    "reason": "奇偶分支做乘3加1或除2，纯模拟",
+    "py_focus": "while模拟"
+  },
+  {
+    "pid": "P1035",
+    "title": "级数求和",
+    "math_topics": ["分数级数求和", "循环累加"],
+    "min_grade": "5下",
+    "verdict": "剔除",
+    "reason": "调和级数1/k求和，属5下分数",
+    "py_focus": "while累加"
+  }
+]

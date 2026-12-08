@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学生学习规划报告</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --ink: #1a2438;
+            --ink-deep: #131b2c;
+            --ink-soft: #2c3a55;
+            --gold: #b08d57;
+            --gold-light: #d3b98c;
+            --gold-faint: #f4ecdd;
+            --paper: #f7f5f0;
+            --paper-deep: #efece4;
+            --card: #ffffff;
+            --line: #e3ddd0;
+            --line-soft: #ede8de;
+            --line-strong: #d4cdbc;
+            --text: #2b2f38;
+            --text-soft: #6b6f7a;
+            --text-faint: #a0a3ad;
+            --success: #5a7d5a;
+            --danger: #b5544d;
+            --shadow-card: 0 1px 2px rgba(26, 36, 56, 0.04), 0 12px 40px rgba(26, 36, 56, 0.08);
+            --shadow-hover: 0 2px 4px rgba(26, 36, 56, 0.06), 0 16px 48px rgba(26, 36, 56, 0.12);
+            --radius: 4px;
+            --serif: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+            --sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, sans-serif;
+        }
+
+        body {
+            font-family: var(--sans);
+            background:
+                radial-gradient(1200px 600px at 50% -200px, #ffffff 0%, transparent 60%),
+                var(--paper);
+            min-height: 100vh;
+            padding: 44px 28px 64px;
+            color: var(--text);
+            line-height: 1.7;
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container { max-width: 1520px; margin: 0 auto; }
+
+        /* ===== 页眉 ===== */
+        .page-header { text-align: center; margin-bottom: 40px; }
+        .page-header .overline {
+            font-size: 0.72rem; font-weight: 500; letter-spacing: 0.42em;
+            text-indent: 0.42em; color: var(--gold); text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+        .page-header h1 {
+            font-family: var(--serif); font-size: 2.35rem; font-weight: 700;
+            color: var(--ink); letter-spacing: 0.14em; text-indent: 0.14em;
+            margin-bottom: 22px;
+        }
+        .ornament { display: flex; align-items: center; justify-content: center; gap: 14px; }
+        .ornament::before, .ornament::after {
+            content: ''; width: 72px; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-light));
+        }
+        .ornament::after { background: linear-gradient(90deg, var(--gold-light), transparent); }
+        .ornament .diamond {
+            width: 7px; height: 7px; background: var(--gold);
+            transform: rotate(45deg); flex-shrink: 0;
+        }
+        .page-header .subtitle {
+            margin-top: 20px; font-size: 0.88rem; font-weight: 300;
+            letter-spacing: 0.32em; text-indent: 0.32em; color: var(--text-soft);
+        }
+
+        /* ===== 卡片通用 ===== */
+        .form-card {
+            background: var(--card); border: 1px solid var(--line);
+            border-radius: var(--radius); box-shadow: var(--shadow-card);
+            overflow: hidden;
+        }
+
+        /* ===== 表单页眉 ===== */
+        .form-header {
+            position: relative;
+            background: linear-gradient(135deg, var(--ink-deep) 0%, var(--ink) 58%, var(--ink-soft) 100%);
+            color: #f5f2ea; padding: 26px 56px 24px;
+        }
+        .form-header::after {
+            content: ''; position: absolute; left: 56px; right: 56px; bottom: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light) 50%, transparent);
+        }
+        .form-header h2 {
+            font-family: var(--serif); font-size: 1.28rem; font-weight: 600;
+            letter-spacing: 0.12em; margin-bottom: 7px;
+        }
+        .form-header p {
+            font-size: 0.82rem; font-weight: 300; letter-spacing: 0.06em;
+            color: rgba(245, 242, 234, 0.66);
+        }
+        .form-body { padding: 40px 56px 44px; }
+
+        /* ===== 表单分区 ===== */
+        .form-section { margin-bottom: 38px; }
+        .form-section:last-child { margin-bottom: 0; }
+        .section-header {
+            display: flex; align-items: baseline; gap: 16px;
+            margin-bottom: 24px; padding-bottom: 14px;
+            border-bottom: 1px solid var(--line-soft);
+        }
+        .section-number {
+            font-family: var(--serif); font-size: 1.65rem; font-weight: 400;
+            font-style: italic; color: var(--gold); line-height: 1;
+        }
+        .section-title {
+            font-family: var(--serif); font-size: 1.12rem; font-weight: 600;
+            letter-spacing: 0.18em; color: var(--ink);
+        }
+        /* 去掉编号后，用细色块作为视觉锚点（占位 = 编号宽度），版式与其他 section 协调 */
+        .section-header-noindex::before {
+            content: ''; display: inline-block;
+            width: 28px; height: 1px; background: var(--gold);
+            opacity: 0.55; align-self: center; flex-shrink: 0;
+        }
+        .section-title::after {
+            content: ''; display: inline-block; width: 4px; height: 4px;
+            margin-left: 14px; background: var(--gold-light);
+            transform: rotate(45deg) translateY(-2px);
+        }
+        .section-hint {
+            margin-left: auto; font-size: 0.78rem; color: var(--text-soft);
+            letter-spacing: 0.04em;
+        }
+
+        /* ===== 表单元素 ===== */
+        /* 学生档案 4 字段：宽屏固定一行 4 列，避免 auto-fit 产生空列；中屏 2 列、窄屏 1 列（见响应式区） */
+        .form-row {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 24px 26px; margin-bottom: 22px;
+        }
+        .form-group.full-width { grid-column: 1 / -1; }
+        .form-label {
+            display: block; font-size: 0.78rem; font-weight: 500;
+            letter-spacing: 0.14em; color: var(--ink-soft);
+            margin-bottom: 9px; text-transform: uppercase;
+        }
+        .form-label .required { color: var(--danger); margin-left: 3px; }
+        .form-input, .form-select, .form-textarea {
+            width: 100%; padding: 11px 14px;
+            border: 1px solid var(--line); border-bottom: 2px solid var(--line);
+            border-radius: var(--radius) var(--radius) 0 0;
+            font-size: 0.95rem; font-family: inherit; color: var(--text);
+            background: #fdfcfa;
+            transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+        }
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none; background: #ffffff; border-color: var(--line);
+            border-bottom-color: var(--gold);
+            box-shadow: 0 6px 16px -10px rgba(176, 141, 87, 0.45);
+        }
+        .form-input::placeholder, .form-textarea::placeholder {
+            color: var(--text-faint); font-weight: 300;
+        }
+        .form-select {
+            cursor: pointer; appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 12 12'%3E%3Cpath fill='%23b08d57' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: right 14px center;
+            padding-right: 36px;
+        }
+        .form-textarea {
+            resize: vertical; min-height: 88px;
+            border-radius: var(--radius); border-bottom: 1px solid var(--line);
+        }
+        .form-textarea:focus {
+            border-color: var(--gold-light); border-bottom-color: var(--gold-light);
+        }
+        .sub-label {
+            font-size: 0.78rem; font-weight: 500; letter-spacing: 0.14em;
+            color: var(--text-soft); margin-bottom: 9px; text-transform: uppercase;
+        }
+
+        /* ===== 阶段区块 ===== */
+        .stage-block {
+            background: #fdfcfa; border: 1px solid var(--line-soft);
+            border-left: 3px solid var(--line-strong); border-radius: var(--radius);
+            padding: 22px 32px 24px; margin-bottom: 22px;
+        }
+        .stage-block:last-child { margin-bottom: 0; }
+        .stage-block.is-completed { border-left-color: var(--success); }
+        .stage-block.is-current { border-left-color: var(--gold); background: #fefcf6; }
+        .stage-block.is-next { border-left-color: var(--ink-soft); }
+
+        .stage-block-header {
+            display: flex; align-items: baseline; gap: 12px;
+            margin-bottom: 6px;
+        }
+        .stage-block-tag {
+            font-family: var(--serif); font-size: 0.75rem; font-weight: 600;
+            letter-spacing: 0.2em; padding: 3px 12px;
+            background: var(--ink); color: #f5f2ea; border-radius: 2px;
+        }
+        .stage-block.is-completed .stage-block-tag { background: var(--success); }
+        .stage-block.is-current .stage-block-tag { background: var(--gold); }
+        .stage-block.is-next .stage-block-tag { background: var(--ink-soft); }
+        .stage-block-name {
+            font-family: var(--serif); font-size: 1rem; font-weight: 600;
+            color: var(--ink); letter-spacing: 0.06em;
+        }
+        .stage-block-name .stage-id {
+            font-family: var(--sans); font-size: 0.78rem; font-weight: 500;
+            color: var(--gold); margin-left: 6px;
+            border: 1px solid var(--gold-light); padding: 1px 8px;
+            border-radius: 2px;
+        }
+        .stage-block-desc {
+            font-size: 0.88rem; color: var(--text-soft); line-height: 1.7;
+            margin: 4px 0 18px;
+        }
+
+        /* ===== 知识点清单 ===== */
+        .kp-group { margin-bottom: 22px; }
+        .kp-group:last-child { margin-bottom: 0; }
+        .kp-group-title {
+            display: flex; align-items: center; gap: 10px;
+            font-family: var(--serif); font-size: 0.95rem; font-weight: 600;
+            letter-spacing: 0.16em; color: var(--ink);
+            margin-bottom: 14px;
+            padding-left: 14px; border-left: 2px solid var(--gold);
+        }
+        .kp-group-title .kp-total {
+            font-family: var(--sans); font-size: 0.7rem; font-weight: 500;
+            letter-spacing: 0.12em; color: var(--gold);
+            padding: 1px 8px; border: 1px solid var(--gold-light);
+            border-radius: 2px; background: #fdfbf5;
+        }
+        .kp-list {
+            list-style: none; display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 8px 14px;
+        }
+        .kp-item {
+            display: flex; align-items: flex-start; gap: 10px;
+            padding: 9px 12px 9px 10px;
+            background: #fdfcf8;
+            border-left: 2px solid var(--gold-light);
+            border-top: 1px solid var(--line-soft);
+            border-right: 1px solid var(--line-soft);
+            border-bottom: 1px solid var(--line-soft);
+            font-size: 0.86rem; color: var(--text);
+            line-height: 1.5;
+            transition: all 0.2s ease;
+        }
+        .kp-item:hover {
+            border-left-color: var(--gold);
+            background: #fdfbf5;
+            color: var(--ink);
+        }
+        .kp-bullet {
+            display: inline-block; flex-shrink: 0;
+            margin-top: 8px;
+            width: 6px; height: 6px;
+            background: var(--gold); border-radius: 50%;
+            box-shadow: 0 0 0 2px #ffffff, 0 0 0 3px var(--gold-light);
+        }
+        .kp-text { flex: 1; }
+        .kp-title {
+            font-size: 0.88rem; font-weight: 600; color: var(--ink);
+            letter-spacing: 0.02em;
+        }
+        .kp-desc {
+            font-size: 0.78rem; color: var(--text-soft);
+            line-height: 1.55; margin-top: 3px;
+        }
+        .kp-empty {
+            grid-column: 1 / -1; font-size: 0.85rem; color: var(--text-faint);
+            padding: 14px; text-align: center; font-style: italic;
+            background: var(--paper-deep); border-radius: 2px;
+        }
+
+        /* ===== 按钮 ===== */
+        .button-group {
+            display: flex; gap: 16px; justify-content: center; padding: 34px;
+            background: linear-gradient(180deg, #fbfaf7 0%, var(--paper) 100%);
+            border-top: 1px solid var(--line-soft);
+        }
+        .btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 13px 44px; border: none; border-radius: 2px;
+            font-size: 0.92rem; font-weight: 500; letter-spacing: 0.22em;
+            text-indent: 0.22em; cursor: pointer;
+            transition: all 0.28s ease; font-family: var(--sans);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--ink-deep) 0%, var(--ink) 100%);
+            color: #f0e9d8;
+            box-shadow: inset 0 0 0 1px rgba(211, 185, 140, 0.35), 0 8px 24px -12px rgba(26, 36, 56, 0.6);
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--ink) 0%, var(--ink-soft) 100%);
+            transform: translateY(-2px);
+            box-shadow: inset 0 0 0 1px var(--gold), 0 14px 32px -12px rgba(26, 36, 56, 0.55);
+        }
+        .btn-secondary {
+            background: transparent; color: var(--ink-soft); border: 1px solid var(--line);
+        }
+        .btn-secondary:hover {
+            border-color: var(--gold); color: var(--gold); background: var(--gold-faint);
+        }
+        .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+        /* toast 轻提示（替代原生 alert，沙箱环境也可用） */
+        .toast {
+            position: fixed; top: 24px; left: 50%; transform: translateX(-50%) translateY(-16px);
+            background: var(--ink); color: #fff; padding: 10px 22px;
+            border-radius: 4px; font-size: 14px; letter-spacing: 0.5px;
+            box-shadow: 0 6px 18px rgba(26, 36, 56, 0.28);
+            opacity: 0; pointer-events: none; z-index: 9999;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        /* 已移除装饰图标（沿用历次调整结果，防止模板再输出） */
+        .ornament .diamond { display: none !important; }
+        .contest-half::before { content: none !important; }
+        .form-header .diamond,
+        .page-header .diamond { display: none !important; }
+
+        /* ===== 竞赛规划（时间线） ===== */
+        .contest-timeline {
+            background: #fdfcf8; border: 1px solid var(--line-soft);
+            border-left: 3px solid var(--gold); border-radius: var(--radius);
+            padding: 22px 32px 24px;
+        }
+        /* 宽屏时赛事列表双栏排布，充分利用横向空间 */
+        @media (min-width: 1100px) {
+            .contest-list {
+                display: grid; grid-template-columns: repeat(2, 1fr);
+                gap: 12px 14px;
+            }
+        }
+        .contest-half {
+            font-family: var(--serif); font-size: 1rem; font-weight: 600;
+            color: var(--ink); letter-spacing: 0.08em;
+            margin-bottom: 4px; display: flex; align-items: center; gap: 10px;
+        }
+        .contest-half::before {
+            content: ''; width: 8px; height: 8px; background: var(--gold);
+            transform: rotate(45deg); display: inline-block; flex-shrink: 0;
+        }
+        .contest-sub {
+            font-size: 0.78rem; color: var(--text-soft); letter-spacing: 0.04em;
+            margin-bottom: 18px;
+        }
+        .contest-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+        .contest-item {
+            display: flex; align-items: flex-start; gap: 14px;
+            background: #ffffff; border: 1px solid var(--line-soft);
+            border-radius: 3px; padding: 12px 16px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .contest-item:hover {
+            border-color: var(--gold-light);
+            box-shadow: 0 4px 14px -10px rgba(176, 141, 87, 0.4);
+        }
+        .contest-month {
+            flex-shrink: 0;
+            font-family: var(--serif); font-weight: 700; font-size: 0.95rem;
+            color: #ffffff; background: var(--ink);
+            width: 52px; text-align: center; padding: 6px 0;
+            border-radius: 3px; line-height: 1.2; letter-spacing: 0.04em;
+        }
+        .contest-month small {
+            display: block; font-family: var(--sans); font-weight: 500;
+            font-size: 0.62rem; letter-spacing: 0.14em; opacity: 0.85;
+        }
+        .contest-body { flex: 1; }
+        .contest-name {
+            font-size: 0.9rem; font-weight: 600; color: var(--ink);
+            letter-spacing: 0.02em; line-height: 1.45;
+        }
+        .contest-meta {
+            display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+            margin-top: 5px; font-size: 0.76rem; color: var(--text-soft);
+        }
+        .contest-org { letter-spacing: 0.02em; }
+        .contest-level {
+            font-size: 0.68rem; font-weight: 500; letter-spacing: 0.1em;
+            padding: 1px 8px; border-radius: 2px; border: 1px solid var(--gold-light);
+            color: var(--gold); background: #fdfbf5;
+        }
+        .contest-note {
+            font-size: 0.76rem; color: var(--text-faint); letter-spacing: 0.02em;
+            margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--line-strong);
+            font-style: italic; line-height: 1.7;
+        }
+        .contest-empty {
+            font-size: 0.86rem; color: var(--text-faint);
+            padding: 18px; text-align: center; font-style: italic;
+            background: var(--paper-deep); border-radius: 2px;
+        }
+
+        /* ===== 确定锁定态 ===== */
+        .form-card.is-locked .form-input:disabled,
+        .form-card.is-locked .form-select:disabled {
+            opacity: 1; color: var(--ink);
+            background: #fdfcfa; border-bottom-color: var(--line-strong);
+            cursor: default;
+        }
+        .form-card.is-locked .form-select {
+            background-image: none; padding-right: 14px;
+            appearance: none; -webkit-appearance: none;
+        }
+        .form-card.is-locked .form-header {
+            background: linear-gradient(135deg, #22301f 0%, #3d5340 58%, #4a6350 100%);
+        }
+        .form-card.is-locked .form-header::after {
+            background: linear-gradient(90deg, #8fae8f, #b9d2b9 50%, transparent);
+        }
+        .form-card.is-locked .button-group {
+            background: linear-gradient(180deg, #f4f6f2 0%, #eef1ea 100%);
+        }
+        .form-card.is-locked #lockBtn {
+            background: linear-gradient(135deg, #3d5340 0%, #4a6350 100%);
+            color: #e8f0e6; box-shadow: none;
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 1100px) {
+            .form-row { grid-template-columns: repeat(2, 1fr); }
+            .form-body { padding: 34px 36px 38px; }
+            .form-header { padding: 24px 32px 22px; }
+            .form-header::after { left: 32px; right: 32px; }
+        }
+        @media (max-width: 768px) {
+            body { padding: 28px 14px 48px; }
+            .page-header h1 { font-size: 1.7rem; }
+            .form-body { padding: 28px 22px; }
+            .form-header { padding: 24px 24px 22px; }
+            .form-header::after { left: 24px; right: 24px; }
+            .form-row { grid-template-columns: 1fr; }
+            .button-group { flex-direction: column; padding: 26px 20px; }
+            .btn { width: 100%; justify-content: center; }
+            .kp-list { grid-template-columns: 1fr; }
+            .contest-month { width: 44px; }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 页眉 -->
+        <div class="page-header">
+            <div class="overline">Student Learning Plan</div>
+            <h1>学生学习规划报告</h1>
+            <div class="ornament"></div>
+            <p class="subtitle">面向家长 · 阶段化呈现 · 知识点可追溯</p>
+        </div>
+
+        <!-- 表单区 -->
+        <div class="form-card" id="formCard">
+            <div class="form-header">
+                <h2>填写学习规划信息</h2>
+                <p>填写完成后点击「确 定」，页面即刻锁定 · 刷新页面可开始新一期填写</p>
+            </div>
+
+            <div class="form-body">
+                <!-- 学生档案 -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-number">01</div>
+                        <div class="section-title">学生档案</div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">学生姓名 <span class="required">*</span></label>
+                            <input type="text" class="form-input" id="studentName" placeholder="请输入学生姓名">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">所在年级 <span class="required">*</span></label>
+                            <input type="text" class="form-input" id="studentGrade" placeholder="如：三年级">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">学习课程 <span class="required">*</span></label>
+                            <select class="form-select" id="studyCourse">
+                                <option value="">请选择学习课程</option>
+                                <option value="图形化编程">图形化编程</option>
+                                <option value="Python">Python</option>
+                                <option value="C++">C++</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">当前学习阶段 <span class="required">*</span></label>
+                            <select class="form-select" id="currentStage">
+                                <option value="">请先选择学习课程</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 已完成阶段 -->
+                <div class="form-section" id="prevStageSection">
+                    <div class="section-header">
+                        <div class="section-number">02</div>
+                        <div class="section-title">已完成阶段 · 学习成果</div>
+                        <span class="section-hint" id="prevStageHint"></span>
+                    </div>
+                    <div id="prevStageContainer"></div>
+                </div>
+
+                <!-- 在读阶段 -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-number">03</div>
+                        <div class="section-title">在读阶段 · 当前进度</div>
+                        <span class="section-hint" id="currStageHint"></span>
+                    </div>
+                    <div id="currStageContainer"></div>
+                </div>
+
+                <!-- 下一阶段规划 -->
+                <div class="form-section" id="nextStageSection">
+                    <div class="section-header">
+                        <div class="section-number">04</div>
+                        <div class="section-title">下一阶段 · 学习规划</div>
+                        <span class="section-hint" id="nextStageHint"></span>
+                    </div>
+                    <div id="nextStageContainer"></div>
+                </div>
+
+                <!-- 竞赛规划（按系统时间自动匹配上半年/下半年，不参与上方编号序列） -->
+                <div class="form-section" id="contestSection">
+                    <div class="section-header section-header-noindex">
+                        <div class="section-title">竞赛规划</div>
+                        <span class="section-hint" id="contestHint"></span>
+                    </div>
+                    <div id="contestContainer"></div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-primary" id="lockBtn" onclick="lockForm()">确 定</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        /* ============================================================
+         * 课程与阶段映射
+         * ============================================================ */
+        const STAGE_MAP = {
+            '图形化编程': ['S1', 'S2', 'S3', 'S4'],
+            'Python':     ['P1', 'P2', 'P3', 'P4', 'P5'],
+            'C++':        ['C1', 'C2', 'C3', 'C4', '竞赛']
+        };
+
+        /* ============================================================
+         * 阶段名称与说明
+         * ============================================================ */
+        const STAGE_NAMES = {
+            '图形化编程': {
+                'S1': '编程启蒙', 'S2': '基础构建', 'S3': '进阶交互', 'S4': '综合应用'
+            },
+            'Python': {
+                'P1': '顺序结构', 'P2': '选择结构', 'P3': '循环结构',
+                'P4': '函数与模块', 'P5': '数据组织'
+            },
+            'C++': {
+                'C1': '语法入门', 'C2': '流程与函数', 'C3': '数组与字符串',
+                'C4': '基础算法', '竞赛': '竞赛算法'
+            }
+        };
+
+        const STAGE_DESCRIPTIONS = {
+            '图形化编程': {
+                'S1': '通过拖拽积木，初步建立编程思维，理解顺序执行与事件触发的基本概念，认识坐标与基本图形。',
+                'S2': '掌握循环与变量，能够使用随机数和消息广播构建简单交互，理解数列与概率。',
+                'S3': '深入条件判断、克隆与列表，独立完成中等复杂度的游戏与互动作品，理解布尔逻辑与几何变换。',
+                'S4': '综合运用所学，自制积木与项目化交付，能够完成具备完整玩法的综合作品，实践模块化思维。'
+            },
+            'Python': {
+                'P1': '掌握 Python 基础语法与顺序结构，能完成输入输出与四则运算程序，理解变量、数据类型与表达式求值，认识字符编码与数的存储。',
+                'P2': '熟练运用 if / elif / else 与逻辑运算符解决分支判断问题，理解关系比较、真假值与分类讨论，建立逻辑与区间思维。',
+                'P3': '掌握 while 与 for 循环，能够完成累加、累乘、枚举、进制转换与图形输出，理解循环控制与时间复杂度。',
+                'P4': '理解函数与模块化思想，掌握自定义函数、参数与返回值、递归与标准库，能够进行异常处理与文件操作，建立函数映射与代码复用思维。',
+                'P5': '掌握列表、元组、字符串、集合与字典等数据结构，理解索引、切片、排序与字典映射，建立序列、集合与二维结构的数据组织思维。'
+            },
+            'C++': {
+                'C1': '掌握 C++ 基础语法与编程规范，能完成简单的计算任务，理解整数与浮点表示。',
+                'C2': '熟练使用流程控制与函数，理解参数传递机制，建立数论与逻辑判断基础。',
+                'C3': '掌握数组、字符串与结构体，处理批量与组合数据，理解矩阵与字符串编码。',
+                'C4': '学习基础算法，能够解决模拟、排序、贪心等典型问题，理解递推与前缀和技巧。',
+                '竞赛': '进入信息学竞赛方向，深入学习搜索、动态规划与图论等高级算法，覆盖组合数学与概率。'
+            }
+        };
+
+        /* ============================================================
+         * 知识点库（课堂知识点 + 数学知识点）
+         * 根据 S1-S4.md 整合：合并「知识点」与「知识体系」，
+         * 去重并统一表述；按学习内容补全数学知识点
+         * ============================================================ */
+        const KNOWLEDGE_BASE = {
+            '图形化编程': {
+                /* ===== 第一阶段：编程启蒙 ===== */
+                'S1': {
+                    classroom: [
+                        '编程环境的基本操作',
+                        '拖拽指令积木与顺序连接',
+                        '参数的含义与调节',
+                        '舞台、背景、角色与造型的概念',
+                        '顺序结构程序的编写',
+                        '顺序结构流程图的画法',
+                        '计算机基础知识与历史',
+                        '图形化编程平台的基本操作',
+                        '背景与角色的添加、切换及属性控制',
+                        '声音模块的使用',
+                        '常用事件积木（运行点击 / 角色点击 / 键盘按下）',
+                        '常用侦测积木（碰到鼠标 / 颜色 / 舞台 / 键盘）',
+                        '多角色设置与并发执行初识',
+                        '程序三大基本结构初识（顺序、分支、循环）'
+                    ],
+                    math: [
+                        { title: '数字与四则运算',
+                          desc: '在显示分数、计算角色移动步数、设置倒计时秒数时，会用到加、减、乘、除四种基本运算，让孩子在编程中巩固日常数学。' },
+                        { title: '平面直角坐标系入门',
+                          desc: '角色在舞台上移动时，"移动到 X 坐标 100、Y 坐标 50"等指令，会让孩子直观理解横坐标与纵坐标的含义，学会用坐标定位位置。' },
+                        { title: '方向的辨别（上、下、左、右）',
+                          desc: '移动积木的方向选项，对应生活中的上下左右，孩子在编写"让角色向上跳"等指令时，逐步建立方向感与位置感。' },
+                        { title: '基本几何图形识别',
+                          desc: '认识角色造型中常见的圆形、矩形、三角形等基本图形，培养对图形特征的敏感度，为后续学习图形面积与周长打下基础。' },
+                        { title: '长度与"步"的大小感知',
+                          desc: '移动"100 步"中的"步"对应生活中的长度概念，孩子在调整步数时，会自然感知"远"与"近"、"大"与"小"的相对关系。' },
+                        { title: '时间与秒的认识',
+                          desc: '计时器每秒会自动加 1，孩子在编写倒计时、限时闯关等程序时，理解"秒"的概念，初步建立时间观念。' },
+                        { title: '大小多少的比较（>, <, =）',
+                          desc: '关系运算积木"得分是否大于 10"等条件，让孩子理解">""<""="的含义，学会用数学语言描述大小与相等。' },
+                        { title: '顺序与因果推理',
+                          desc: '积木按顺序连接执行，培养孩子"先做这一步、再做那一步"的因果逻辑，理解"因为 A 所以 B"的推理方式。' }
+                    ]
+                },
+                /* ===== 第二阶段：基础构建 ===== */
+                'S2': {
+                    classroom: [
+                        '舞台坐标系的理解与运用',
+                        '侦测与画笔功能',
+                        '选择结构（如果…那么… / 如果…那么…否则…）',
+                        '循环结构（重复执行 / 重复执行直到…）',
+                        '算术运算、关系运算与逻辑运算',
+                        '选择与循环结构流程图的画法',
+                        '计算机网络与 Internet 基础',
+                        '流程图的概念与程序分析',
+                        '克隆的创建与控制（本体 / 克隆体）',
+                        '画笔属性（大小、粗细、颜色、亮度）及图章',
+                        '广播机制（广播 / 广播并等待）',
+                        '变量的新建、删除、修改与作用域',
+                        '随机数的概念与生成',
+                        '复杂流程的程序综合实现'
+                    ],
+                    math: [
+                        { title: '数列与找规律',
+                          desc: '用循环积木让变量从 1 数到 100、设置步长为 2 跳过奇数等操作，让孩子直观感受"每次加 1""每次加 2"的数列规律，学会观察并找出数字规律。' },
+                        { title: '角度与"一周"的认识',
+                          desc: '用画笔绘制正方形时每次转 90 度、画三角形每次转 120 度，让孩子认识直角、钝角，理解"一周是 360 度"的概念。' },
+                        { title: '正多边形与周长',
+                          desc: '用循环画正方形（转 90 度）、正三角形（转 120 度）、正六边形，孩子会发现"正多边形的每条边都相等"，理解周长就是把各边长度加起来。' },
+                        { title: '奇数与偶数',
+                          desc: '在条件判断中使用"变量除以 2 的余数是否为 0"判断奇偶，让孩子区分奇数和偶数，并能在游戏里应用（如"偶数轮次由玩家 2 行动"）。' },
+                        { title: '倍数关系初步',
+                          desc: '设置角色"每隔 3 秒出现一次"或"每跳 5 格"等循环节奏，孩子会在反复观察中理解"3 的倍数""5 的倍数"等概念。' },
+                        { title: '可能性大小（概率初步）',
+                          desc: '用随机数积木抽取 1-6 的数字模拟掷骰子，孩子在游戏中体验"可能""不一定""一定"，理解概率就是可能性的大小。' },
+                        { title: '变量与代数初步',
+                          desc: '用"得分"这个变量代替具体的分数数字，对应代数中"用字母代替数"的思想，让孩子体会"用一个符号代表一个未知数"。' },
+                        { title: '数据收集与简单统计',
+                          desc: '用变量记录多次游戏得分，在循环中求"总分"与"平均分"，让孩子初步接触"收集数据—算出结果"的简单统计过程。' }
+                    ]
+                },
+                /* ===== 第三阶段：进阶交互 ===== */
+                'S3': {
+                    classroom: [
+                        '随机数、变量及变量作用域的综合运用',
+                        '逻辑运算与关系运算的组合使用',
+                        '选择语句与循环语句的嵌套',
+                        '具备数据处理能力的程序设计',
+                        '程序输入与输出（人机交互）',
+                        '字符串处理（连接、查找、替换）',
+                        '列表的增、删、改、查',
+                        '克隆的综合应用（克隆私有变量、二阶克隆）',
+                        '复杂嵌套结构',
+                        '复杂逻辑判断与真值跳出循环',
+                        '算法的概念与基本描述',
+                        '枚举法与模拟法'
+                    ],
+                    math: [
+                        { title: '列表——数据集合',
+                          desc: '用一个列表保存所有游戏得分，理解"列表就像一个装很多数字的盒子"，对应高年级"数据的收集与整理"概念。' },
+                        { title: '索引与位置编号',
+                          desc: '取"列表的第 3 项"、"列表的最后一项"等操作，对应生活中的"第 3 个""倒数第 1 个"，帮助孩子理解顺序编号与位置关系。' },
+                        { title: '排序与大小比较',
+                          desc: '找最高分、最低分时需要两两比较，理解"排序前先比大小"，认识">"和"<"在实际数据比较中的具体应用。' },
+                        { title: '累加、计数与平均数',
+                          desc: '循环中把每局分数累加到"总分"变量，再求"平均分 = 总分 ÷ 局数"，体验"求和—求平均"的统计过程。' },
+                        { title: '复合条件与分数区间',
+                          desc: '用"如果 60 ≤ 得分 < 80"判断成绩等级，对应成绩分层（及格 / 良好 / 优秀），帮助孩子理解"区间"的概念。' },
+                        { title: '字符串拼接与顺序',
+                          desc: '把名字和分数拼成"小明：90 分"显示出来，理解字符按顺序连接，孩子会发现"顺序不同内容就完全不同"。' },
+                        { title: '坐标距离与精确位置',
+                          desc: '精确控制角色到达目标坐标，理解"两点间距离 = |X₂ - X₁|"，学习用坐标描述精确位置与远近。' }
+                    ]
+                },
+                /* ===== 第四阶段：综合应用 ===== */
+                'S4': {
+                    classroom: [
+                        '列表的综合操作',
+                        '函数（自制积木）与返回值',
+                        '函数的作用范围（作用域）',
+                        '模块化编程思想',
+                        '多线程的概念',
+                        '排序、递推、递归、分治等常见算法思想',
+                        '算法的复杂运用',
+                        '排序的概念与稳定性',
+                        '经典排序算法（冒泡、插入、选择）',
+                        '复杂问题的流程图与算法表达',
+                        '综合项目的算法综合应用'
+                    ],
+                    math: [
+                        { title: '函数对应关系（输入 → 输出）',
+                          desc: '自制积木接收参数（输入）算出结果（返回值），对应数学中"一个输入对应一个输出"，帮助孩子建立函数映射思想。' },
+                        { title: '排序原理与交换',
+                          desc: '冒泡排序中反复比较两个相邻数并交换位置，理解"排序就是反复比较加交换"，让孩子体会算法的本质过程。' },
+                        { title: '递归与数列规律',
+                          desc: '求阶乘 5! = 5 × 4!（等于 5 乘以前面的结果），理解"用前面的结果推后面的结果"，体会数列中的递推关系。' },
+                        { title: '组合与搭配（乘法原理）',
+                          desc: '角色换装游戏中"3 顶帽子 × 2 件衣服 = 6 种搭配"，对应乘法原理，理解"独立的不同选择要用乘法算总数"。' },
+                        { title: '模块化与问题分解',
+                          desc: '把"做完整游戏"拆成"控制角色移动""计算得分""判断胜负"等几个小积木，对应"把复杂问题分解为简单步骤"的思路。' },
+                        { title: '周长与简单面积',
+                          desc: '用画笔沿边走一圈围成图形，理解"周长就是绕一圈的长度"；为后续学习长方形面积公式"长 × 宽"打下直观基础。' },
+                        { title: '方案优化与比较',
+                          desc: '比较冒泡排序、选择排序等不同排序方法，理解"不同方法各有优劣"，培养孩子的优化意识与评估能力。' }
+                    ]
+                }
+            },
+            'Python': {
+                /* ===== 第一阶段：顺序结构 ===== */
+                'P1': {
+                    classroom: [
+                        'Python 开发环境与第一次编程体验',
+                        'print() 输出函数',
+                        '对象与变量',
+                        'input() 输入函数',
+                        '整数类型与算术运算（加、减、乘）',
+                        '浮点数类型',
+                        '求商、求余与除法运算',
+                        '字符串与 Unicode 字符集',
+                        '赋值运算符',
+                        '特殊运算符',
+                        'format() 函数格式化字符串',
+                        '整数的存储与表示',
+                        '浮点数的存储与表示'
+                    ],
+                    math: [
+                        { title: '整数与四则运算',
+                          desc: '用 +、-、*、/ 做加减乘除，用 // 求商、用 % 求余，对应数学中的整数运算与"余数"概念，理解除法不一定要整除。' },
+                        { title: '整除与带余除法',
+                          desc: 'a // b 得到整数商、a % b 得到余数（如 7 // 2 = 3、7 % 2 = 1），对应数学中"被除数 = 除数 × 商 + 余数"的带余除法。' },
+                        { title: '浮点数与实数',
+                          desc: '浮点数对应数学中的小数与实数（如 3.14、0.5），理解计算机用有限位近似存储，体会"精确值"与"近似值"的差别。' },
+                        { title: '变量与代数思想',
+                          desc: '用 a = 10 这样的变量装数字，对应数学中"用字母表示数"，理解"变量就是一个带名字的盒子"，建立代数抽象。' },
+                        { title: '表达式与运算优先级',
+                          desc: 'print(a + b * 2) 会先算乘除再算加减，对应数学中的"运算优先级"，理解有无括号时计算结果为何不同。' },
+                        { title: '字符编码与数位',
+                          desc: '计算机用 Unicode 码存字符、用二进制存整数，对应数学中"进制"与"数位"，理解字符与数字在底层都是数。' },
+                        { title: '赋值与等式的区别',
+                          desc: 'x = x + 1 是"把 x 原值加 1 再存回 x"，与数学等式含义不同，理解"赋值"与"相等"的本质区别。' },
+                        { title: '格式化与数值大小',
+                          desc: '用 format 控制小数位数、对齐输出，理解"数值大小"与"显示格式"的关系，体会保留几位小数的取舍。' }
+                    ]
+                },
+                /* ===== 第二阶段：选择结构 ===== */
+                'P2': {
+                    classroom: [
+                        'if 语句',
+                        '关系运算符',
+                        'if-else 语句',
+                        '使用 if-else 的三目运算',
+                        '分支语句的嵌套',
+                        '逻辑运算符',
+                        '多分支 if-elif-else 语句',
+                        '运算符的运算优先级',
+                        'match-case 语句'
+                    ],
+                    math: [
+                        { title: '关系与大小比较',
+                          desc: '用 >、<、==、!= 判断大小与相等，对应数学中的不等式与等式，理解"条件成立 / 不成立"就是"真 / 假"。' },
+                        { title: '真假与布尔值',
+                          desc: '关系表达式的结果只有 True 和 False，对应数学命题的"真（成立）"与"假（不成立）"，建立逻辑判断基础。' },
+                        { title: '逻辑运算（且、或、非）',
+                          desc: 'and 对应"且"、or 对应"或"、not 对应"非"，对应集合论中的交集、并集与补集，理解复合条件的组合。' },
+                        { title: '分类讨论（多分支）',
+                          desc: 'if-elif-else 按不同区间分别处理（如按分数划等级），对应数学中的"分类讨论"，理解按条件划分要完整不遗漏。' },
+                        { title: '区间与不等式组',
+                          desc: '判断"60 ≤ 分数 < 80"这类复合条件，对应数学中的不等式组与区间，理解"同时满足多个条件"。' },
+                        { title: '三目运算与分段函数',
+                          desc: '用 x if 条件 else y 按条件取不同值，对应数学中"分段函数"求值，理解条件不同结果不同的分支结构。' },
+                        { title: '优先级与括号',
+                          desc: 'not 高于 and、and 高于 or，对应数学中的"运算优先级"，理解加括号能改变判断顺序。' },
+                        { title: '匹配与多情形处理',
+                          desc: 'match-case 按模式匹配处理多种情况，对应数学中"逐一匹配"与"查表"，理解把不同情形分开处理。' }
+                    ]
+                },
+                /* ===== 第三阶段：循环结构 ===== */
+                'P3': {
+                    classroom: [
+                        '认识 while 语句',
+                        '体验 for 语句',
+                        '理解 for 语句',
+                        '程序流程图',
+                        '累加',
+                        '累乘与连除',
+                        '次数控制',
+                        '统计',
+                        '循环控制语句',
+                        '初始难以确定次数的循环',
+                        '枚举答案',
+                        '进制转换',
+                        '循环嵌套',
+                        '图形输出',
+                        '位运算',
+                        '时间复杂度'
+                    ],
+                    math: [
+                        { title: '累加与数列求和',
+                          desc: '用循环 s = s + i 求 1 加到 100，对应数学中"等差数列求和"，理解"重复加"就是求和的算法实现。' },
+                        { title: '累乘与连乘',
+                          desc: '用循环求阶乘、幂运算，对应数学中的"连乘"，理解 n! = 1×2×…×n 这种递推相乘的规律。' },
+                        { title: '计数与统计',
+                          desc: '循环中让计数器每次加 1 统计个数，对应数学中的"计数"，理解"重复次数"与"总数"的关系。' },
+                        { title: '循环与数列规律',
+                          desc: 'for i in range(起始, 终止, 步长) 每次变化，对应数列的"项与项号"，理解起始、终止与步长的数学表示。' },
+                        { title: '枚举与穷举',
+                          desc: '用循环枚举所有可能情况再逐一判断（如鸡兔同笼），对应数学中的"枚举法"，体会"一一列举再筛选"。' },
+                        { title: '进制与位权',
+                          desc: '二进制、八进制、十六进制的相互转换，对应数学中"不同进位制"与"位权"，理解十进制只是其中一种。' },
+                        { title: '位运算与 2 的幂',
+                          desc: '位运算与 2 的幂密切相关，对应数学中"二进制展开"，理解左移 / 右移就是乘 / 除以 2 的幂。' },
+                        { title: '循环嵌套与图形规律',
+                          desc: '双重循环输出数字、字符图形，第 i 行输出与 i 相关的数量，对应数学中"行与列"的规律表达式。' },
+                        { title: '循环控制与边界',
+                          desc: 'break 跳出、continue 跳过，对应数学中"提前终止"的边界处理，理解循环次数与判断条件的关系。' },
+                        { title: '时间复杂度与规模',
+                          desc: '粗略估计循环的运行次数，对应数学中"数量级"与"增长"，理解数据规模 n 增大时计算量如何变化。' }
+                    ]
+                },
+                /* ===== 第四阶段：函数与模块 ===== */
+                'P4': {
+                    classroom: [
+                        'Python 内置函数',
+                        'Python 标准库简介',
+                        'Turtle 库简介',
+                        'Turtle 绘图实例',
+                        '自己定义函数',
+                        '递归',
+                        'PDB 调试模块',
+                        '异常处理',
+                        '文件操作'
+                    ],
+                    math: [
+                        { title: '函数与映射',
+                          desc: '自定义函数 def f(x) 接收输入并返回结果，对应数学中"一个输入对应一个输出"的映射，理解 y = f(x)。' },
+                        { title: '参数与自变量',
+                          desc: '形参是函数内部的名字、实参是传入的具体值，对应数学中"自变量"与"代入的具体数"，理解参数传递。' },
+                        { title: '返回值与函数值',
+                          desc: 'return 输出结果对应数学中"函数的函数值 f(x)"，理解输入经过规则得到唯一输出。' },
+                        { title: '递归与递推',
+                          desc: '递归是函数调用自己（如 n! = n × (n-1)!），对应数学中的"递推关系"与"数学归纳法"。' },
+                        { title: '标准库与现成工具',
+                          desc: '调用 math 库里的 sqrt()、pow()、abs() 等，对应数学中的"现成公式与工具"，理解封装与复用。' },
+                        { title: '异常与边界兜底',
+                          desc: '处理除零、类型错误等异常，对应数学中"分类讨论时的边界与兜底"，理解程序要严谨与健壮。' },
+                        { title: '绘图与几何',
+                          desc: '用 Turtle 画正多边形、圆，对应几何中的"角度、边长、对称"，理解旋转角与边数的关系。' },
+                        { title: '文件与数据持久化',
+                          desc: '读写文件保存数据，对应数学中"数据记录与存档"，理解信息在程序之外的持久存储。' }
+                    ]
+                },
+                /* ===== 第五阶段：数据的存储与组织 ===== */
+                'P5': {
+                    classroom: [
+                        '认识列表',
+                        '对列表的基本操作',
+                        '认识元组',
+                        '输入多个数的简化代码',
+                        '认识字符串',
+                        '字符串的输出',
+                        '切片操作',
+                        '基本排序',
+                        'sort 的高级用法',
+                        '字典序',
+                        'set 集合',
+                        'dict 字典',
+                        '列表序号的利用',
+                        '嵌套列表'
+                    ],
+                    math: [
+                        { title: '列表、元组与集合',
+                          desc: '列表、元组、集合都是"装多个数据的容器"，对应数学中的"集合"与"序列"，理解元素有序 / 无序的区别。' },
+                        { title: '索引与序号',
+                          desc: 'a[0] 取第一个元素、a[1] 取第二个，对应数学中"数列的第 n 项"，理解下标从 0 开始计数。' },
+                        { title: '切片与区间',
+                          desc: 'a[1:5] 取中间一段，对应数学中的"区间截取"，理解"从第几个到第几个"的范围表示。' },
+                        { title: '排序与大小比较',
+                          desc: 'sort() 把数据按从小到大排好，对应数学中的"比较大小与排序"，理解升序、降序与字典序。' },
+                        { title: '字典与键值映射',
+                          desc: 'dict 用"键 → 值"存储，对应数学中"一一对应"的映射与查表，理解通过 key 精确定位 value。' },
+                        { title: '集合与互异性',
+                          desc: 'set 自动去重，对应数学中"集合元素的互异性"，理解"重复元素只算一个"。' },
+                        { title: '字符串即有序序列',
+                          desc: '字符串是一串字符按序排列，对应数学中的"有序序列"，理解字符同样可以被索引与切片。' },
+                        { title: '嵌套与二维结构',
+                          desc: '嵌套列表就是"列表里的列表"，对应数学中的"矩阵 / 二维表"，理解"行与列"的二维结构。' },
+                        { title: '最值与极值',
+                          desc: 'max() / min() 找最大最小值，对应数学中的"最值"，理解在一堆数据里比较得出最大、最小。' },
+                        { title: '求和与统计',
+                          desc: 'sum() 求和、len() 求元素个数，对应数学中的"求和与计数"，理解把一个数据集合的统计量算出来。' }
+                    ]
+                }
+            },
+            'C++': {
+                'C1': {
+                    classroom: [
+                        '初识 C++ 编程（C++ 程序结构、头文件、命名空间）',
+                        '数据的存储——变量（int / long long / float / double / char / bool）',
+                        '数据的输入——输入语句（cin、>> 运算符）',
+                        '数据的输出——输出语句（cout、<< 运算符）',
+                        '数据的运算——算术运算（+、-、*、/、%）',
+                        '浮点型数据与字符型数据',
+                        '程序控制结构与顺序结构',
+                        '分支结构——if 语句（单分支、双分支）',
+                        '关系表达式与逻辑表达式',
+                        '多分支结构——if-else if 与 switch',
+                        '循环结构——for 循环',
+                        '循环结构——while 循环',
+                        '程序控制结构的嵌套',
+                        'break、continue 等跳转语句',
+                        '程序控制结构综合应用'
+                    ],
+                    math: [
+                        { title: '整数与变量表示',
+                          desc: '用 int a; 声明一个整型变量 a，理解"变量就是带名字的盒子"，可存放一个整数，对应数学中的"用字母代替数"。' },
+                        { title: '四则运算与表达式',
+                          desc: 'cin 读入两个数 a、b，用 cout 输出 a+b、a*b 等结果——程序本身就是数学表达式的求值，理解"输入-计算-输出"的本质。' },
+                        { title: '浮点数与小数运算',
+                          desc: '用 float/double 存储小数（如计算圆的面积 s = 3.14 * r * r），理解"整数除法会丢小数部分""浮点除法保留小数"。' },
+                        { title: '字符与 ASCII 编码',
+                          desc: '用 char 存储一个字符，每个字符对应一个数字编码（如 \'A\'=65、\'0\'=48），为后续字符串处理打基础。' },
+                        { title: '布尔类型与真假值',
+                          desc: '关系表达式 a>b 的结果只有 true（真）和 false（假）两种取值，对应数学判断题的"成立"与"不成立"。' },
+                        { title: '逻辑运算——与、或、非',
+                          desc: '用 &&（与）、||（或）、!（非）组合多个条件，如"成绩≥90 且 出勤≥95%"，对应"同时满足""任一满足"的逻辑。' },
+                        { title: '顺序结构与表达式求值',
+                          desc: '程序按"先输入→再计算→再输出"的顺序执行，理解程序就是"数学表达式按顺序求值"的展开。' },
+                        { title: '分支结构与条件判断',
+                          desc: '用 if-else 根据条件选择不同分支，如"成绩≥60 则及格、否则不及格"，对应"分情况讨论"思想。' },
+                        { title: '多分支与 switch 分类讨论',
+                          desc: '用 switch-case 按选项值匹配分支（如输入 1~7 输出星期几），对应数学中"按多种情况分别处理"。' },
+                        { title: '循环与重复计数',
+                          desc: '用 for(i=1;i<=100;i++) 求 1+2+…+100，理解"循环就是让计算机替你重复算"，体会数学中数列求和的算法实现。' },
+                        { title: '循环嵌套与二维遍历',
+                          desc: '用双重 for 循环输出 4×5 的星星矩阵，理解"外层控制行、内层控制列"，为后续学习二维数组铺垫。' },
+                        { title: 'break 与流程跳转',
+                          desc: '在循环中满足某条件时用 break 提前终止（如"找到第一个满足条件的数就停止"），理解程序流的强制跳转。' }
+                    ]
+                },
+                'C2': {
+                    classroom: [
+                        '多组输入数据的处理（while(cin>>...) 写法）',
+                        '数列问题及递推',
+                        '循环的嵌套——二重循环',
+                        '程序控制结构综合应用',
+                        '特殊的数及增长很快的数',
+                        '一维和二维数表',
+                        '输出有规律的字符图形',
+                        '枚举算法基础',
+                        '字符和字符串基础',
+                        '字符型数据综合应用',
+                        '调用系统函数求解问题',
+                        '函数定义及调用',
+                        '日期和时间的处理',
+                        '函数与程序控制结构综合应用'
+                    ],
+                    math: [
+                        { title: '多组数据与批量输入',
+                          desc: '用 while(cin>>a>>b) 反复读入多组数据直到文件末尾，理解"程序可以反复求解同一类问题"——这是算法竞赛的常见模式。' },
+                        { title: '数列与递推关系',
+                          desc: '已知 a[1]=1、a[i]=a[i-1]+2，求第 n 项——这是"等差数列递推式"，理解"用前一项算后一项"的递推数学思想。' },
+                        { title: '等差数列求和',
+                          desc: '用 for 循环实现 1+2+…+n 或 (首项+末项)*项数/2，理解高斯求和公式背后的算法实现。' },
+                        { title: '等比与指数增长',
+                          desc: '求 2 的 1~n 次方之和，理解"每一步乘以一个固定倍数"的指数增长，对应"细胞分裂""复利"等场景。' },
+                        { title: '字符图形与坐标规律',
+                          desc: '用双重循环输出三角形、菱形等字符图形（如第 i 行输出 i 个星号），理解图形规律背后的数学表达式 i 与 j 的关系。' },
+                        { title: '枚举与穷举思想',
+                          desc: '在范围内逐一枚举所有可能解（如 1~1000 内找满足勾股定理的三元组），理解"逐一尝试所有情况"的暴力枚举思路。' },
+                        { title: '字符与字符串编码',
+                          desc: '字符用 ASCII 码存储，字符串是字符数组——理解"字符串就是一串字符按顺序排列"，对应"序列"的数学概念。' },
+                        { title: '函数与映射关系',
+                          desc: '函数 f(x) 接收输入 x、返回输出 f(x)，对应数学中"一个输入对应一个输出"的映射，理解程序函数就是数学函数的实现。' },
+                        { title: '参数传递与作用域',
+                          desc: '值传递是把"数据副本"传给函数、引用传递是"同一份数据"，理解"形参"与"实参"的区别，类似数学中"自变量"与"具体值"。' },
+                        { title: '系统函数与库调用',
+                          desc: '调用 sqrt() 求平方根、pow() 求幂、abs() 求绝对值，理解"现成工具函数"就是数学公式的程序化封装。' },
+                        { title: '函数封装与代码复用',
+                          desc: '把"求最大公约数"等常用操作写成函数反复调用，对应"把一类问题抽象为通用解"，培养模块化思维。' }
+                    ]
+                },
+                'C3': {
+                    classroom: [
+                        '多进制转换与应用（二进制、八进制、十六进制）',
+                        '计算机数据编码基础（原码、反码、补码）',
+                        '二进制高效算法初探',
+                        '位运算基础（&、|、^、~、<<、>>）',
+                        '位运算进阶与位掩码技巧',
+                        'C++ 一维数组精解',
+                        'vector 容器初步（动态数组）',
+                        'set 容器初步（有序集合）',
+                        'C 风格字符串（char[]）',
+                        'C++ string 类（字符串操作）',
+                        'map 容器初步（键值对映射）',
+                        '模拟算法应用',
+                        '枚举算法实战'
+                    ],
+                    math: [
+                        { title: '进位制与二进制',
+                          desc: '二进制只用 0 和 1 两个数码，每位满 2 进 1，理解"进制就是逢几进几"，为后续位运算和高精度计算打基础。' },
+                        { title: 'N 进制转换',
+                          desc: '把十进制数 N 除以基数取余得到目标进制各位，理解"进制转换就是反复做除法和取模"的算法本质。' },
+                        { title: '补码与负数表示',
+                          desc: '计算机用补码表示负数（取反加一），理解"为什么 -1 在二进制中是全 1"，体会数学中"模运算"在计算机中的体现。' },
+                        { title: '位运算与集合',
+                          desc: '一个整数的每个二进制位可看作一个布尔变量（如 4 个 bit 表示一个 4 元集合的子集），对应"集合的二进制表示"。' },
+                        { title: '位掩码与状态标记',
+                          desc: '用 1<<k 把第 k 位置 1 表示"勾选第 k 项"，用位运算同时操作多个开关——理解"一个整数可表示多个布尔状态"。' },
+                        { title: '数组下标与索引',
+                          desc: '数组 a[i] 用下标 i 访问第 i 个元素（从 0 开始），理解"下标就是偏移量"，对应数学中"数列的第 n 项"。' },
+                        { title: '容器与集合运算',
+                          desc: 'vector 是可变长数组、set 是自动去重并排序的集合、map 是键值对表——理解"不同容器就是不同数学结构的程序实现"。' },
+                        { title: '字符串编码与处理',
+                          desc: 'C++ string 支持拼接、查找、截取等操作，对应数学中的"序列操作"，理解字符串就是"字符的有限序列"。' },
+                        { title: '模拟算法',
+                          desc: '把题目描述的过程一步步"翻译"成代码（如模拟排队、模拟时钟），理解"模拟就是用程序精确复现现实过程"。' },
+                        { title: '枚举优化',
+                          desc: '在枚举所有解的基础上加剪枝（如"只枚举到 sqrt(n)"），理解"数学上的不等式可大幅减少计算量"。' }
+                    ]
+                },
+                'C4': {
+                    classroom: [
+                        '二维及多维数组',
+                        '指针变量及应用（指针基础、取地址、解引用）',
+                        '指针与数组的综合应用',
+                        '排序及 sort 函数（标准库排序）',
+                        '结构体（自定义复合类型）',
+                        '函数进阶（默认参数、函数重载）',
+                        '递归函数（自己调用自己）',
+                        '递推算法基础',
+                        '递推算法进阶',
+                        '递推和递归的综合应用',
+                        '简单的排序算法（冒泡、选择、插入）',
+                        '排序的综合应用',
+                        '算法及算法复杂度（大 O 表示法）',
+                        '文件输入输出（fstream）',
+                        '异常处理机制（try-catch）'
+                    ],
+                    math: [
+                        { title: '二维数组与矩阵',
+                          desc: '二维数组 a[i][j] 表示矩阵的第 i 行第 j 列，理解"矩阵就是数的二维表"，为后续学习图论、动态规划打基础。' },
+                        { title: '多维数组与张量',
+                          desc: '三维数组 a[i][j][k] 可类比"立体方阵"，理解"维数就是下标的个数"，对应数学中"多维空间"的概念。' },
+                        { title: '内存地址与指针',
+                          desc: '指针 p 存放另一个变量在内存中的地址，*p 表示该地址上的值——理解"指针就是地址，地址就是位置编号"。' },
+                        { title: '结构体与自定义类型',
+                          desc: '用 struct 把多个不同类型字段打包成一个新类型（如学生=姓名+学号+成绩），对应"笛卡尔积"的数学概念。' },
+                        { title: '排序与比较',
+                          desc: '冒泡排序反复比较相邻两个数并交换，理解"排序本质就是反复比较+交换"，体会算法如何把无序变有序。' },
+                        { title: '排序复杂度',
+                          desc: '冒泡排序需 O(n²) 次比较、归并排序只需 O(n log n)——理解"大 O 表示法"就是"操作次数随 n 增长的量级"。' },
+                        { title: '递归与递推',
+                          desc: '递归是自己调用自己（如 f(n)=f(n-1)+n），递推是按公式从前向后算（如 a[i]=a[i-1]+d）——理解"两种思路殊途同归"。' },
+                        { title: '递推关系式',
+                          desc: '斐波那契数列 F[n]=F[n-1]+F[n-2] 是经典递推式，理解"用前面若干项定义后面一项"对应"数列的递推定义"。' },
+                        { title: '递归与栈',
+                          desc: '递归调用本质是用系统栈保存每一层参数和返回点，理解"递归就是用栈实现的循环"，对应数学中的"数学归纳法"。' },
+                        { title: '函数重载与多态',
+                          desc: '同名函数根据参数类型/个数自动选择版本（如 max(int,int) 与 max(double,double)），理解"同一个名字、不同实现"的灵活性。' },
+                        { title: '文件与数据持久化',
+                          desc: '用 ifstream/ofstream 把数据从文件读入或写出，理解"程序运行结束后数据仍可保留"，对应"把结果存档"。' },
+                        { title: '异常处理',
+                          desc: '用 try-catch 捕获除零、数组越界等异常，理解"程序需要优雅处理出错情况"，对应数学中"分类讨论遗漏时的兜底"。' }
+                    ]
+                },
+                '竞赛': {
+                    classroom: [
+                        '因数与倍数',
+                        '质数与合数',
+                        '筛取质数表',
+                        '整数唯一分解定理',
+                        '最大公因数与最小公倍数',
+                        '同余与模运算',
+                        '高精度运算',
+                        'N进制下的高精度运算',
+                        '链表综合运用',
+                        '递归算法',
+                        '分治算法',
+                        '高效排序算法',
+                        '二分查找算法',
+                        '二分答案算法',
+                        '贪心算法',
+                        '栈及其应用',
+                        '队列、循环队列及应用',
+                        '深度优先搜索算法',
+                        '广度优先搜索算法',
+                        '剪枝与记忆化搜索',
+                        '树与二叉树的概念及存储',
+                        '树与二叉树的遍历及应用',
+                        '二叉排序树',
+                        '哈夫曼编码',
+                        '格雷码',
+                        '动态规划入门',
+                        '一维动态规划',
+                        '背包类型动态规划'
+                    ],
+                    math:       ['组合数学', '概率与期望', '图论', '数论进阶', '动态规划数学', '最短路']
+                }
+            }
+        };
+
+        /* ============================================================
+         * 竞赛时间表（以 6 月为界：上半年 1-6 月 / 下半年 7-12 月）
+         * 数据来源：用户提供的年度竞赛日历
+         * ============================================================ */
+        const CONTEST_DATA = [
+            { month: 3,  name: 'GESP 编程能力等级考试',                                org: '中国计算机学会', level: '国家级白名单' },
+            { month: 4,  name: '山东省青少年数字素养提升技能大赛（选拔赛）',            org: '山东省信息产业协会', level: '省级白名单' },
+            { month: 5,  name: '全国青少年信息素养大赛（初赛）',                        org: '中国电子学会', level: '国家级白名单' },
+            { month: 5,  name: '全国青少年航天创新大赛（选拔赛）',                      org: '中国航天科技国际交流中心', level: '国家级白名单' },
+            { month: 5,  name: '全国青少年人工智能大赛（选拔赛）',                      org: '中国福利会、中国妇女发展基金会', level: '国家级白名单' },
+            { month: 5,  name: '山东省青少年数字素养提升技能大赛（决赛）',              org: '山东省信息产业协会', level: '省级白名单' },
+            { month: 6,  name: '全国青少年人工智能创新挑战赛（选拔赛）',                org: '中国少年儿童发展服务中心', level: '国家级白名单' },
+            { month: 6,  name: '全国青少年信息素养大赛（复赛）',                        org: '中国电子学会', level: '国家级白名单' },
+            { month: 6,  name: 'GESP 编程能力等级考试',                                org: '中国计算机学会', level: '国家级白名单' },
+            { month: 7,  name: '全国青少年人工智能大赛（决赛）',                        org: '中国福利会、中国妇女发展基金会', level: '国家级白名单' },
+            { month: 8,  name: '青少年人工智能考级',                                    org: '中国宋庆龄青少年科技文化交流中心', level: '省级白名单' },
+            { month: 8,  name: '全国青少年人工智能创新挑战赛（总决赛）',                org: '中国少年儿童发展服务中心', level: '国家级白名单' },
+            { month: 8,  name: '全国青少年信息素养大赛（决赛）',                        org: '中国电子学会', level: '国家级白名单' },
+            { month: 8,  name: '世界机器人大赛青少年机器人设计与信息素养大赛（北京锦标赛）', org: '中国电子学会', level: '国家级白名单' },
+            { month: 9,  name: 'CSP-J/S（初赛）',                                      org: '中国计算机学会', level: '国家级白名单' },
+            { month: 9,  name: 'GESP 编程能力等级考试',                                org: '中国计算机学会', level: '国家级白名单' },
+            { month: 9,  name: '全国青少年航天创新大赛（决赛）',                        org: '中国航天科技国际交流中心', level: '国家级白名单' },
+            { month: 10, name: 'CSP-J/S（复赛）',                                      org: '中国计算机学会', level: '国家级白名单' },
+            { month: 10, name: '山东省青少年创客大赛（初赛）',                          org: '山东电子学会', level: '省级白名单' },
+            { month: 11, name: '山东省青少年创意编程与智能设计大赛（选拔赛）',          org: '山东省青少年科技教育协会、山东省科技馆', level: '省级白名单' },
+            { month: 11, name: '山东省青少年创客大赛（决赛）',                          org: '山东电子学会', level: '省级白名单' },
+            { month: 12, name: 'GESP 编程能力等级考试',                                org: '中国计算机学会', level: '国家级白名单' },
+            { month: 12, name: '山东省青少年创意编程与智能设计大赛（决赛）',            org: '山东省青少年科技教育协会、山东省科技馆', level: '省级白名单' },
+            { month: 12, name: '世界机器人大赛青少年机器人设计与信息素养大赛（总决赛）', org: '中国电子学会', level: '国家级白名单' }
+        ];
+
+        // 以 6 月为界：1-6 月为上半年，7-12 月为下半年
+        function getContestHalf(currentMonth) {
+            return currentMonth <= 6 ? '上半年' : '下半年';
+        }
+        // 根据系统当前月份返回所属时段的竞赛
+        function getContestsForHalf(currentMonth) {
+            const half = getContestHalf(currentMonth);
+            const range = half === '上半年' ? [1, 6] : [7, 12];
+            return CONTEST_DATA.filter(c => c.month >= range[0] && c.month <= range[1]);
+        }
+        // 月份转中文
+        function monthLabel(m) {
+            return m + ' 月';
+        }
+
+        /* ============================================================
+         * 工具函数
+         * ============================================================ */
+        function getStageIndex(course, stage) {
+            const list = STAGE_MAP[course] || [];
+            return list.indexOf(stage);
+        }
+
+        function getStageName(course, stage) {
+            return (STAGE_NAMES[course] && STAGE_NAMES[course][stage]) || stage;
+        }
+
+        function getStageDesc(course, stage) {
+            return (STAGE_DESCRIPTIONS[course] && STAGE_DESCRIPTIONS[course][stage]) || '';
+        }
+
+        function getKnowledge(course, stage) {
+            const node = KNOWLEDGE_BASE[course] && KNOWLEDGE_BASE[course][stage];
+            return {
+                classroom: (node && node.classroom) || [],
+                math: (node && node.math) || []
+            };
+        }
+
+        /* ============================================================
+         * 课程 / 阶段联动
+         * ============================================================ */
+        function updateStageOptions() {
+            const course = document.getElementById('studyCourse').value;
+            const stageSel = document.getElementById('currentStage');
+            const prev = stageSel.value;
+
+            stageSel.innerHTML = '';
+            const placeholder = document.createElement('option');
+            placeholder.value = '';
+            placeholder.textContent = course ? '请选择当前阶段' : '请先选择学习课程';
+            stageSel.appendChild(placeholder);
+
+            (STAGE_MAP[course] || []).forEach(stage => {
+                const opt = document.createElement('option');
+                opt.value = stage;
+                opt.textContent = stage;
+                stageSel.appendChild(opt);
+            });
+
+            if (prev && [...stageSel.options].some(o => o.value === prev)) {
+                stageSel.value = prev;
+            }
+        }
+
+        document.getElementById('studyCourse').addEventListener('change', () => {
+            updateStageOptions();
+            renderStageSections();
+            saveDraft();
+        });
+        document.getElementById('currentStage').addEventListener('change', () => {
+            renderStageSections();
+            saveDraft();
+        });
+
+        /* ============================================================
+         * 渲染各阶段区块（表单）
+         * ============================================================ */
+        function renderKpGroup(title, items, prefix) {
+            if (!items || !items.length) {
+                return `<div class="kp-group"><div class="kp-group-title">${title}</div>`
+                    + `<div class="kp-empty">暂未配置该类知识点</div></div>`;
+            }
+            const lis = items.map((text, idx) => {
+                const isObj = text && typeof text === 'object';
+                const title = isObj ? text.title : text;
+                const desc = isObj ? text.desc : '';
+                return `
+                <li class="kp-item" data-prefix="${prefix}" data-index="${idx}">
+                    <span class="kp-bullet"></span>
+                    <div class="kp-text">
+                        <div class="kp-title">${title}</div>
+                        ${desc ? `<div class="kp-desc">${desc}</div>` : ''}
+                    </div>
+                </li>`;
+            }).join('');
+            return `
+                <div class="kp-group">
+                    <div class="kp-group-title">${title} <span class="kp-total">${items.length}</span></div>
+                    <ul class="kp-list">${lis}</ul>
+                </div>
+            `;
+        }
+
+        function renderStageBlock({ tag, name, status, desc, knowledge, hint, blockId }) {
+            const classroomHtml = renderKpGroup('课堂知识点', knowledge.classroom, blockId + '-c');
+            const mathHtml = renderKpGroup('数学知识点', knowledge.math, blockId + '-m');
+            return `
+                <div class="stage-block is-${status}">
+                    <div class="stage-block-header">
+                        <span class="stage-block-tag">${tag}</span>
+                        <span class="stage-block-name">${name}<span class="stage-id">${hint}</span></span>
+                    </div>
+                    <div class="stage-block-desc">${desc}</div>
+                    ${classroomHtml}
+                    ${mathHtml}
+                </div>
+            `;
+        }
+
+        function renderStageSections() {
+            const course = document.getElementById('studyCourse').value;
+            const current = document.getElementById('currentStage').value;
+            const idx = getStageIndex(course, current);
+
+            const prevSec = document.getElementById('prevStageSection');
+            const prevBox = document.getElementById('prevStageContainer');
+            const prevHint = document.getElementById('prevStageHint');
+            const currHint = document.getElementById('currStageHint');
+            const nextSec = document.getElementById('nextStageSection');
+            const nextBox = document.getElementById('nextStageContainer');
+            const nextHint = document.getElementById('nextStageHint');
+
+            // 未选课程或阶段：全部置灰
+            if (!course || idx < 0) {
+                prevSec.style.display = 'none';
+                nextSec.style.display = 'none';
+                prevBox.innerHTML = '';
+                nextBox.innerHTML = '';
+                document.getElementById('currStageContainer').innerHTML =
+                    '<div class="stage-block"><div class="stage-block-desc" style="margin:8px 0 0;">请先选择学习课程与当前阶段，下方将自动呈现各阶段知识点。</div></div>';
+                prevHint.textContent = ''; currHint.textContent = ''; nextHint.textContent = '';
+                return;
+            }
+
+            // 在读阶段
+            const stages = STAGE_MAP[course];
+            const currStageId = stages[idx];
+            const currName = getStageName(course, currStageId);
+            const currDesc = getStageDesc(course, currStageId);
+            const currKp = getKnowledge(course, currStageId);
+            document.getElementById('currStageContainer').innerHTML =
+                renderStageBlock({
+                    tag: '在读阶段', name: currName, status: 'current',
+                    desc: currDesc, knowledge: currKp,
+                    hint: currStageId, blockId: 'curr'
+                });
+            currHint.textContent = `${currStageId} · ${stages.length} 个阶段中的第 ${idx + 1} 个`;
+
+            // 已完成阶段
+            if (idx > 0) {
+                const prevStageId = stages[idx - 1];
+                const prevName = getStageName(course, prevStageId);
+                const prevDesc = getStageDesc(course, prevStageId);
+                const prevKp = getKnowledge(course, prevStageId);
+                prevSec.style.display = '';
+                prevBox.innerHTML = renderStageBlock({
+                    tag: '已完成阶段', name: prevName, status: 'completed',
+                    desc: prevDesc, knowledge: prevKp,
+                    hint: prevStageId, blockId: 'prev'
+                });
+                prevHint.textContent = `上一阶段：${prevStageId}`;
+            } else {
+                prevSec.style.display = 'none';
+                prevBox.innerHTML = '';
+                prevHint.textContent = '已是第一阶段，无已完成阶段';
+            }
+
+            // 下一阶段
+            if (idx < stages.length - 1) {
+                const nextStageId = stages[idx + 1];
+                const nextName = getStageName(course, nextStageId);
+                const nextDesc = getStageDesc(course, nextStageId);
+                const nextKp = getKnowledge(course, nextStageId);
+                nextSec.style.display = '';
+                nextBox.innerHTML = renderStageBlock({
+                    tag: '下一阶段', name: nextName, status: 'next',
+                    desc: nextDesc, knowledge: nextKp,
+                    hint: nextStageId, blockId: 'next'
+                });
+                nextHint.textContent = `下一阶段：${nextStageId}`;
+            } else {
+                nextSec.style.display = 'none';
+                nextBox.innerHTML = '';
+                nextHint.textContent = '已是最终阶段，无下一阶段规划';
+            }
+        }
+
+        /* ============================================================
+         * 竞赛规划渲染（按系统当前时间自动匹配上半年/下半年）
+         * 独立于课程与阶段选择，始终展示当前时段可参加的赛事
+         * ============================================================ */
+        function getCurrentMonth() {
+            return new Date().getMonth() + 1; // getMonth() 从 0 开始
+        }
+
+        function renderContestSection() {
+            const now = new Date();
+            const month = now.getMonth() + 1;
+            const half = getContestHalf(month);
+            const contests = getContestsForHalf(month);
+            const year = now.getFullYear();
+
+            const hint = document.getElementById('contestHint');
+            if (hint) hint.textContent = `当前 ${year} 年 ${month} 月 · ${half}`;
+
+            const box = document.getElementById('contestContainer');
+            if (!box) return;
+
+            if (!contests.length) {
+                box.innerHTML = '<div class="contest-empty">当前时段暂无可推荐的赛事</div>';
+                return;
+            }
+
+            // 按月分组
+            const group = {};
+            contests.forEach(c => {
+                (group[c.month] = group[c.month] || []).push(c);
+            });
+            const months = Object.keys(group).map(Number).sort((a, b) => a - b);
+
+            const items = months.map(m => {
+                const list = group[m].map(c => `
+                    <div class="contest-item">
+                        <div class="contest-month">${m}<small>月</small></div>
+                        <div class="contest-body">
+                            <div class="contest-name">${c.name}</div>
+                            <div class="contest-meta">
+                                <span class="contest-org">${c.org}</span>
+                                <span class="contest-level">${c.level}</span>
+                            </div>
+                        </div>
+                    </div>`).join('');
+                return list;
+            }).join('');
+
+            box.innerHTML = `
+                <div class="contest-timeline">
+                    <div class="contest-half">${year} 年 ${half}（${half === '上半年' ? '1-6' : '7-12'} 月）</div>
+                    <div class="contest-sub">根据当前系统时间自动匹配 · 共 ${contests.length} 项赛事</div>
+                    <div class="contest-list">${items}</div>
+                    <div class="contest-note">以上赛事以主办方当年官方通知为准，具体报名时间、参赛组别请关注对应赛事官网或当地组织方发布。</div>
+                </div>`;
+        }
+        const FORM_BASE_FIELDS = ['studentName', 'studentGrade', 'studyCourse', 'currentStage'];
+        const STORAGE_KEY = 'learningPlanDraftV3';
+
+        let saveTimer = null;
+        function saveDraft() {
+            clearTimeout(saveTimer);
+            saveTimer = setTimeout(() => {
+                const data = {};
+                FORM_BASE_FIELDS.forEach(id => {
+                    data[id] = document.getElementById(id).value;
+                });
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+                } catch (e) { /* 存储不可用时静默降级 */ }
+            }, 400);
+        }
+
+        function restoreDraft() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) { renderStageSections(); return; }
+                const data = JSON.parse(raw);
+
+                FORM_BASE_FIELDS.forEach(id => {
+                    if (data[id] !== undefined) {
+                        document.getElementById(id).value = data[id];
+                    }
+                });
+                updateStageOptions();
+                if (data.currentStage) {
+                    document.getElementById('currentStage').value = data.currentStage;
+                }
+                renderStageSections();
+            } catch (e) {
+                renderStageSections();
+            }
+        }
+
+        // 表单基础字段绑定 input/change
+        ['studentName', 'studentGrade'].forEach(id => {
+            const el = document.getElementById(id);
+            el.addEventListener('input', saveDraft);
+        });
+        document.getElementById('studyCourse').addEventListener('change', saveDraft);
+        document.getElementById('currentStage').addEventListener('change', saveDraft);
+
+        function clearDraft() {
+            try { localStorage.removeItem(STORAGE_KEY); } catch (e) { }
+        }
+
+        /* ============================================================
+         * 确定：锁定当前页面
+         * ============================================================ */
+        function lockForm() {
+            const requiredFields = ['studentName', 'studentGrade', 'studyCourse', 'currentStage'];
+            for (const fieldId of requiredFields) {
+                const field = document.getElementById(fieldId);
+                if (!field.value.trim()) {
+                    showToast('请填写所有必填项！');
+                    field.focus();
+                    return;
+                }
+            }
+
+            /* 锁定全部输入控件：不可修改、不可调整 */
+            document.querySelectorAll('#formCard input, #formCard select, #formCard textarea')
+                .forEach(el => { el.disabled = true; });
+
+            /* 清除草稿：刷新后即为全新表单 */
+            clearDraft();
+
+            /* 锁定态视觉 */
+            const card = document.getElementById('formCard');
+            card.classList.add('is-locked');
+            const btn = document.getElementById('lockBtn');
+            btn.disabled = true;
+            btn.textContent = '已确定';
+            document.querySelector('.form-header h2').textContent = '学习规划 · 已确定';
+            document.querySelector('.form-header p').textContent =
+                '本页规划已锁定，仅供查阅讲解 · 刷新页面可开始新一期填写';
+            showToast('规划已确定，页面已锁定');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* 轻提示（替代原生 alert） */
+        let toastTimer = null;
+        function showToast(msg) {
+            let el = document.getElementById('appToast');
+            if (!el) {
+                el = document.createElement('div');
+                el.id = 'appToast';
+                el.className = 'toast';
+                document.body.appendChild(el);
+            }
+            el.textContent = msg;
+            requestAnimationFrame(() => el.classList.add('show'));
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+        }
+
+        /* ============================================================
+         * 初始化
+         * ============================================================ */
+        restoreDraft();
+        renderContestSection();
+    </script>
+</body>
+</html>

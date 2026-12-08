@@ -1,0 +1,122 @@
+[
+  {
+    "pid": "P1420",
+    "title": "最长连号",
+    "chapter": "循环结构",
+    "math_grade": "无",
+    "readable": 4,
+    "py_level": "入门",
+    "verdict": "收",
+    "reason": "只需判断相邻两数是否差 1 并记录最长长度，本质是循环加计数，不涉及任何超纲数学"
+  },
+  {
+    "pid": "P1075",
+    "title": "[NOIP 2012 普及组] 质因数分解",
+    "chapter": "循环结构",
+    "math_grade": "5下",
+    "readable": 4,
+    "py_level": "普及-",
+    "verdict": "不收",
+    "reason": "要用质数与因数的概念，并从 2 开始枚举找因子，质数属于五年级下册因数与倍数内容"
+  },
+  {
+    "pid": "P5725",
+    "title": "【深基4.习8】求三角形",
+    "chapter": "循环结构",
+    "math_grade": "无",
+    "readable": 3,
+    "py_level": "入门+",
+    "verdict": "收",
+    "reason": "只是按样例打印固定数字方阵和三角形，没有数学，但要靠嵌套循环对齐空格和换行，容易格式出错"
+  },
+  {
+    "pid": "P5726",
+    "title": "【深基4.习9】打分",
+    "chapter": "列表",
+    "math_grade": "4下",
+    "readable": 5,
+    "py_level": "入门",
+    "verdict": "收",
+    "reason": "把分数存进列表，去掉一个最高分和一个最低分后求平均数，平均数正是四年级下册内容"
+  },
+  {
+    "pid": "P4956",
+    "title": "[COCI 2017/2018 #6] Davor",
+    "chapter": "循环结构",
+    "math_grade": "5上",
+    "readable": 2,
+    "py_level": "普及-",
+    "verdict": "不收",
+    "reason": "要把 52 周七天存款先算成 7X+21K、再乘 52 得 364X+1092K=N，属于列方程与不定方程枚举，且题面是长故事加外币背景"
+  },
+  {
+    "pid": "P1089",
+    "title": "[NOIP 2004 提高组] 津津的储蓄计划",
+    "chapter": "循环结构",
+    "math_grade": "6下",
+    "readable": 3,
+    "py_level": "入门+",
+    "verdict": "不收",
+    "reason": "要理解整百存钱和年末加 20% 的利息规则，百分数属于六年级下册，而且每月状态推演步骤多"
+  },
+  {
+    "pid": "P1428",
+    "title": "小鱼比可爱",
+    "chapter": "循环结构",
+    "math_grade": "无",
+    "readable": 4,
+    "py_level": "入门+",
+    "verdict": "收",
+    "reason": "对每条鱼数一数左边比它小的数有几个，双重循环加计数即可，只有比大小没有超纲知识"
+  },
+  {
+    "pid": "P1427",
+    "title": "小鱼的数字游戏",
+    "chapter": "列表",
+    "math_grade": "无",
+    "readable": 4,
+    "py_level": "入门",
+    "verdict": "收",
+    "reason": "一直读数直到遇到 0 停止，把数存进列表再倒着输出，是列表最基础的练习"
+  },
+  {
+    "pid": "P5727",
+    "title": "【深基5.例3】冰雹猜想",
+    "chapter": "循环结构",
+    "math_grade": "3下",
+    "readable": 4,
+    "py_level": "入门+",
+    "verdict": "收",
+    "reason": "只用到除以 2 的余数判断奇偶，奇数乘 3 加 1、偶数除以 2，边算边存再倒序输出，无超纲数学"
+  },
+  {
+    "pid": "P1047",
+    "title": "[NOIP 2005 普及组] 校门外的树",
+    "chapter": "列表",
+    "math_grade": "4上",
+    "readable": 3,
+    "py_level": "普及-",
+    "verdict": "备选",
+    "reason": "本质是用列表把区间内的点逐个标记为已移走，但题面用了数轴、坐标和区间重合的说法，三四年级读起来偏绕"
+  },
+  {
+    "pid": "P5728",
+    "title": "【深基5.例5】旗鼓相当的对手",
+    "chapter": "列表",
+    "math_grade": "无",
+    "readable": 4,
+    "py_level": "入门+",
+    "verdict": "收",
+    "reason": "把每人的三科成绩存起来，两两比较单科分差和总分差，只用到减法和求和，规则一句话说清"
+  },
+  {
+    "pid": "P5729",
+    "title": "【深基5.例7】工艺品制作",
+    "chapter": "列表",
+    "math_grade": "5下",
+    "readable": 2,
+    "py_level": "更难",
+    "verdict": "不收",
+    "reason": "要理解三维坐标 (i,j,k) 和立方体体积，还要用三维数组逐个标记被切掉的小方块，远超入门课范围"
+  }
+]

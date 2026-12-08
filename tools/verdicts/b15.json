@@ -1,0 +1,74 @@
+[
+  {
+    "pid": "B2146",
+    "title": "Hermite 多项式",
+    "math_topics": ["递推", "多项式求值", "整数乘法"],
+    "min_grade": "3上",
+    "verdict": "保留",
+    "reason": "纯递归套公式，只用到乘法减法",
+    "py_focus": "递归/递推"
+  },
+  {
+    "pid": "B2147",
+    "title": "求 f(x,n)",
+    "math_topics": ["开方", "嵌套根式", "递归"],
+    "min_grade": "初中",
+    "verdict": "剔除",
+    "reason": "嵌套根号是初中内容，无法绕开",
+    "py_focus": "递归/开方"
+  },
+  {
+    "pid": "B2148",
+    "title": "再求 f(x,n)",
+    "math_topics": ["除法", "嵌套分式", "递归"],
+    "min_grade": "3下",
+    "verdict": "保留",
+    "reason": "连分数只用除法，套递归即可",
+    "py_focus": "递归/浮点除法"
+  },
+  {
+    "pid": "B2125",
+    "title": "最高分数的学生姓名",
+    "math_topics": ["比较大小", "最大值", "字符串"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "遍历取最高分，数学要求极低",
+    "py_focus": "max/字典"
+  },
+  {
+    "pid": "B2131",
+    "title": "甲流病人初筛",
+    "math_topics": ["小数比较", "逻辑与", "计数"],
+    "min_grade": "3下",
+    "verdict": "保留",
+    "reason": "只比37.5度并判咳嗽，纯条件筛",
+    "py_focus": "条件判断"
+  },
+  {
+    "pid": "B2158",
+    "title": "谁考了第 k 名",
+    "math_topics": ["排序", "名次", "浮点比较"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "排序后取第k个，纯编程",
+    "py_focus": "排序/取第k"
+  },
+  {
+    "pid": "B2159",
+    "title": "成绩排序",
+    "math_topics": ["排序", "字典序", "成绩比较"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "成绩降序，同分按名字升序",
+    "py_focus": "多关键字排序"
+  },
+  {
+    "pid": "B2160",
+    "title": "病人排队",
+    "math_topics": ["排序", "年龄比较", "稳定性"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "老人优先并按年龄降序，稳定排序",
+    "py_focus": "自定义排序"
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "pid": "P1425",
+    "title": "小鱼的游泳时间",
+    "chapter": "顺序结构与输入输出",
+    "math_grade": "3下",
+    "readable": 5,
+    "py_level": "入门",
+    "verdict": "收",
+    "reason": "用一个 24 时计时法算游泳时长，把开始、结束时刻都化成分钟相减再拆成时和分，只需加减法、整除与取余，正好练 // 和 %"
+  },
+  {
+    "pid": "P1421",
+    "title": "小玉买文具",
+    "chapter": "顺序结构与输入输出",
+    "math_grade": "3下",
+    "readable": 5,
+    "py_level": "入门",
+    "verdict": "收",
+    "reason": "单价 1 元 9 角先化成 19 角，钱数化成 a*10+b 角，再整除 19，是元角分与有余数除法的直接应用"
+  },
+  {
+    "pid": "P3954",
+    "title": "成绩",
+    "chapter": "顺序结构与输入输出",
+    "math_grade": "6上",
+    "readable": 4,
+    "py_level": "入门",
+    "verdict": "不收",
+    "reason": "要理解百分数并按 20%、30%、50% 加权求和，百分数属人教版六年级上册内容，超出四下的上限"
+  },
+  {
+    "pid": "P2433",
+    "title": "小学数学 N 合一",
+    "chapter": "分支结构",
+    "math_grade": "初中",
+    "readable": 1,
+    "py_level": "入门+",
+    "verdict": "不收",
+    "reason": "14 个小问混在一题里，涉及球体积、立方根、火车错车、牛吃草式二元一次方程组和二次方程定价，远超四下且题面无法整体读懂"
+  },
+  {
+    "pid": "P5709",
+    "title": "Apples Prologue / 苹果和虫子",
+    "chapter": "分支结构",
+    "math_grade": "3下",
+    "readable": 4,
+    "py_level": "入门+",
+    "verdict": "收",
+    "reason": "用 s 除以 t 向上取整算吃掉的苹果数，再与 m 相减并防止出现负数，练有余数除法和 if 边界处理，t=0 时需特判"
+  },
+  {
+    "pid": "P5710",
+    "title": "数的性质",
+    "chapter": "分支结构",
+    "math_grade": "3下",
+    "readable": 4,
+    "py_level": "入门",
+    "verdict": "收",
+    "reason": "只需判断偶数和是否落在 4 到 12 之间，把四个人翻成 and、or 和「恰好一个」逻辑，是逻辑运算符的好练习"
+  },
+  {
+    "pid": "P5711",
+    "title": "闰年判断",
+    "chapter": "分支结构",
+    "math_grade": "3下",
+    "readable": 4,
+    "py_level": "入门",
+    "verdict": "收",
+    "reason": "把「4 的倍数且不是 100 的倍数，或 400 的倍数」翻成取余加 and/or，属三下年月日单元的平年闰年知识"
+  },
+  {
+    "pid": "P5712",
+    "title": "Apples",
+    "chapter": "分支结构",
+    "math_grade": "无",
+    "readable": 5,
+    "py_level": "入门",
+    "verdict": "收",
+    "reason": "没有任何数学，只在 x 等于 0、1 或大于 1 三种情况输出不同英文句子，句子里的单复数靠拼字符串解决"
+  },
+  {
+    "pid": "P5713",
+    "title": "洛谷团队系统",
+    "chapter": "分支结构",
+    "math_grade": "3下",
+    "readable": 5,
+    "py_level": "入门",
+    "verdict": "收",
+    "reason": "比较 5*n 与 11+3*n 两个总时间谁更小，只有乘法和一次 if 比较，背景一句话就懂"
+  },
+  {
+    "pid": "P5714",
+    "title": "肥胖问题",
+    "chapter": "分支结构",
+    "math_grade": "5上",
+    "readable": 2,
+    "py_level": "普及-",
+    "verdict": "备选",
+    "reason": "公式本身只是除法算 BMI，但要求按「六位有效数字、去掉末尾 0」输出，这段说明四上孩子读不懂，需要老师带着用 %g 才能做"
+  },
+  {
+    "pid": "P5715",
+    "title": "三位数排序",
+    "chapter": "分支结构",
+    "math_grade": "3上",
+    "readable": 5,
+    "py_level": "入门",
+    "verdict": "收",
+    "reason": "只有三个整数比大小，用几个 if 两两交换即可，不涉及数组和排序算法；数学只需会比较大数小"
+  },
+  {
+    "pid": "P5716",
+    "title": "月份天数",
+    "chapter": "分支结构",
+    "math_grade": "3下",
+    "readable": 5,
+    "py_level": "入门",
+    "verdict": "收",
+    "reason": "用列表或 if 给出每月天数，2 月再按闰年规则取 28 或 29，是闰年与月份天数的直接应用"
+  }
+]

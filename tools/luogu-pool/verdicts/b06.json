@@ -1,0 +1,122 @@
+[
+  {
+    "pid": "P2550",
+    "title": "[AHOI2001] 彩票摇奖",
+    "chapter": "列表",
+    "math_grade": "无",
+    "readable": 3,
+    "py_level": "入门+",
+    "verdict": "收",
+    "reason": "只需把每张彩票的7个数和中奖号码逐个比对、数出相同个数，再按1到7个命中统计各奖等张数，没有数学知识，只是七重规则文字略长"
+  },
+  {
+    "pid": "P2615",
+    "title": "[NOIP 2015 提高组] 神奇的幻方",
+    "chapter": "列表",
+    "math_grade": "无",
+    "readable": 2,
+    "py_level": "更难",
+    "verdict": "不收",
+    "reason": "要把数字填进N×N二维矩阵并按四条行列规则判断右上方是否已填，属于提高组二维数组模拟，超出Python入门范围"
+  },
+  {
+    "pid": "P5730",
+    "title": "【深基5.例10】显示屏",
+    "chapter": "字符串",
+    "math_grade": "无",
+    "readable": 4,
+    "py_level": "入门+",
+    "verdict": "收",
+    "reason": "把0到9各存成3×5的X和点图案，再按输入的数字逐行拼字符串输出，纯图案拼接无数学，只考验列表存图案和字符串连接"
+  },
+  {
+    "pid": "P1554",
+    "title": "[USACO06DEC] 梦中的统计 Dream Counting B",
+    "chapter": "循环结构",
+    "math_grade": "3上",
+    "readable": 4,
+    "py_level": "入门+",
+    "verdict": "收",
+    "reason": "从M数到N，用除以10取余拆出每一位数字并累加到0到9的计数里，正好练整除与余数和数位拆分"
+  },
+  {
+    "pid": "P2141",
+    "title": "[NOIP 2014 普及组] 珠心算测验",
+    "chapter": "列表",
+    "math_grade": "3上",
+    "readable": 4,
+    "py_level": "普及-",
+    "verdict": "收",
+    "reason": "对每个数检查是否存在另外两个不同的数相加等于它，两层循环加列表判重，只用到加法，思维上是简单枚举"
+  },
+  {
+    "pid": "P1614",
+    "title": "爱与愁的心痛",
+    "chapter": "循环结构",
+    "math_grade": "3上",
+    "readable": 3,
+    "py_level": "入门+",
+    "verdict": "收",
+    "reason": "求连续m个刺痛值之和的最小值，用循环枚举起点再内层累加即可，只有m可能为0这个边界要提醒，故事背景略绕"
+  },
+  {
+    "pid": "P2911",
+    "title": "[USACO08OCT] Bovine Bones G",
+    "chapter": "循环结构",
+    "math_grade": "3上",
+    "readable": 4,
+    "py_level": "入门+",
+    "verdict": "收",
+    "reason": "三个骰子所有点数组合用三重循环枚举，统计每个和出现的次数再取次数最多且和最小者，不需要概率知识"
+  },
+  {
+    "pid": "P1161",
+    "title": "开灯",
+    "chapter": "循环结构",
+    "math_grade": "4下",
+    "readable": 2,
+    "py_level": "普及-",
+    "verdict": "备选",
+    "reason": "要对小数a乘以1到t再取下整得到灯编号并反复开关，需理解取整含义和小数乘法，且浮点精度容易出错、总量达200万次"
+  },
+  {
+    "pid": "P5731",
+    "title": "【深基5.习6】蛇形方阵",
+    "chapter": "列表",
+    "math_grade": "无",
+    "readable": 3,
+    "py_level": "普及-",
+    "verdict": "不收",
+    "reason": "按右下左上四个方向在n×n二维方阵里螺旋填数并处理转向与越界，需要二维数组和方向模拟，超出入门课范围"
+  },
+  {
+    "pid": "P5732",
+    "title": "【深基5.习7】杨辉三角",
+    "chapter": "列表",
+    "math_grade": "3上",
+    "readable": 4,
+    "py_level": "入门+",
+    "verdict": "备选",
+    "reason": "每行两端是1、中间数等于上一行相邻两数相加，规律就是加法，但要用二维列表保存上一行做递推，比单纯循环略进一步"
+  },
+  {
+    "pid": "P1789",
+    "title": "【Mc生存】插火把",
+    "chapter": "列表",
+    "math_grade": "无",
+    "readable": 2,
+    "py_level": "普及-",
+    "verdict": "不收",
+    "reason": "要照两张5×5的照明范围表在n×n二维方阵上标记火把和萤石照亮的格子再数暗格，规则多、坐标偏移易错，且需二维数组"
+  },
+  {
+    "pid": "P1319",
+    "title": "压缩技术",
+    "chapter": "循环结构",
+    "math_grade": "无",
+    "readable": 3,
+    "py_level": "普及-",
+    "verdict": "备选",
+    "reason": "按游程编码把交替的0和1个数还原成N×N点阵，需要一直读到输入结束并随时切换0和1、控制换行，逻辑较绕但没有数学"
+  }
+]

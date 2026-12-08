@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>教练工作台 · OI Coach v2</title>
+<style>
+:root{
+  --bg:#f5f7fb; --card:#ffffff; --text:#1f2937; --muted:#667085; --line:#e4e7ec;
+  --primary:#4338ca; --primary-soft:#eef2ff; --green:#067647; --green-bg:#ecfdf3;
+  --amber:#b54708; --amber-bg:#fffaeb; --red:#b42318; --red-bg:#fef3f2;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.04);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:14px}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--primary)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 60px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.header-inner{max-width:1180px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{width:38px;height:38px;border-radius:10px;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:700}
+h1{font-size:19px;font-weight:650;line-height:1.3}
+.sub{color:var(--muted);font-size:12px}
+.spacer{flex:1}
+.pill{background:var(--primary-soft);color:var(--primary);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:600}
+nav{display:flex;gap:6px;margin:22px 0 18px;flex-wrap:wrap}
+nav button{border:1px solid var(--line);background:#fff;padding:9px 16px;border-radius:9px;font-weight:600;color:var(--muted)}
+nav button.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}
+.card h2{font-size:16px;font-weight:650;margin-bottom:4px}
+.card .desc{color:var(--muted);font-size:13px;margin-bottom:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label{font-size:12px;color:var(--muted);font-weight:600}
+input,select,textarea{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(67,56,202,.1)}
+textarea{width:100%;resize:vertical;line-height:1.55}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;font-weight:600}
+.btn:hover{background:#f9fafb}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn.primary:hover{background:#3730a3}
+.btn.sm{padding:5px 10px;font-size:12px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.stat{background:#f9fafb;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font-size:20px;line-height:1.3}
+.stat span{color:var(--muted);font-size:12px}
+.table-wrap{overflow:auto;max-height:420px;border:1px solid var(--line);border-radius:10px;margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+thead th{position:sticky;top:0;background:#f9fafb;z-index:1;font-weight:600;color:var(--muted)}
+tbody tr:hover{background:#f9fafb}
+tbody tr:last-child td{border-bottom:0}
+td.name{max-width:280px;overflow:hidden;text-overflow:ellipsis}
+.toolbar{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.muted{color:var(--muted)}
+.notice{background:var(--primary-soft);border:1px solid #dfe3ff;border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:14px}
+.error{background:var(--red-bg);border:1px solid #fecdca;color:var(--red);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:13px}
+.ok{background:var(--green-bg);border:1px solid #abefc6;color:var(--green);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:13px}
+.checks{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.check{background:#f9fafb;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px}
+code{background:#f2f4f7;padding:1px 5px;border-radius:5px;font-size:12px}
+.high{color:var(--red)}.medium{color:var(--amber)}.low,.info{color:var(--muted)}
+.findings li{list-style:none;padding:8px 10px;border-bottom:1px solid var(--line);font-size:13px}
+.hidden{display:none}
+.footer{color:var(--muted);font-size:12px;text-align:center;padding:16px 0}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.two-col{grid-template-columns:1fr}.header-inner,.wrap{padding-left:14px;padding-right:14px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="brand">OI</div>
+    <div>
+      <h1>教练工作台</h1>
+      <div class="sub">复用 oi-coach-v2 的题库、模板与规范，产出可直接交付的教学材料</div>
+    </div>
+    <div class="spacer"></div>
+    <div class="pill" id="meta-pill">正在读取题库…</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav>
+    <button class="active" data-tab="bank">题库与题单</button>
+    <button data-tab="solution">题解骨架</button>
+    <button data-tab="review">审码助手</button>
+    <button data-tab="testdata">测试数据</button>
+  </nav>
+
+  <section id="tab-bank">
+    <div class="card">
+      <h2>筛选题目</h2>
+      <div class="desc">数据来自 data/problems.json；勾选后生成 Markdown 题单。</div>
+      <div class="row">
+        <div class="field"><label>关键词</label><input id="q" placeholder="题号 / 题名 / 知识点" style="width:200px"></div>
+        <div class="field"><label>前置层级</label><select id="level"><option value="">全部</option></select></div>
+        <div class="field"><label>难度</label><select id="difficulty"><option value="">全部</option></select></div>
+        <div class="field"><label>标签</label><select id="tag"><option value="">全部</option></select></div>
+        <button class="btn primary" id="btn-query">查询</button>
+        <button class="btn" id="btn-all">全选当前页</button>
+        <button class="btn" id="btn-clear">清空选择</button>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <div class="stat"><b id="stat-total">0</b><span>题库总数</span></div>
+        <div class="stat"><b id="stat-result">0</b><span>筛选结果</span></div>
+        <div class="stat"><b id="stat-picked">0</b><span>已选题目</span></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:44px">选</th><th>题号</th><th>题目</th><th>难度</th><th>知识点</th><th>标签</th><th>层级</th><th>时限</th></tr></thead>
+          <tbody id="problem-rows"><tr><td colspan="8" class="muted">加载中…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="toolbar">
+        <input id="plan-title" placeholder="题单标题，例如：L2 模拟专项练习" style="width:280px">
+        <button class="btn primary" id="btn-plan">生成题单</button>
+        <button class="btn" id="btn-copy-plan">复制</button>
+        <button class="btn" id="btn-download-plan">下载 .md</button>
+      </div>
+      <textarea id="plan-output" rows="12" style="margin-top:12px" placeholder="生成的题单会显示在这里"></textarea>
+    </div>
+  </section>
+
+  <section id="tab-solution" class="hidden">
+    <div class="card">
+      <h2>题解骨架</h2>
+      <div class="desc">直接抽取 guide/solution-templates.md 的模板正文，按题号与前置层级填好开头，避免手写漏章节。</div>
+      <div class="row">
+        <div class="field"><label>题目</label><select id="solution-problem" style="min-width:320px"></select></div>
+        <div class="field"><label>语言</label><select id="solution-lang"><option value="cpp">C++</option><option value="python">Python</option></select></div>
+        <button class="btn primary" id="btn-solution">生成骨架</button>
+        <button class="btn" id="btn-download-solution">下载 .md</button>
+      </div>
+      <div id="solution-error" class="error hidden"></div>
+      <textarea id="solution-output" rows="22" style="margin-top:14px" placeholder="生成的题解骨架会显示在这里"></textarea>
+    </div>
+  </section>
+
+  <section id="tab-review" class="hidden">
+    <div class="card">
+      <h2>审码助手</h2>
+      <div class="desc">按 SKILL.md 的 C++11 / Python 风格约束做静态提示，并给出 CE → RE → WA → TLE → MLE 人工复核清单。</div>
+      <div class="row">
+        <div class="field"><label>语言</label><select id="review-lang"><option value="cpp">C++</option><option value="python">Python</option></select></div>
+        <button class="btn primary" id="btn-review">开始检查</button>
+      </div>
+      <textarea id="review-code" rows="14" style="margin-top:14px" placeholder="粘贴学生代码"></textarea>
+      <div id="review-result" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <section id="tab-testdata" class="hidden">
+    <div class="card">
+      <h2>测试数据打包</h2>
+      <div class="desc">按 tools/test-gen-guide.md 生成 10 组 .in / .out，标程计算答案，UTF-8 无 BOM，ZIP 内只放测试数据。产出落在 output/coach-workbench/。</div>
+      <div class="notice">仅运行本机代码：标程与生成器由你提供，服务不会上传任何内容。自定义模式下 gen(i, seed) 返回一组完整输入文本。</div>
+      <div class="two-col">
+        <div class="field"><label>题名（用于目录与 ZIP 命名）</label><input id="td-title" value="testdata"></div>
+        <div class="field"><label>数据模式</label><select id="td-mode"><option value="sum">两整数相加（A+B）</option><option value="array-sum">n + 数组求和</option><option value="custom">自定义生成器</option></select></div>
+        <div class="field"><label>组数</label><input id="td-count" type="number" value="10" min="1" max="20"></div>
+        <div class="field"><label>随机种子</label><input id="td-seed" type="number" value="2026"></div>
+        <div class="field"><label>数值最小值</label><input id="td-vmin" type="number" value="1"></div>
+        <div class="field"><label>数值最大值</label><input id="td-vmax" type="number" value="100"></div>
+        <div class="field"><label>n 最小值（数组模式）</label><input id="td-nmin" type="number" value="1"></div>
+        <div class="field"><label>n 最大值（数组模式）</label><input id="td-nmax" type="number" value="1000"></div>
+      </div>
+      <div class="field" style="margin-top:14px"><label>标准程序（Python，读取 stdin，输出答案；.out 全部由它算出）</label><textarea id="td-std" rows="5"></textarea></div>
+      <div class="field" style="margin-top:12px" id="td-gen-field"><label>生成器代码（仅自定义模式，需定义 gen(i, seed)）</label><textarea id="td-gen" rows="7"></textarea></div>
+      <div class="toolbar"><button class="btn primary" id="btn-testdata">生成并打包</button><span class="muted" id="td-status"></span></div>
+      <div id="td-error" class="error hidden"></div>
+      <div id="td-result"></div>
+    </div>
+  </section>
+
+  <div class="footer">本地服务 127.0.0.1:8765 · 内容来源：data/、guide/、tools/ · 不联网、不上传</div>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

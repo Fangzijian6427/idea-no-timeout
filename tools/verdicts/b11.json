@@ -1,0 +1,110 @@
+[
+  {
+    "pid": "B2105",
+    "title": "矩阵乘法",
+    "math_topics": ["矩阵乘法", "累加求和", "整数乘法"],
+    "min_grade": "4上",
+    "verdict": "保留",
+    "reason": "按题给公式三重循环求积累加",
+    "py_focus": "三重循环累加"
+  },
+  {
+    "pid": "B2106",
+    "title": "矩阵转置",
+    "math_topics": ["矩阵转置", "行列互换", "二维数组"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "行列下标互换，纯数组操作",
+    "py_focus": "下标行列互换"
+  },
+  {
+    "pid": "B2107",
+    "title": "图像旋转",
+    "math_topics": ["图像旋转", "下标映射", "二维数组"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "纯下标映射，不需角度知识",
+    "py_focus": "旋转下标映射"
+  },
+  {
+    "pid": "B2108",
+    "title": "图像模糊处理",
+    "math_topics": ["平均数", "四舍五入", "二维数组"],
+    "min_grade": "4下",
+    "verdict": "保留",
+    "reason": "求五点平均并四舍五入，4下已学",
+    "py_focus": "邻域平均取整"
+  },
+  {
+    "pid": "B2109",
+    "title": "统计数字字符个数",
+    "math_topics": ["字符统计", "字符判断", "计数"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "数数字字符个数，纯字符判断",
+    "py_focus": "遍历计数"
+  },
+  {
+    "pid": "B2110",
+    "title": "找第一个只出现一次的字符",
+    "math_topics": ["频次统计", "字符计数", "查找"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "统计频次找首个唯一字符",
+    "py_focus": "字典计数查找"
+  },
+  {
+    "pid": "B2111",
+    "title": "基因相关性",
+    "math_topics": ["除法比较", "计数", "浮点比较"],
+    "min_grade": "3下",
+    "verdict": "保留",
+    "reason": "只做除法比阈值，不涉百分数",
+    "py_focus": "计数后除比较"
+  },
+  {
+    "pid": "B2112",
+    "title": "石头剪子布",
+    "math_topics": ["条件判断", "枚举", "字符串比较"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "纯规则判断，无数学要求",
+    "py_focus": "多分支判断"
+  },
+  {
+    "pid": "B2113",
+    "title": "输出亲朋字符串",
+    "math_topics": ["ASCII码", "字符运算", "字符串遍历"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "字符码相加转字符，属信奥",
+    "py_focus": "ord与chr变换"
+  },
+  {
+    "pid": "B2155",
+    "title": "合法 C 标识符",
+    "math_topics": ["字符分类", "标识符规则", "字符串"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "只判断字符类型与首字符",
+    "py_focus": "字符类型判断"
+  },
+  {
+    "pid": "B2114",
+    "title": "配对碱基链",
+    "math_topics": ["字符映射", "字符串遍历", "对应替换"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "碱基一一对应替换，纯映射",
+    "py_focus": "字典映射替换"
+  },
+  {
+    "pid": "B2115",
+    "title": "密码翻译",
+    "math_topics": ["字符移位", "边界回绕", "字符串"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "字母前移一位，z回绕到a",
+    "py_focus": "字母循环移位"
+  }
+]

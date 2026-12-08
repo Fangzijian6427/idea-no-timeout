@@ -1,0 +1,110 @@
+[
+  {
+    "pid": "B2002",
+    "title": "Hello,World!",
+    "math_topics": ["无数学概念", "字符串输出", "标点与大小写"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "纯固定输出，无任何数学要求",
+    "py_focus": "print输出"
+  },
+  {
+    "pid": "B2003",
+    "title": "输出第二个整数",
+    "math_topics": ["无数学概念", "输入输出", "数组下标"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "只取第二个数，考下标不考运算",
+    "py_focus": "读入与取下标"
+  },
+  {
+    "pid": "B2004",
+    "title": "对齐输出",
+    "math_topics": ["无数学概念", "格式化输出", "字符宽度"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "考宽度对齐，与数学无关",
+    "py_focus": "格式化输出%8d"
+  },
+  {
+    "pid": "B2005",
+    "title": "字符三角形",
+    "math_topics": ["无数学概念", "图形打印", "重复输出"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "固定三行字符图形，纯打印",
+    "py_focus": "字符串乘法打印"
+  },
+  {
+    "pid": "B2006",
+    "title": "地球人口承载力估计",
+    "math_topics": ["牛吃草问题", "二元一次方程组", "资源增长模型"],
+    "min_grade": "初中",
+    "verdict": "剔除",
+    "reason": "牛吃草模型，须列二元一次方程组",
+    "py_focus": "解方程组后求浮点"
+  },
+  {
+    "pid": "B2007",
+    "title": "A + B 问题",
+    "math_topics": ["整数加法", "输入输出", "整型范围"],
+    "min_grade": "3上",
+    "verdict": "保留",
+    "reason": "万以内加法，3上已学",
+    "py_focus": "读入两数求和"
+  },
+  {
+    "pid": "B2008",
+    "title": "计算 (a+b)×c 的值",
+    "math_topics": ["四则运算", "括号", "整数乘法"],
+    "min_grade": "3上",
+    "verdict": "保留",
+    "reason": "先加后乘求值，加减乘已学",
+    "py_focus": "表达式求值"
+  },
+  {
+    "pid": "B2009",
+    "title": "计算 (a+b)/c 的值",
+    "math_topics": ["除法", "整除", "运算顺序"],
+    "min_grade": "3下",
+    "verdict": "保留",
+    "reason": "整除求商，除数是一位数除法",
+    "py_focus": "整除运算符//"
+  },
+  {
+    "pid": "B2010",
+    "title": "带余除法",
+    "math_topics": ["带余除法", "商与余数", "整除关系"],
+    "min_grade": "3下",
+    "verdict": "保留",
+    "reason": "求商和余数，3下有余数除法",
+    "py_focus": "//与%取商余"
+  },
+  {
+    "pid": "B2011",
+    "title": "计算分数的浮点数值",
+    "math_topics": ["分数与除法", "小数", "浮点精度"],
+    "min_grade": "5下",
+    "verdict": "选做",
+    "reason": "分数值即a÷b，可直接浮点除绕开",
+    "py_focus": "浮点除保留9位"
+  },
+  {
+    "pid": "B2012",
+    "title": "甲流疫情死亡率",
+    "math_topics": ["百分数", "死亡率", "除法与百分比"],
+    "min_grade": "6上",
+    "verdict": "剔除",
+    "reason": "须用百分数概念，6上内容",
+    "py_focus": "比值转百分数"
+  },
+  {
+    "pid": "B2080",
+    "title": "计算多项式的值",
+    "math_topics": ["乘方", "多项式求值", "浮点运算"],
+    "min_grade": "初中",
+    "verdict": "剔除",
+    "reason": "含x的n次幂，须乘方，超纲",
+    "py_focus": "循环累乘或pow"
+  }
+]

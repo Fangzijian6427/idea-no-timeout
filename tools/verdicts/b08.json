@@ -1,0 +1,110 @@
+[
+  {
+    "pid": "B2152",
+    "title": "分离整数的各个数",
+    "math_topics": ["整数数位拆分", "十进制位值", "循环取余"],
+    "min_grade": "3上",
+    "verdict": "保留",
+    "reason": "纯数位拆分，无超纲数学",
+    "py_focus": "取余整除拆位"
+  },
+  {
+    "pid": "P1307",
+    "title": "[NOIP 2011 普及组] 数字反转",
+    "math_topics": ["整数反转", "符号处理", "前导零"],
+    "min_grade": "6下",
+    "verdict": "选做",
+    "reason": "含负数反转，超纲但可字符串绕开",
+    "py_focus": "字符串反转处理"
+  },
+  {
+    "pid": "B2078",
+    "title": "含 k 个 3 的数",
+    "math_topics": ["大数", "数位统计", "计数"],
+    "min_grade": "4上",
+    "verdict": "保留",
+    "reason": "只数数位，大数认识4上已学",
+    "py_focus": "字符串数数位"
+  },
+  {
+    "pid": "B2153",
+    "title": "求阶乘的和",
+    "math_topics": ["阶乘", "累加求和", "循环"],
+    "min_grade": "4上",
+    "verdict": "保留",
+    "reason": "阶乘题内定义，只是累乘累加",
+    "py_focus": "循环累乘累加"
+  },
+  {
+    "pid": "B2079",
+    "title": "求出 e 的值",
+    "math_topics": ["阶乘", "分数级数求和", "小数近似"],
+    "min_grade": "5下",
+    "verdict": "剔除",
+    "reason": "1/n!分数级数求和，分数超纲",
+    "py_focus": "浮点累加求近似"
+  },
+  {
+    "pid": "B2080",
+    "title": "计算多项式的值",
+    "math_topics": ["多项式", "乘方", "浮点数"],
+    "min_grade": "初中",
+    "verdict": "剔除",
+    "reason": "需n次幂概念，乘方属初中",
+    "py_focus": "循环累乘求幂"
+  },
+  {
+    "pid": "B2081",
+    "title": "与 7 无关的数",
+    "math_topics": ["平方", "整除", "数位含7"],
+    "min_grade": "3上",
+    "verdict": "保留",
+    "reason": "平方即自乘，其余是整除与数位判断",
+    "py_focus": "枚举加数位判断"
+  },
+  {
+    "pid": "B2154",
+    "title": "数 1 的个数",
+    "math_topics": ["数位统计", "枚举", "计数"],
+    "min_grade": "3上",
+    "verdict": "保留",
+    "reason": "逐个统计数字1，纯编程",
+    "py_focus": "逐位统计数字"
+  },
+  {
+    "pid": "B2082",
+    "title": "数字统计",
+    "math_topics": ["数位统计", "区间枚举", "计数"],
+    "min_grade": "3上",
+    "verdict": "保留",
+    "reason": "统计区间内数字2出现次数，纯编程",
+    "py_focus": "区间内数位统计"
+  },
+  {
+    "pid": "B2083",
+    "title": "画矩形",
+    "math_topics": ["字符矩阵", "嵌套循环", "条件判断"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "纯字符图形输出，无数学要求",
+    "py_focus": "嵌套循环画矩形"
+  },
+  {
+    "pid": "B2084",
+    "title": "质因数分解",
+    "math_topics": ["质数", "因数分解", "枚举"],
+    "min_grade": "5下",
+    "verdict": "剔除",
+    "reason": "依赖质数与因数概念，5下内容",
+    "py_focus": "枚举找因数"
+  },
+  {
+    "pid": "B2085",
+    "title": "第 n 小的质数",
+    "math_topics": ["质数", "素数判定", "枚举"],
+    "min_grade": "5下",
+    "verdict": "剔除",
+    "reason": "依赖质数概念，5下内容",
+    "py_focus": "素数判定与计数"
+  }
+]

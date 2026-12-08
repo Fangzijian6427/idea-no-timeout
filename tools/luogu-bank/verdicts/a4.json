@@ -1,0 +1,753 @@
+[
+    {
+        "pid":  "B2087",
+        "title":  "与指定数字相同的数的个数",
+        "difficulty":  1,
+        "tags":  [
+                     "数组",
+                     "分支结构",
+                     "循环结构"
+                 ],
+        "math_grade":  "3上",
+        "math_topic":  "分类计数",
+        "py_topic":  "遍历列表计数",
+        "chapter":  "4列表",
+        "verdict":  "收",
+        "reason":  "只统计与 m 相同的个数，n≤100，题面只有三行输入"
+    },
+    {
+        "pid":  "B2089",
+        "title":  "数组逆序重存放",
+        "difficulty":  1,
+        "tags":  [
+                     "数组"
+                 ],
+        "math_grade":  "3上",
+        "math_topic":  "顺序与逆序",
+        "py_topic":  "列表逆序/切片",
+        "chapter":  "4列表",
+        "verdict":  "收",
+        "reason":  "读入一维数组后逆序输出，无数学门槛，n≤100"
+    },
+    {
+        "pid":  "B2091",
+        "title":  "向量点积计算",
+        "difficulty":  1,
+        "tags":  [
+                     "循环结构",
+                     "数组"
+                 ],
+        "math_grade":  "初中",
+        "math_topic":  "向量点积（公式已给）",
+        "py_topic":  "两列表对应相乘累加",
+        "chapter":  "4列表",
+        "verdict":  "备选",
+        "reason":  "点积概念超纲，但公式已明确给出，实际只是两组数对应相乘再求和；数据含负数"
+    },
+    {
+        "pid":  "B2092",
+        "title":  "开关灯",
+        "difficulty":  1,
+        "tags":  [
+                     "数组"
+                 ],
+        "math_grade":  "五下",
+        "math_topic":  "倍数与开关状态",
+        "py_topic":  "双重循环 + 列表标记",
+        "chapter":  "4列表",
+        "verdict":  "备选",
+        "reason":  "“编号是 i 的倍数”需理解整除，且 N≤5000 需双重循环，节奏偏快"
+    },
+    {
+        "pid":  "B2093",
+        "title":  "查找特定的值",
+        "difficulty":  1,
+        "tags":  [
+                     "数组"
+                 ],
+        "math_grade":  "3上",
+        "math_topic":  "下标与查找",
+        "py_topic":  "列表遍历 + 比较",
+        "chapter":  "4列表",
+        "verdict":  "收",
+        "reason":  "一维数组线性查找并返回下标，n≤10000，只有比较与下标"
+    },
+    {
+        "pid":  "B2094",
+        "title":  "不与最大数相同的数字之和",
+        "difficulty":  1,
+        "tags":  [
+                     "数组"
+                 ],
+        "math_grade":  "六下",
+        "math_topic":  "负数求和",
+        "py_topic":  "列表最大值 + 求和",
+        "chapter":  "4列表",
+        "verdict":  "不收",
+        "reason":  "数据范围含 ±1000000，去掉最大值后求和涉及负数运算（六下）"
+    },
+    {
+        "pid":  "B2096",
+        "title":  "直方图",
+        "difficulty":  1,
+        "tags":  [
+                     "数组"
+                 ],
+        "math_grade":  "3上",
+        "math_topic":  "频数统计",
+        "py_topic":  "计数数组（桶）",
+        "chapter":  "4列表",
+        "verdict":  "收",
+        "reason":  "统计 0 到最大值每个数的出现次数，一维计数数组即可"
+    },
+    {
+        "pid":  "B2097",
+        "title":  "最长平台",
+        "difficulty":  1,
+        "tags":  [
+                     "数组"
+                 ],
+        "math_grade":  "3上",
+        "math_topic":  "连续相同段",
+        "py_topic":  "遍历比较计数",
+        "chapter":  "4列表",
+        "verdict":  "收",
+        "reason":  "求最长连续相同段长度，只需一次遍历比较，n≤100"
+    },
+    {
+        "pid":  "B2098",
+        "title":  "整数去重",
+        "difficulty":  1,
+        "tags":  [
+                     "数组"
+                 ],
+        "math_grade":  "3上",
+        "math_topic":  "去重（保留首次）",
+        "py_topic":  "列表 + 标记数组",
+        "chapter":  "4列表",
+        "verdict":  "收",
+        "reason":  "按首次出现去重，数值 10~100 可用标记数组，n≤20000"
+    },
+    {
+        "pid":  "B3867",
+        "title":  "[GESP202309 三级] 小杨的储蓄",
+        "difficulty":  1,
+        "tags":  [
+                     "数组",
+                     "循环结构",
+                     "GESP"
+                 ],
+        "math_grade":  "3上",
+        "math_topic":  "按天数累加",
+        "py_topic":  "列表下标累加",
+        "chapter":  "4列表",
+        "verdict":  "收",
+        "reason":  "第 i 天把 i 元存入 a_i 号罐，列表下标累加即可"
+    },
+    {
+        "pid":  "B3875",
+        "title":  "[信息与未来 2015] 夏令营小旗手",
+        "difficulty":  1,
+        "tags":  [
+                     "模拟",
+                     "数组",
+                     "信息与未来"
+                 ],
+        "math_grade":  "4上",
+        "math_topic":  "带余除法递推",
+        "py_topic":  "循环 + 计数数组",
+        "chapter":  "4列表",
+        "verdict":  "备选",
+        "reason":  "票数由 x_i=((x_{i-1}×37+33031) mod n)+1 递推，取余与大数乘法对三四年级偏难"
+    },
+    {
+        "pid":  "B3917",
+        "title":  "[语言月赛 202401] 小跳蛙",
+        "difficulty":  1,
+        "tags":  [
+                     "数组",
+                     "语言月赛"
+                 ],
+        "math_grade":  "3上",
+        "math_topic":  "位置与编号对应",
+        "py_topic":  "双数组（编号→位置）",
+        "chapter":  "4列表",
+        "verdict":  "备选",
+        "reason":  "n≤10^6，需维护“每只蛙当前位置”反查表，否则 O(n²) 超时，对初学者偏难"
+    },
+    {
+        "pid":  "B3937",
+        "title":  "[语言月赛 202402] 翻转和反转",
+        "difficulty":  1,
+        "tags":  [
+                     "数组",
+                     "语言月赛"
+                 ],
+        "math_grade":  "3上",
+        "math_topic":  "01 串翻转/取反",
+        "py_topic":  "字符串 + 标记技巧",
+        "chapter":  "5字符串",
+        "verdict":  "不收",
+        "reason":  "q,n≤10^5，朴素模拟必超时，须用“整体翻转/取反标记”技巧，超出该年龄调试能力"
+    },
+    {
+        "pid":  "B3957",
+        "title":  "[GESP202403 三级] 完全平方数",
+        "difficulty":  1,
+        "tags":  [
+                     "数组",
+                     "GESP"
+                 ],
+        "math_grade":  "4上",
+        "math_topic":  "完全平方数",
+        "py_topic":  "枚举 + 平方判断",
+        "chapter":  "3循环",
+        "verdict":  "备选",
+        "reason":  "需判断两数和是否为完全平方数（开方或用平方表），两两枚举约 5×10^5 对偏重"
+    },
+    {
+        "pid":  "B3996",
+        "title":  "[洛谷 202406GESP 模拟 三级] 小洛的数字游戏",
+        "difficulty":  1,
+        "tags":  [
+                     "模拟",
+                     "循环结构",
+                     "数组"
+                 ],
+        "math_grade":  "3上",
+        "math_topic":  "数位拆分与拼接",
+        "py_topic":  "取余拆位 + while",
+        "chapter":  "3循环",
+        "verdict":  "备选",
+        "reason":  "反复取末位、平方取个位再拼到首位，q≤10^6 且数可达 10^9，逻辑绕易错"
+    },
+    {
+        "pid":  "B4066",
+        "title":  "[GESP202412 三级] 数字替换",
+        "difficulty":  1,
+        "tags":  [
+                     "数组",
+                     "GESP"
+                 ],
+        "math_grade":  "六下",
+        "math_topic":  "负数比较",
+        "py_topic":  "列表最值 + 条件替换",
+        "chapter":  "4列表",
+        "verdict":  "不收",
+        "reason":  "|k|,|a_i|≤10^5 含负数，比较大小涉及负数（六下）"
+    },
+    {
+        "pid":  "B4123",
+        "title":  "[语言月赛 202501] 检票",
+        "difficulty":  1,
+        "tags":  [
+                     "数组",
+                     "语言月赛"
+                 ],
+        "math_grade":  "3上",
+        "math_topic":  "与 15 比较",
+        "py_topic":  "稳定分组（两次遍历）",
+        "chapter":  "4列表",
+        "verdict":  "收",
+        "reason":  "把起飞时间≤15 的人按原顺序提前，只需两次遍历，n≤10000"
+    },
+    {
+        "pid":  "B4125",
+        "title":  "[语言月赛 202501] 知识竞赛",
+        "difficulty":  1,
+        "tags":  [
+                     "数组",
+                     "语言月赛"
+                 ],
+        "math_grade":  "3上",
+        "math_topic":  "列求和与最值",
+        "py_topic":  "二维数组",
+        "chapter":  "—",
+        "verdict":  "不收",
+        "reason":  "需要 n 行 m 列二维数组按列求和，超出“一维数组”范围"
+    },
+    {
+        "pid":  "B4246",
+        "title":  "[语言月赛 202503] 环形游走",
+        "difficulty":  1,
+        "tags":  [
+                     "数组",
+                     "语言月赛"
+                 ],
+        "math_grade":  "4上",
+        "math_topic":  "环形取模",
+        "py_topic":  "取模 + 循环",
+        "chapter":  "4列表",
+        "verdict":  "不收",
+        "reason":  "环形下标需 (pos-a-1) mod n +1，且题面夹带隐藏英文注入文本，不宜入库"
+    },
+    {
+        "pid":  "B4252",
+        "title":  "[科大国创杯小学组 2024] 代数",
+        "difficulty":  1,
+        "tags":  [
+                     "数组",
+                     "小学活动"
+                 ],
+        "math_grade":  "4上",
+        "math_topic":  "对应相乘再求和",
+        "py_topic":  "两列表 + for 累加",
+        "chapter":  "4列表",
+        "verdict":  "收",
+        "reason":  "就是点积定义式，两个一维数组对应相乘再累加，小学组原题"
+    },
+    {
+        "pid":  "B4315",
+        "title":  "[语言月赛 202504] 地铁停靠",
+        "difficulty":  1,
+        "tags":  [
+                     "数组",
+                     "语言月赛"
+                 ],
+        "math_grade":  "3上",
+        "math_topic":  "时间分段求和",
+        "py_topic":  "列表切片求和",
+        "chapter":  "4列表",
+        "verdict":  "收",
+        "reason":  "把 x 到 y 站的停靠时间与区间行驶时间相加，纯加法"
+    },
+    {
+        "pid":  "B4330",
+        "title":  "[语言月赛 202505] 种子队",
+        "difficulty":  1,
+        "tags":  [
+                     "数组",
+                     "语言月赛"
+                 ],
+        "math_grade":  "3上",
+        "math_topic":  "分组与集合判断",
+        "py_topic":  "按行读入 + 集合计数",
+        "chapter":  "4列表",
+        "verdict":  "备选",
+        "reason":  "需按 k 行分组读入并每组统计种子队个数，属二维数据的行列处理，n≤10^6"
+    },
+    {
+        "pid":  "B4413",
+        "title":  "[GESP202509 三级] 数组清零",
+        "difficulty":  1,
+        "tags":  [
+                     "模拟",
+                     "数组",
+                     "GESP"
+                 ],
+        "math_grade":  "3上",
+        "math_topic":  "最大最小与减法",
+        "py_topic":  "while + 列表扫描",
+        "chapter":  "4列表",
+        "verdict":  "收",
+        "reason":  "按题意反复找最大（同值取最右）与最小非零并相减，1≤n≤100 纯模拟"
+    },
+    {
+        "pid":  "B4450",
+        "title":  "[GESP202512 三级] 小杨的智慧购物",
+        "difficulty":  1,
+        "tags":  [
+                     "数组",
+                     "GESP"
+                 ],
+        "math_grade":  "3上",
+        "math_topic":  "单价与最便宜",
+        "py_topic":  "列表取最小值 + 累加",
+        "chapter":  "4列表",
+        "verdict":  "收",
+        "reason":  "每种文具取最低价再求和，一维最值数组，N≤10^5"
+    },
+    {
+        "pid":  "B4471",
+        "title":  "[厦门小学生 C++ 2025] 数字糖果",
+        "difficulty":  1,
+        "tags":  [
+                     "数组",
+                     "小学活动"
+                 ],
+        "math_grade":  "3上",
+        "math_topic":  "超过一半",
+        "py_topic":  "计数数组 + 比较",
+        "chapter":  "4列表",
+        "verdict":  "备选",
+        "reason":  "数值范围含负数（-500~500，仅计数不运算），且 n≤10^7 输入量大，Python 需高效读入"
+    },
+    {
+        "pid":  "B4505",
+        "title":  "[语言月赛 202603] 果园",
+        "difficulty":  1,
+        "tags":  [
+                     "模拟",
+                     "数组",
+                     "语言月赛"
+                 ],
+        "math_grade":  "3上",
+        "math_topic":  "最大值与比较",
+        "py_topic":  "遍历 + 记录最大值",
+        "chapter":  "4列表",
+        "verdict":  "备选",
+        "reason":  "抓取到的题面在 k 的作用处被截断，无法确证规则（疑似跳过前 k 个后取首个更大者），需人工复核"
+    },
+    {
+        "pid":  "B4507",
+        "title":  "[语言月赛 202603] 课堂点名",
+        "difficulty":  1,
+        "tags":  [
+                     "数组",
+                     "语言月赛"
+                 ],
+        "math_grade":  "3上",
+        "math_topic":  "按行计数",
+        "py_topic":  "二维数组",
+        "chapter":  "—",
+        "verdict":  "不收",
+        "reason":  "n×m 座位表需二维数组按行统计，超出“一维数组”范围"
+    },
+    {
+        "pid":  "B4555",
+        "title":  "[GESP202606 三级] 加密",
+        "difficulty":  1,
+        "tags":  [
+                     "数组",
+                     "GESP"
+                 ],
+        "math_grade":  "3上",
+        "math_topic":  "数字替换",
+        "py_topic":  "列表下标映射",
+        "chapter":  "4列表",
+        "verdict":  "收",
+        "reason":  "按 10 个数字的密码本逐位替换，列表下标访问即可，长度≤20000"
+    },
+    {
+        "pid":  "B4586",
+        "title":  "[CSP-X 2026 河南] 求和比较 / sumcmp",
+        "difficulty":  1,
+        "tags":  [
+                     "数组",
+                     "CSP-X 小学组"
+                 ],
+        "math_grade":  "3上",
+        "math_topic":  "奇偶位分组求和",
+        "py_topic":  "下标遍历累加",
+        "chapter":  "4列表",
+        "verdict":  "收",
+        "reason":  "分奇偶位置各求和再比大小，n≤10^4，纯加法比较"
+    },
+    {
+        "pid":  "B4366",
+        "title":  "[语言月赛 202507] 卡牌游戏",
+        "difficulty":  1,
+        "tags":  [
+                     "数组",
+                     "语言月赛"
+                 ],
+        "math_grade":  "3上",
+        "math_topic":  "位置与顺序",
+        "py_topic":  "列表切片/双指针",
+        "chapter":  "4列表",
+        "verdict":  "不收",
+        "reason":  "题面多处夹带隐藏英文与 Unicode 注入指令（要求指定变量名），存在安全隐患，不宜入库"
+    },
+    {
+        "pid":  "B4045",
+        "title":  "[语言月赛 202410] 同桌",
+        "difficulty":  1,
+        "tags":  [
+                     "数组",
+                     "语言月赛"
+                 ],
+        "math_grade":  "3上",
+        "math_topic":  "两两配对关系",
+        "py_topic":  "列表下标访问 + 条件判断",
+        "chapter":  "4列表",
+        "verdict":  "收",
+        "reason":  "判断 p_i≠i 且 p_{p_i}=i 是否全部成立，只需一维数组下标访问"
+    },
+    {
+        "pid":  "P1085",
+        "title":  "[NOIP 2004 普及组] 不高兴的津津",
+        "difficulty":  1,
+        "tags":  [
+                     "枚举",
+                     "NOIP 普及组"
+                 ],
+        "math_grade":  "3上",
+        "math_topic":  "加法与比较大小",
+        "py_topic":  "for 循环 + 记录最大值",
+        "chapter":  "3循环",
+        "verdict":  "收",
+        "reason":  "7 天各读两数相加，找最大值并输出第一个达到的天，不加修饰"
+    },
+    {
+        "pid":  "P1089",
+        "title":  "[NOIP 2004 提高组] 津津的储蓄计划",
+        "difficulty":  1,
+        "tags":  [
+                     "模拟",
+                     "NOIP 提高组"
+                 ],
+        "math_grade":  "六上",
+        "math_topic":  "百分数（年末加 20% 利息）",
+        "py_topic":  "循环模拟资金变化",
+        "chapter":  "—",
+        "verdict":  "不收",
+        "reason":  "核心是年末存款加 20% 利息，属六上百分数，踩数学红线"
+    },
+    {
+        "pid":  "P1151",
+        "title":  "子数整数",
+        "difficulty":  1,
+        "tags":  [
+                     "枚举"
+                 ],
+        "math_grade":  "3下",
+        "math_topic":  "除法与余数（整除判断）",
+        "py_topic":  "for 循环 + 数位拆分",
+        "chapter":  "3循环",
+        "verdict":  "备选",
+        "reason":  "本质是数位拆分枚举，但“能被 K 整除”的表述贴近倍数概念（五下红线），可留作备选"
+    },
+    {
+        "pid":  "P1152",
+        "title":  "欢乐的跳",
+        "difficulty":  1,
+        "tags":  [
+                     "枚举",
+                     "数组"
+                 ],
+        "math_grade":  "初中",
+        "math_topic":  "绝对值",
+        "py_topic":  "相邻元素差 + 标记数组",
+        "chapter":  "—",
+        "verdict":  "不收",
+        "reason":  "要用绝对值且元素含负数，题面还是多组数据，踩三条红线"
+    },
+    {
+        "pid":  "P1425",
+        "title":  "小鱼的游泳时间",
+        "difficulty":  1,
+        "tags":  [
+                     "模拟",
+                     "数学"
+                 ],
+        "math_grade":  "3上",
+        "math_topic":  "时分换算",
+        "py_topic":  "四则运算 + 整除取余",
+        "chapter":  "1顺序",
+        "verdict":  "收",
+        "reason":  "读四个时刻数，换算成分钟再倒推时和分，只用到三四年级的时分与整数除"
+    },
+    {
+        "pid":  "P1548",
+        "title":  "[NOIP 1997 普及组] 棋盘问题",
+        "difficulty":  1,
+        "tags":  [
+                     "枚举",
+                     "NOIP 普及组",
+                     "数学"
+                 ],
+        "math_grade":  "初中",
+        "math_topic":  "组合计数（选两条横线两条竖线）",
+        "py_topic":  "二重循环计数",
+        "chapter":  "—",
+        "verdict":  "不收",
+        "reason":  "长方形个数需用组合数公式 n(n+1)/2·m(m+1)/2 推导，暴力四重循环 1e8 次会超时"
+    },
+    {
+        "pid":  "B3834",
+        "title":  "[GESP202303 一级] 长方形面积",
+        "difficulty":  1,
+        "tags":  [
+                     "枚举",
+                     "GESP"
+                 ],
+        "math_grade":  "五下",
+        "math_topic":  "因数（面积的因数对）",
+        "py_topic":  "for 循环枚举",
+        "chapter":  "—",
+        "verdict":  "不收",
+        "reason":  "本质是求 A 的因数对个数，因数属五下内容，踩数学红线"
+    },
+    {
+        "pid":  "B3846",
+        "title":  "[GESP样题 一级] 闰年求和",
+        "difficulty":  1,
+        "tags":  [
+                     "枚举",
+                     "GESP"
+                 ],
+        "math_grade":  "3下",
+        "math_topic":  "平年闰年判断 + 年份求和",
+        "py_topic":  "for 循环 + 条件累加",
+        "chapter":  "3循环",
+        "verdict":  "收",
+        "reason":  "三年级下册年月日已学闰年判断，循环年份累加即可"
+    },
+    {
+        "pid":  "B3864",
+        "title":  "[GESP202309 一级] 小明的幸运数",
+        "difficulty":  1,
+        "tags":  [
+                     "枚举",
+                     "GESP"
+                 ],
+        "math_grade":  "4上",
+        "math_topic":  "倍数与个位数",
+        "py_topic":  "for 循环 + 取余判断",
+        "chapter":  "3循环",
+        "verdict":  "备选",
+        "reason":  "判定条件用到“k 的倍数”，属五下倍数概念，计算本身很简单，宜作备选"
+    },
+    {
+        "pid":  "B3882",
+        "title":  "[信息与未来 2015] 求回文数",
+        "difficulty":  1,
+        "tags":  [
+                     "枚举",
+                     "字符串"
+                 ],
+        "math_grade":  "3上",
+        "math_topic":  "数与倒数相同",
+        "py_topic":  "字符串切片反转",
+        "chapter":  "5字符串",
+        "verdict":  "收",
+        "reason":  "n≤10^4，逐个转成字符串与反转比较计数，正好练切片"
+    },
+    {
+        "pid":  "B3949",
+        "title":  "[语言月赛 202403] 星云",
+        "difficulty":  1,
+        "tags":  [
+                     "枚举",
+                     "语言月赛"
+                 ],
+        "math_grade":  "4上",
+        "math_topic":  "数位和",
+        "py_topic":  "数位拆分",
+        "chapter":  "—",
+        "verdict":  "不收",
+        "reason":  "范围到 9,999,999，需数位 DP 或组合计数，暴力枚举在 Python 里必超时"
+    },
+    {
+        "pid":  "B4001",
+        "title":  "[GESP202406 一级] 立方数",
+        "difficulty":  1,
+        "tags":  [
+                     "枚举",
+                     "GESP"
+                 ],
+        "math_grade":  "3上",
+        "math_topic":  "乘法（三次相乘）",
+        "py_topic":  "while 枚举 x",
+        "chapter":  "3循环",
+        "verdict":  "收",
+        "reason":  "n≤1000，从小到大试 x*x*x 是否等于 n，只用乘法与循环"
+    },
+    {
+        "pid":  "B4032",
+        "title":  "[语言月赛 202409] 数字",
+        "difficulty":  1,
+        "tags":  [
+                     "枚举",
+                     "语言月赛",
+                     "数学"
+                 ],
+        "math_grade":  "3下",
+        "math_topic":  "数位和与取余",
+        "py_topic":  "数位拆分",
+        "chapter":  "—",
+        "verdict":  "不收",
+        "reason":  "n≤7 时需枚举到 1e7 甚至贪心构造，Python 暴力必超时，超出四年级可解范围"
+    },
+    {
+        "pid":  "B4137",
+        "title":  "[信息与未来 2016] 幸运数字",
+        "difficulty":  1,
+        "tags":  [
+                     "枚举",
+                     "字符串"
+                 ],
+        "math_grade":  "五下",
+        "math_topic":  "倍数",
+        "py_topic":  "for 循环 + 字符串查找",
+        "chapter":  "—",
+        "verdict":  "不收",
+        "reason":  "核心判定是 4、7 的倍数（五下倍数概念），且 n 到 1e6 循环量偏大"
+    },
+    {
+        "pid":  "B4145",
+        "title":  "[语言月赛 202502] 披萨订单",
+        "difficulty":  1,
+        "tags":  [
+                     "枚举",
+                     "语言月赛"
+                 ],
+        "math_grade":  "初中",
+        "math_topic":  "二进制与异或运算",
+        "py_topic":  "三重循环枚举 + 异或",
+        "chapter":  "—",
+        "verdict":  "不收",
+        "reason":  "美味程度用异或运算定义，二进制与异或属初中信息课内容"
+    },
+    {
+        "pid":  "B4348",
+        "title":  "[信息与未来 2025] 幸运数字",
+        "difficulty":  1,
+        "tags":  [
+                     "枚举",
+                     "数学"
+                 ],
+        "math_grade":  "4上",
+        "math_topic":  "数位组成",
+        "py_topic":  "全排列枚举",
+        "chapter":  "—",
+        "verdict":  "不收",
+        "reason":  "要枚举 0..n-1 的全排列并按位数分类统计，还需处理前导零，逻辑复杂度超出四年级"
+    },
+    {
+        "pid":  "B4389",
+        "title":  "[常州市赛 2025] 数字旋转",
+        "difficulty":  1,
+        "tags":  [
+                     "字符串",
+                     "市赛"
+                 ],
+        "math_grade":  "4下",
+        "math_topic":  "旋转 180 度的图形对称",
+        "py_topic":  "字符串双指针 + 字典映射",
+        "chapter":  "5字符串",
+        "verdict":  "备选",
+        "reason":  "思路是双指针对称比较，但 0/1/2/5/8 与 6↔9、3/4/7 不能旋转的映射规则多，四年级易错"
+    },
+    {
+        "pid":  "B4491",
+        "title":  "[语言月赛 202602] 数学补习",
+        "difficulty":  1,
+        "tags":  [
+                     "枚举",
+                     "语言月赛",
+                     "数学"
+                 ],
+        "math_grade":  "初中",
+        "math_topic":  "取模递推的数论推理",
+        "py_topic":  "模拟取模过程",
+        "chapter":  "—",
+        "verdict":  "不收",
+        "reason":  "需理解 x mod y 递推的数学性质才能计数，题面抓取时还被截断，不宜入库"
+    },
+    {
+        "pid":  "B4553",
+        "title":  "[GESP202606 二级] 完全平方数计数",
+        "difficulty":  1,
+        "tags":  [
+                     "枚举",
+                     "GESP"
+                 ],
+        "math_grade":  "3上",
+        "math_topic":  "平方（乘法）",
+        "py_topic":  "while 循环枚举平方",
+        "chapter":  "3循环",
+        "verdict":  "收",
+        "reason":  "r≤2000，让 i 从 1 递增判断 i*i 是否落区间即可，只用乘法与循环"
+    }
+]

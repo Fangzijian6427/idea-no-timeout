@@ -1,0 +1,110 @@
+[
+  {
+    "pid": "B2036",
+    "title": "输出绝对值",
+    "math_topics": ["绝对值", "负数", "浮点数"],
+    "min_grade": "初中",
+    "verdict": "选做",
+    "reason": "超纲点：绝对值属初中，调用abs或一行if即可",
+    "py_focus": "浮点取绝对值"
+  },
+  {
+    "pid": "B2037",
+    "title": "奇偶数判断",
+    "math_topics": ["奇数偶数", "取余判断"],
+    "min_grade": "3下",
+    "verdict": "保留",
+    "reason": "用余数判奇偶，纯条件判断",
+    "py_focus": "取余与分支"
+  },
+  {
+    "pid": "B2038",
+    "title": "奇偶 ASCII 值判断",
+    "math_topics": ["ASCII码", "奇偶判断"],
+    "min_grade": "不涉及",
+    "verdict": "保留",
+    "reason": "字符转码后判奇偶，数学要求低",
+    "py_focus": "ord与取余"
+  },
+  {
+    "pid": "B2039",
+    "title": "整数大小比较",
+    "math_topics": ["整数比较", "条件分支"],
+    "min_grade": "3上",
+    "verdict": "保留",
+    "reason": "比较两数大小，纯三路分支",
+    "py_focus": "三路条件输出"
+  },
+  {
+    "pid": "B2040",
+    "title": "判断是否为两位数",
+    "math_topics": ["两位数", "数位", "区间判断"],
+    "min_grade": "3上",
+    "verdict": "保留",
+    "reason": "判断10到99区间，纯条件题",
+    "py_focus": "区间条件"
+  },
+  {
+    "pid": "B2049",
+    "title": "最大数输出",
+    "math_topics": ["大小比较", "最大值"],
+    "min_grade": "3上",
+    "verdict": "保留",
+    "reason": "三数取最大，纯条件比较",
+    "py_focus": "多分支取最大"
+  },
+  {
+    "pid": "B2042",
+    "title": "判断一个数能否同时被 3 和 5 整除",
+    "math_topics": ["整除判断", "取余运算"],
+    "min_grade": "3下",
+    "verdict": "保留",
+    "reason": "余数为零即整除，两条件相与",
+    "py_focus": "取余与逻辑与"
+  },
+  {
+    "pid": "B2044",
+    "title": "有一门课不及格的学生",
+    "math_topics": ["不及格计数", "条件判断"],
+    "min_grade": "3上",
+    "verdict": "保留",
+    "reason": "统计小于60的科目数是否为1",
+    "py_focus": "计数与判断"
+  },
+  {
+    "pid": "B2041",
+    "title": "收集瓶盖赢大奖",
+    "math_topics": ["数量比较", "逻辑或"],
+    "min_grade": "3上",
+    "verdict": "保留",
+    "reason": "满足其一即可，纯逻辑或判断",
+    "py_focus": "逻辑或"
+  },
+  {
+    "pid": "B2043",
+    "title": "判断能否被 3，5，7 整除",
+    "math_topics": ["整除判断", "多条件组合"],
+    "min_grade": "3下",
+    "verdict": "保留",
+    "reason": "逐个试除再按组合输出，纯分支",
+    "py_focus": "多分支组合输出"
+  },
+  {
+    "pid": "B2045",
+    "title": "晶晶赴约会",
+    "math_topics": ["星期", "成员判断"],
+    "min_grade": "3上",
+    "verdict": "保留",
+    "reason": "判断日期是否在1、3、5之中",
+    "py_focus": "集合成员判断"
+  },
+  {
+    "pid": "B2047",
+    "title": "分段函数",
+    "math_topics": ["分段函数", "平方运算", "小数运算"],
+    "min_grade": "初中",
+    "verdict": "选做",
+    "reason": "超纲点：分段函数与平方，公式照抄即可",
+    "py_focus": "多分支套公式"
+  }
+]
