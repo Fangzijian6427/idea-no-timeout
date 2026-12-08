@@ -2,7 +2,7 @@
 
 信息学竞赛（OI）辅导技能包。加载 `SKILL.md` 后，模型以竞赛教练身份工作：讲题、诊断代码、规划训练路径、生成 OJ 测试数据，并按需加载知识点、算法模板、易错点与题库数据。
 
-当前版本 **2.4.8**（最后更新 2026-12-04）。
+当前版本 **2.4.8**（最后更新 2026-12-08）。
 
 ## 快速开始
 
@@ -24,12 +24,11 @@ oi-coach-v2/
 ├── guide/                   专项规范（题解模板、审查清单、OJ 数据流程、学习路径、比赛、教材、提取、笔记、数据踩坑）
 ├── tools/                   测试数据生成规范、题库校验脚本、课程与题单生成脚本
 ├── data/                    洛谷题库与标签映射
-└── output/                  技能包之外的任务产出，按项目归档（见 output/README.md）
+    └── output/                  技能包之外的本地任务产出（不纳入版本库）
     ├── 00-请勿删除-qilu-review-2026/   2026 山东创客赛后复盘 PDF（受保护完整项目）
     ├── CSP-J-2026-题解报告/            HTML/PDF 版与 docx 版两套流水线
     ├── Python课程/                     家长版说明、大纲、题单、M08 课件与讲稿
     ├── 学习规划报告/                   学习规划报告与自检数据
-    ├── 家长会/                         家长会讲稿与材料
     ├── 洛谷题单/                       题单生成结果
     ├── 测试数据/                       四题合集与泉脉千年 OJ 数据
     └── _archive/                       旧版与历史流水线，只读存档
@@ -96,7 +95,9 @@ oi-coach-v2/
 | [text-extraction.md](guide/text-extraction.md) | 图片/PDF/扫描件的严格提取规则 |
 | [pdf-extraction.md](guide/pdf-extraction.md) | PDF 教材按页码批量提取流程 |
 | [test-data-pitfalls.md](guide/test-data-pitfalls.md) | OJ 数据实战坑位、命题卡点、故障诊断 |
-| [solution-templates.md](guide/solution-templates.md) | 按语言分套的题解模板（C++ 六节 / Python 五节）与使用说明 |
+| [solution-templates.md](guide/solution-templates.md) | 题解模板语言索引：按 C++ / Python 跳转到对应模板，不混用 |
+| [solution-templates-cpp.md](guide/solution-templates-cpp.md) | C++ 题解模板：六节正文（含复杂度分析）与使用说明 |
+| [solution-templates-python.md](guide/solution-templates-python.md) | Python 题解模板：五节正文（不写复杂度）与使用说明 |
 | [solution-self-check.md](guide/solution-self-check.md) | 题解交稿前自检：题意对齐、样例由代码算出、小数据对拍、级别与范围 |
 | [code-review-checklist.md](guide/code-review-checklist.md) | C++ 与 Python 的代码审查清单 |
 | [oj-test-data.md](guide/oj-test-data.md) | OJ 测试数据打包流程：定语言、生成 10 组、ZIP 交付、排查经验 |
@@ -111,13 +112,9 @@ oi-coach-v2/
 | [data/problems.json](data/problems.json) | 同上的结构化版本，便于程序查询 |
 | [data/tags-mapping.json](data/tags-mapping.json) | 算法标签到知识点层级的映射 |
 
-### 任务产出（output）
+### 任务产出（output，本地目录不上传）
 
-| 文件 | 内容 |
-|---|---|
-| [output/README.md](output/README.md) | 产出目录索引：每个项目的成品位置、再生成命令、归档与「不要删」清单 |
-
-`output/` 不属于技能内容：技能包加载、`validate-data.py` 校验都只依赖根目录的 `SKILL.md`、`core/`、`guide/`、`tools/`、`data/`。新增产出时在 `output/` 下按项目建文件夹，并在 `output/README.md` 登记；可再生成的缓存与预览不要提交回项目根目录。
+`output/` 不属于技能内容，也不纳入版本库；技能包加载、`validate-data.py` 校验都只依赖根目录的 `SKILL.md`、`core/`、`guide/`、`tools/`、`data/`。本地新增产出时在 `output/` 下按项目建文件夹，并在 `output/README.md` 登记；可再生成的缓存与预览不要提交回项目根目录。
 
 ## 维护约定
 

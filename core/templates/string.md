@@ -341,10 +341,10 @@ struct PAM {
 ## 42. Z 函数（扩展 KMP）
 
 ```cpp
-// 时间复杂度：O(N+M)
-// 空间复杂度：O(M)
-// 测试1: s="ababcabc", p="abc" -> 匹配位置2,5
-// 测试2: s="aaaa", p="aa" -> 匹配位置0,1,2
+// 时间复杂度：O(N)
+// 空间复杂度：O(N)
+// 测试1: s="ababcabc" -> z=[8,0,2,0,0,2,0,0]
+// 测试2: s="aaaa" -> z=[4,3,2,1]
 // z[i] = s 和 s[i..n-1] 的最长公共前缀长度
 vector<int> zFunction(const string& s) {
     int n = s.size();

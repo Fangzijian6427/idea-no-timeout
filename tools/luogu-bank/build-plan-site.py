@@ -37,9 +37,10 @@ PY_STAGES = [
         "math": [
             {"title": "万以内加减法", "grade": "3上"},
             {"title": "乘除法竖式", "grade": "3上"},
-            {"title": "带余除法", "grade": "3下"},
-            {"title": "单位换算", "grade": "3下"},
+            {"title": "带余除法（整除与取余）", "grade": "3下"},
+            {"title": "四则混合运算与括号", "grade": "4上"},
             {"title": "大数的认识", "grade": "4上"},
+            {"title": "小数的意义与运算", "grade": "4下"},
         ],
         "tips": [
             "这个阶段不追求难，只追求「我能让电脑听话」的成就感。",
@@ -60,9 +61,14 @@ PY_STAGES = [
         ],
         "math": [
             {"title": "数的大小比较", "grade": "3上"},
-            {"title": "奇偶判断", "grade": "3下"},
-            {"title": "估算与近似", "grade": "3下"},
-            {"title": "运算定律与简算", "grade": "4下"},
+            {"title": "奇数与偶数", "grade": "3下"},
+            {"title": "年月日与闰年", "grade": "3下"},
+            {"title": "整除与取余判断", "grade": "3下"},
+            {"title": "近似数与估算", "grade": "3下"},
+            {"title": "分类讨论（分段与区间）", "grade": "4上"},
+            {"title": "速度、时间与路程", "grade": "4上"},
+            {"title": "三角形三边关系", "grade": "4下"},
+            {"title": "小数的比较", "grade": "4下"},
         ],
         "tips": [
             "让孩子先用中文把「所有情况」说全，再动键盘。",
@@ -84,9 +90,11 @@ PY_STAGES = [
         "math": [
             {"title": "乘法与倍数", "grade": "3上"},
             {"title": "周期规律", "grade": "3下"},
+            {"title": "数位拆分与数位和", "grade": "3下"},
             {"title": "条形统计图", "grade": "4上"},
             {"title": "平均数", "grade": "4下"},
-            {"title": "运算定律", "grade": "4下"},
+            {"title": "数列规律与递推", "grade": "4上"},
+            {"title": "有序枚举", "grade": "4上"},
         ],
         "tips": [
             "「1 加到 100」的故事最好用，孩子会记住一辈子。",
@@ -106,10 +114,11 @@ PY_STAGES = [
             {"title": "一维数据的常见套路", "desc": "读入 → 处理 → 输出，三步走"},
         ],
         "math": [
-            {"title": "统计表与条形图", "grade": "4上"},
-            {"title": "平均数", "grade": "4下"},
             {"title": "比较与排序", "grade": "3上"},
-            {"title": "集合与去重", "grade": "4下"},
+            {"title": "统计表与条形图", "grade": "4上"},
+            {"title": "最大值与最值", "grade": "4上"},
+            {"title": "对应项相乘再累加", "grade": "4上"},
+            {"title": "平均数", "grade": "4下"},
         ],
         "tips": [
             "用一张成绩单举例：存进去、算平均、找最高。",
@@ -126,17 +135,17 @@ PY_STAGES = [
             {"title": "切片与反转", "desc": "取一段、倒过来"},
             {"title": "自定义函数：参数与返回值", "desc": "把一段逻辑打包，起个名字"},
             {"title": "把重复的代码收进函数"},
-            {"title": "递归初体验", "desc": "阶乘、汉诺塔：只要求看懂"},
+            {"title": "回文与对称的判断", "desc": "字符串倒过来读还是一样"},
         ],
         "math": [
-            {"title": "位值制", "grade": "4上"},
-            {"title": "数字编码", "grade": "4上"},
             {"title": "找规律", "grade": "3下"},
-            {"title": "鸡兔同笼（列表法）", "grade": "4下"},
+            {"title": "位值制与数字编码", "grade": "4上"},
+            {"title": "数位与整数反转", "grade": "4上"},
+            {"title": "字符与编码（信息常识）", "grade": "拓展"},
         ],
         "tips": [
             "函数就是图形化里的「自制积木」，孩子一听就懂。",
-            "递归只要求看懂，不要求独立写——这句话要跟家长说清楚。",
+            "这一阶段的题几乎都在处理文字，多让孩子念一念字符串，比讲函数定义管用。",
         ],
     },
 ]
@@ -189,6 +198,95 @@ TIPS = {
     ],
 }
 
+# 图形化 / C++ 的「同时用到的数学」对齐 Python 的写法：简洁知识点 + 年级标注。
+# 知识点取自各阶段编程目录对应的数学基础，年级依据题库 verdicts 的 math_grade 体系
+# （超出小学竞赛范围的标「拓展」）。未列出的阶段沿用旧数据。
+MATH_REWRITE = {
+    ("图形化编程", "S1"): [
+        {"title": "20 以内加减法", "grade": "2上"},
+        {"title": "数的大小比较", "grade": "2上"},
+        {"title": "位置与方向（上下左右）", "grade": "2上"},
+        {"title": "基本图形的认识", "grade": "2上"},
+        {"title": "时、分、秒", "grade": "3上"},
+    ],
+    ("图形化编程", "S2"): [
+        {"title": "用数对确定位置", "grade": "5上"},
+        {"title": "平面直角坐标系", "grade": "7下"},
+        {"title": "数列与找规律", "grade": "3上"},
+        {"title": "角的初步认识", "grade": "2上"},
+        {"title": "长方形与正方形的周长", "grade": "3上"},
+        {"title": "可能性（概率初步）", "grade": "5上"},
+        {"title": "代数式与变量", "grade": "7上"},
+    ],
+    ("图形化编程", "S3"): [
+        {"title": "位置与编号", "grade": "3上"},
+        {"title": "比较与排序", "grade": "3上"},
+        {"title": "平均数", "grade": "4上"},
+        {"title": "有序枚举", "grade": "4上"},
+        {"title": "命题与逻辑联结词", "grade": "高一"},
+        {"title": "算法与流程图", "grade": "高一"},
+    ],
+    ("图形化编程", "S4"): [
+        {"title": "数列与递推", "grade": "4上"},
+        {"title": "排序与比较", "grade": "3上"},
+        {"title": "搭配与组合", "grade": "3上"},
+        {"title": "方案选择与优化", "grade": "4上"},
+        {"title": "递推数列与数学归纳", "grade": "高二"},
+        {"title": "分治与递归思想", "grade": "拓展"},
+        {"title": "算法复杂度初步", "grade": "拓展"},
+    ],
+    ("C++", "C1"): [
+        {"title": "四则运算与表达式", "grade": "3上"},
+        {"title": "用字母表示数", "grade": "5上"},
+        {"title": "带余除法与整除", "grade": "3下"},
+        {"title": "小数的意义与运算", "grade": "4下"},
+        {"title": "有理数与数轴（负数、绝对值）", "grade": "7上"},
+        {"title": "分类讨论", "grade": "4上"},
+        {"title": "逻辑联结词（且、或、非）", "grade": "高一"},
+    ],
+    ("C++", "C2"): [
+        {"title": "数列与递推", "grade": "4上"},
+        {"title": "等差数列求和", "grade": "4下"},
+        {"title": "有理数的乘方（指数增长）", "grade": "7上"},
+        {"title": "倍数与增长", "grade": "5下"},
+        {"title": "年月日与闰年", "grade": "3下"},
+        {"title": "函数与变量", "grade": "8下"},
+        {"title": "平面直角坐标系", "grade": "7下"},
+    ],
+    ("C++", "C3"): [
+        {"title": "下标与位置对应", "grade": "3上"},
+        {"title": "有序枚举", "grade": "4上"},
+        {"title": "负数与数轴", "grade": "7上"},
+        {"title": "集合与集合运算", "grade": "7上"},
+        {"title": "映射与函数（键值对）", "grade": "高一"},
+        {"title": "二进制与进位制", "grade": "初中"},
+        {"title": "位运算与异或", "grade": "初中"},
+        {"title": "原码反码补码", "grade": "拓展"},
+    ],
+    ("C++", "C4"): [
+        {"title": "行列与位置", "grade": "3上"},
+        {"title": "排序与比较", "grade": "3上"},
+        {"title": "倒推与还原", "grade": "4上"},
+        {"title": "数列递推与递推公式", "grade": "高一"},
+        {"title": "函数与映射", "grade": "高一"},
+        {"title": "数学归纳法", "grade": "高二"},
+        {"title": "指数与对数（复杂度分析）", "grade": "高一"},
+        {"title": "地址与内存模型", "grade": "拓展"},
+    ],
+    ("C++", "竞赛"): [
+        {"title": "因数与倍数", "grade": "5下"},
+        {"title": "质数与唯一分解定理", "grade": "6下"},
+        {"title": "最大公因数与最小公倍数", "grade": "6上"},
+        {"title": "同余与模运算", "grade": "高一"},
+        {"title": "排列组合与计数原理", "grade": "高二"},
+        {"title": "概率与数学期望", "grade": "高二"},
+        {"title": "数列与递推关系", "grade": "高一"},
+        {"title": "函数单调性与二分思想", "grade": "高一"},
+        {"title": "图论与树", "grade": "拓展"},
+        {"title": "动态规划与最优化", "grade": "拓展"},
+    ],
+}
+
 
 PAGE_HEAD = """<body>
     <div class="container">
@@ -202,7 +300,7 @@ PAGE_HEAD = """<body>
         <div class="form-card" id="formCard">
             <div class="form-header">
                 <h2>学生学习规划</h2>
-                <p>填好四项信息后点「确 定」生成报告，页面即刻锁定</p>
+                <p>填好信息后，下方自动生成规划报告</p>
             </div>
 
             <div class="form-body">
@@ -273,14 +371,6 @@ PAGE_HEAD = """<body>
                     <div id="nextStageContainer"></div>
                 </div>
 
-                <div class="form-section">
-                    <div class="section-header">
-                        <div class="section-number">06</div>
-                        <div class="section-title">学完这一段，孩子能做什么</div>
-                    </div>
-                    <div id="abilityBox"></div>
-                </div>
-
                 <div class="form-section" id="contestSection">
                     <div class="section-header section-header-noindex">
                         <div class="section-title">竞赛规划</div>
@@ -290,9 +380,6 @@ PAGE_HEAD = """<body>
                 </div>
             </div>
 
-            <div class="button-group">
-                <button class="btn btn-primary" id="lockBtn" onclick="lockForm()">确 定</button>
-            </div>
         </div>
     </div>
 
@@ -316,12 +403,15 @@ def convert_legacy(stage_id, course):
     patch = STAGE_TEXT_PATCH.get((course, stage_id), {})
     drop = set(patch.get("drop", []))
     replace = patch.get("replace", {})
-    math = []
-    for m in kb.get("math", []):
-        if isinstance(m, dict):
-            math.append({"title": m.get("title", ""), "desc": m.get("desc", "")})
-        else:
-            math.append({"title": m})
+    if (course, stage_id) in MATH_REWRITE:
+        math = [dict(m) for m in MATH_REWRITE[(course, stage_id)]]
+    else:
+        math = []
+        for m in kb.get("math", []):
+            if isinstance(m, dict):
+                math.append({"title": m.get("title", ""), "desc": m.get("desc", "")})
+            else:
+                math.append({"title": m})
     points = []
     for t in kb.get("classroom", []):
         if t in drop:
@@ -430,6 +520,19 @@ def main():
         line for line in head.splitlines()
         if "fonts.googleapis.com" not in line and "fonts.gstatic.com" not in line
     )
+    # 确定按钮与锁定功能已移除，过滤掉对应的死样式（含 .form-card.is-locked 多规则块）
+    lines = head.splitlines()
+    kept, i = [], 0
+    while i < len(lines):
+        if ".form-card.is-locked" in lines[i]:
+            # 跳过整条规则块，直到出现闭括号且下一行为空/新规则
+            while i < len(lines) and "}" not in lines[i]:
+                i += 1
+            i += 1  # 跳过含 } 的那一行
+            continue
+        kept.append(lines[i])
+        i += 1
+    head = "\n".join(kept)
     css = (SITE / "extra2.css").read_text(encoding="utf-8")
     head = head.replace("    </style>\n</head>",
                         "    </style>\n    <style>\n" + css + "\n    </style>\n</head>", 1)

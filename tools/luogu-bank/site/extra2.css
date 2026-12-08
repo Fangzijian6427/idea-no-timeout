@@ -57,7 +57,7 @@
 /* ---------- 概况 ---------- */
 .stat-row {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1px;
     background: var(--line);
     border: 1px solid var(--line);
@@ -467,20 +467,6 @@
 }
 
 /* ---------- 竞赛 ---------- */
-.contest-toggle {
-    display: inline-block;
-    margin-bottom: 12px;
-    font-size: 13.5px;
-    color: var(--ink-3);
-    cursor: pointer;
-    user-select: none;
-}
-
-.contest-toggle input {
-    accent-color: var(--gold);
-    vertical-align: -2px;
-}
-
 .contest-list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));

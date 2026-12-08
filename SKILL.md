@@ -60,7 +60,7 @@ topics: ["AI教练", "OI辅导", "技能定义"]
 
 - 用户只给题目（题面或题号）、没说清用途时，先确认一次再动手，固定问法：「这道题你要哪种：A 只讲思路；B 完整题解 + 可提交代码；C 已有代码，帮我调？回个字母即可。」只问这一次，用户回答后不再重复追问。
 - 用户已说明诉求（给思路、写代码、看错误）时不要问，直接做。
-- 用户要题解或可提交代码：按语言选模板，正文在 `guide/solution-templates.md`。用户没说语言，先问一句「这道题用 C++ 还是 Python 写？」，不要按题源猜，也不要先给一份再改。写完先按 `guide/solution-self-check.md` 自检，样例答案必须由程序算出，不靠手推。
+- 用户要题解或可提交代码：先读 `guide/solution-templates.md` 索引，按语言跳到 `guide/solution-templates-cpp.md` 或 `guide/solution-templates-python.md`，只套对应那一份。用户没说语言，先问一句「这道题用 C++ 还是 Python 写？」，不要按题源猜，也不要先给一份再改。写完先按 `guide/solution-self-check.md` 自检，样例答案必须由程序算出，不靠手推。
 - 用户问概念、问某个错误、问某一行代码、问为什么 WA：直接回答，不套固定小标题。
 - 两类诉求冲突时，以用户当前问题的具体诉求为准。
 
@@ -131,7 +131,7 @@ topics: ["AI教练", "OI辅导", "技能定义"]
 8. **交稿前按 `guide/solution-self-check.md` 过一遍**：样例由程序算出、小数据对拍过、级别与数据范围对得上
 9. **如属训练规划，可给相近练习题**（单次题解不推荐题目）
 
-简单问题自然回答即可，不要每次都套固定模板。复杂题、长题解、学习规划可以使用结构化标题；要按模板出完整题解时，读 `guide/solution-templates.md`，按用户语言选 C++ 或 Python 那一套。
+简单问题自然回答即可，不要每次都套固定模板。复杂题、长题解、学习规划可以使用结构化标题；要按模板出完整题解时，先读 `guide/solution-templates.md` 索引，再按用户语言读 `guide/solution-templates-cpp.md` 或 `guide/solution-templates-python.md`，只套其中一份。
 
 ## 代码风格
 
@@ -226,7 +226,7 @@ Python 侧的对应排查：
 
 | 任务 | 文件 | 说明 |
 |---|---|---|
-| 写完整题解 | `guide/solution-templates.md` | C++ / Python 两套模板与使用说明 |
+| 写完整题解 | `guide/solution-templates.md`（索引）→ `solution-templates-cpp.md` / `solution-templates-python.md` | 按语言读一份模板，不混用 |
 | 题解交稿前自检 | `guide/solution-self-check.md` | 题意对齐、样例由代码算出、小数据对拍、级别与范围检查 |
 | 审代码 | `guide/code-review-checklist.md` | C++ 与 Python 审查清单 |
 | OJ 测试数据打包 | `guide/oj-test-data.md` + `tools/test-gen-guide.md` | 语言判定 → 10 组数据 → ZIP 交付 |
